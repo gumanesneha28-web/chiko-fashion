@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Shop</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* BACKGROUND */
+
+        .orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(100px);
+            opacity: .28;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb-one {
+            width: 350px;
+            height: 350px;
+            background: #e4d8ff;
+            top: 5%;
+            left: -140px;
+        }
+
+        .orb-two {
+            width: 380px;
+            height: 380px;
+            background: #ffd6e6;
+            right: -150px;
+            bottom: 5%;
+        }
+
+        /* GLASS */
+
+        .glass {
+            background: rgba(255,255,255,.64);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.85);
+            box-shadow: 0 25px 70px rgba(0,0,0,.07);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: rgba(255,255,255,.72);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.85);
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            transition: .3s ease;
+        }
+
+        .search-box:focus-within {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0,0,0,.08);
+        }
+
+        /* FILTER */
+
+        .filter-btn {
+            transition: .25s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #191817;
+            color: white;
+        }
+
+        /* PRODUCT */
+
+        .product-card {
+            transition: all .35s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 55px rgba(0,0,0,.12);
+        }
+
+        .product-image {
+            transition: transform .6s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.07);
+        }
+
+        /* HEART */
+
+        .heart-btn {
+            transition: all .25s ease;
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.12);
+        }
+
+        .heart-btn.active {
+            background: #191817;
+            color: white;
+        }
+
+        /* BUTTON */
+
+        .main-btn {
+            transition: all .3s ease;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,.14);
+        }
+
+        /* MOBILE NAV */
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,.8);
+            box-shadow: 0 15px 40px rgba(0,0,0,.15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 767px) {
+            body {
+                padding-bottom: 90px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a href="index.html"
+                   class="hover:opacity-50 transition">
+                    Home
+                </a>
+
+                <a href="fashion.html"
+                   class="hover:opacity-50 transition">
+                    Fashion
+                </a>
+
+                <a href="beauty.html"
+                   class="hover:opacity-50 transition">
+                    Beauty
+                </a>
+
+                <a href="accessories.html"
+                   class="hover:opacity-50 transition">
+                    Accessories
+                </a>
+
+                <a href="trending.html"
+                   class="hover:opacity-50 transition">
+                    Trending
+                </a>
+
+                <a href="blog.html"
+                   class="hover:opacity-50 transition">
+                    Blog
+                </a>
+
+                <a href="shop.html"
+                   class="font-semibold">
+                    Shop
+                </a>
+
+                <a href="profile.html"
+                   class="hover:opacity-50 transition">
+                    Profile
+                </a>
+
+            </div>
+
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="search.html"
+                    class="hidden md:flex w-10 h-10 rounded-full bg-white items-center justify-center hover:bg-black hover:text-white transition"
+                >
+                    🔎
+                </a>
+
+                <a
+                    href="wishlist.html"
+                    class="hidden md:flex w-10 h-10 rounded-full bg-white items-center justify-center hover:bg-black hover:text-white transition"
+                >
+                    ♡
+                </a>
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">Home</a>
+                <a href="fashion.html">Fashion</a>
+                <a href="beauty.html">Beauty</a>
+                <a href="accessories.html">Accessories</a>
+                <a href="trending.html">Trending</a>
+                <a href="blog.html">Blog</a>
+                <a href="shop.html">Shop</a>
+                <a href="search.html">Search</a>
+                <a href="wishlist.html">Wishlist ♡</a>
+                <a href="profile.html">Profile</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="pt-32 pb-24 px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+
+        <!-- HERO -->
+
+        <section
+            class="glass rounded-[40px] overflow-hidden"
+        >
+
+            <div
+                class="grid lg:grid-cols-2"
+            >
+
+                <div
+                    class="p-8 md:p-14 flex items-center"
+                >
+
+                    <div>
+
+                        <p
+                            class="uppercase tracking-[5px] text-xs text-gray-400"
+                        >
+                            LUMIÉ EDIT
+                        </p>
+
+                        <h1
+                            class="serif text-5xl md:text-7xl mt-4 leading-tight"
+                        >
+                            Shop your
+                            <i>mood.</i>
+                        </h1>
+
+                        <p
+                            class="text-gray-500 leading-7 max-w-lg mt-5"
+                        >
+                            Discover carefully selected fashion,
+                            beauty and accessory pieces designed
+                            to make everyday style feel special.
+                        </p>
+
+                        <a
+                            href="#products"
+                            class="main-btn inline-block bg-black text-white px-7 py-4 rounded-full mt-7"
+                        >
+                            Explore Collection →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="h-[400px] lg:h-[500px]">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=90"
+                        alt="LUMIÉ fashion collection"
+                        class="w-full h-full object-cover"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SEARCH -->
+
+        <section class="max-w-3xl mx-auto mt-12">
+
+            <div
+                class="search-box glass rounded-full p-2 flex items-center"
+            >
+
+                <span
+                    class="ml-5 text-gray-400"
+                >
+                    🔎
+                </span>
+
+                <input
+                    id="shopSearch"
+                    type="search"
+                    placeholder="Search products..."
+                    class="w-full bg-transparent outline-none px-4 py-4 text-sm"
+                    oninput="filterProducts()"
+                >
+
+                <button
+                    onclick="clearSearch()"
+                    class="bg-black text-white px-6 py-3 rounded-full text-sm"
+                >
+                    Search
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CATEGORY FILTER -->
+
+        <section
+            id="products"
+            class="mt-12"
+        >
+
+            <div
+                class="flex items-center justify-between gap-5 flex-wrap"
+            >
+
+                <div>
+
+                    <p
+                        class="uppercase tracking-[4px] text-xs text-gray-400"
+                    >
+                        CURATED SHOP
+                    </p>
+
+                    <h2
+                        class="serif text-4xl mt-2"
+                    >
+                        Latest pieces
+                    </h2>
+
+                </div>
+
+
+                <div
+                    class="flex gap-2 overflow-x-auto pb-2"
+                >
+
+                    <button
+                        onclick="setCategory('all', this)"
+                        class="filter-btn active whitespace-nowrap px-5 py-3 rounded-full bg-white text-sm"
+                    >
+                        All
+                    </button>
+
+                    <button
+                        onclick="setCategory('fashion', this)"
+                        class="filter-btn whitespace-nowrap px-5 py-3 rounded-full bg-white text-sm"
+                    >
+                        Fashion
+                    </button>
+
+                    <button
+                        onclick="setCategory('beauty', this)"
+                        class="filter-btn whitespace-nowrap px-5 py-3 rounded-full bg-white text-sm"
+                    >
+                        Beauty
+                    </button>
+
+                    <button
+                        onclick="setCategory('accessories', this)"
+                        class="filter-btn whitespace-nowrap px-5 py-3 rounded-full bg-white text-sm"
+                    >
+                        Accessories
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PRODUCT GRID -->
+
+            <div
+                id="productGrid"
+                class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8"
+            >
+            </div>
+
+
+            <!-- NO PRODUCTS -->
+
+            <div
+                id="noProducts"
+                class="hidden glass rounded-[35px] p-12 text-center mt-8"
+            >
+
+                <div class="text-5xl">
+                    ✨
+                </div>
+
+                <h3
+                    class="serif text-3xl mt-5"
+                >
+                    No pieces found.
+                </h3>
+
+                <p
+                    class="text-gray-500 mt-3"
+                >
+                    Try another search or category.
+                </p>
+
+                <button
+                    onclick="resetProducts()"
+                    class="main-btn bg-black text-white px-6 py-3 rounded-full mt-6"
+                >
+                    View All
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FEATURE BANNER -->
+
+        <section class="mt-16">
+
+            <div
+                class="glass rounded-[35px] p-8 md:p-12 text-center"
+            >
+
+                <span class="text-4xl">
+                    ♡
+                </span>
+
+                <h2
+                    class="serif text-3xl md:text-4xl mt-4"
+                >
+                    Save the pieces you love.
+                </h2>
+
+                <p
+                    class="text-gray-500 max-w-xl mx-auto mt-3"
+                >
+                    Tap the heart on any piece to add it
+                    to your personal wishlist.
+                </p>
+
+                <a
+                    href="wishlist.html"
+                    class="main-btn inline-block bg-black text-white px-7 py-4 rounded-full mt-6"
+                >
+                    View Wishlist →
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-12"
+>
+
+    <div class="max-w-7xl mx-auto text-center">
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+        <p class="text-sm text-gray-500 mt-3">
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="faq.html">FAQ</a>
+
+            <a href="privacy.html">Privacy</a>
+
+            <a href="terms.html">Terms</a>
+
+        </div>
+
+        <p class="text-xs text-gray-400 mt-8">
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+        <a
+            href="shop.html"
+            class="mobile-nav-item bg-black text-white"
+        >
+            <span class="text-lg">✦</span>
+            Shop
+        </a>
+
+        <a
+            href="wishlist.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♥</span>
+            Saved
+        </a>
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">●</span>
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+let currentCategory = "all";
+
+
+const products = [
+
+    {
+        id: 1,
+        name: "Satin Slip Dress",
+        category: "fashion",
+        price: "₹1,899",
+        oldPrice: "₹2,499",
+        image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=90"
+    },
+
+    {
+        id: 2,
+        name: "Minimal Blazer",
+        category: "fashion",
+        price: "₹2,499",
+        oldPrice: "₹3,199",
+        image: "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=900&q=90"
+    },
+
+    {
+        id: 3,
+        name: "Everyday Shoulder Bag",
+        category: "accessories",
+        price: "₹1,599",
+        oldPrice: "₹2,099",
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=90"
+    },
+
+    {
+        id: 4,
+        name: "Gold Hoop Earrings",
+        category: "accessories",
+        price: "₹699",
+        oldPrice: "₹999",
+        image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=90"
+    },
+
+    {
+        id: 5,
+        name: "Glow Face Serum",
+        category: "beauty",
+        price: "₹899",
+        oldPrice: "₹1,199",
+        image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=900&q=90"
+    },
+
+    {
+        id: 6,
+        name: "Soft Blush Palette",
+        category: "beauty",
+        price: "₹799",
+        oldPrice: "₹1,099",
+        image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=90"
+    },
+
+    {
+        id: 7,
+        name: "Classic White Shirt",
+        category: "fashion",
+        price: "₹1,299",
+        oldPrice: "₹1,799",
+        image: "https://images.unsplash.com/photo-1605763240000-7e93b172d754?auto=format&fit=crop&w=900&q=90"
+    },
+
+    {
+        id: 8,
+        name: "Statement Sunglasses",
+        category: "accessories",
+        price: "₹999",
+        oldPrice: "₹1,499",
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=90"
+    },
+
+    {
+        id: 9,
+        name: "Pleated Skirt",
+        category: "fashion",
+        price: "₹1,499",
+        oldPrice: "₹1,999",
+        image: "https://images.unsplash.com/photo-1583496661160-fb5886a13d27?auto=format&fit=crop&w=900&q=90"
+    },
+
+    {
+        id: 10,
+        name: "Pearl Necklace",
+        category: "accessories",
+        price: "₹899",
+        oldPrice: "₹1,299",
+        image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=90"
+    },
+
+    {
+        id: 11,
+        name: "Hydrating Cream",
+        category: "beauty",
+        price: "₹749",
+        oldPrice: "₹999",
+        image: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=900&q=90"
+    },
+
+    {
+        id: 12,
+        name: "Everyday Sneakers",
+        category: "fashion",
+        price: "₹1,999",
+        oldPrice: "₹2,699",
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=90"
+    }
+
+];
+
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+/* =====================================================
+   DISPLAY PRODUCTS
+===================================================== */
+
+function displayProducts(list) {
+
+    const grid =
+        document.getElementById("productGrid");
+
+    const noProducts =
+        document.getElementById("noProducts");
+
+
+    grid.innerHTML = "";
+
+
+    if (list.length === 0) {
+
+        noProducts.classList.remove("hidden");
+
+        return;
+
+    }
+
+
+    noProducts.classList.add("hidden");
+
+
+    list.forEach(product => {
+
+        const card =
+            document.createElement("article");
+
+        card.className =
+            "product-card glass rounded-[28px] overflow-hidden";
+
+
+        card.innerHTML = `
+
+            <div class="relative">
+
+                <a href="${getProductLink(product.category)}">
+
+                    <div class="h-80 overflow-hidden">
+
+                        <img
+                            src="${product.image}"
+                            alt="${product.name}"
+                            class="product-image w-full h-full object-cover"
+                        >
+
+                    </div>
+
+                </a>
+
+
+                <button
+                    onclick="toggleWishlist(${product.id}, this)"
+                    class="heart-btn absolute top-4 right-4 w-11 h-11 rounded-full bg-white/90 backdrop-blur flex items-center justify-center text-lg"
+                    aria-label="Add to wishlist"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="p-5">
+
+                <p
+                    class="text-[10px] uppercase tracking-[3px] text-gray-400"
+                >
+                    ${product.category}
+                </p>
+
+                <h3
+                    class="serif text-2xl mt-2"
+                >
+                    ${product.name}
+                </h3>
+
+
+                <div
+                    class="flex items-center gap-2 mt-3"
+                >
+
+                    <span class="font-semibold">
+                        ${product.price}
+                    </span>
+
+                    <span
+                        class="text-sm text-gray-400 line-through"
+                    >
+                        ${product.oldPrice}
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="${getProductLink(product.category)}"
+                    class="block text-center bg-black text-white py-3 rounded-full mt-5 text-sm hover:-translate-y-1 transition"
+                >
+                    View Collection →
+                </a>
+
+            </div>
+
+        `;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================================
+   CATEGORY LINK
+===================================================== */
+
+function getProductLink(category) {
+
+    if (category === "fashion") {
+        return "fashion.html";
+    }
+
+    if (category === "beauty") {
+        return "beauty.html";
+    }
+
+    if (category === "accessories") {
+        return "accessories.html";
+    }
+
+    return "index.html";
+
+}
+
+
+/* =====================================================
+   FILTER CATEGORY
+===================================================== */
+
+function setCategory(category, button) {
+
+    currentCategory = category;
+
+
+    document
+        .querySelectorAll(".filter-btn")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    button.classList.add("active");
+
+
+    filterProducts();
+
+}
+
+
+/* =====================================================
+   SEARCH + FILTER
+===================================================== */
+
+function filterProducts() {
+
+    const search =
+        document
+        .getElementById("shopSearch")
+        .value
+        .trim()
+        .toLowerCase();
+
+
+    let result = products;
+
+
+    if (currentCategory !== "all") {
+
+        result =
+            result.filter(
+                product =>
+                    product.category === currentCategory
+            );
+
+    }
+
+
+    if (search) {
+
+        result =
+            result.filter(product =>
+
+                product.name
+                    .toLowerCase()
+                    .includes(search)
+
+            );
+
+    }
+
+
+    displayProducts(result);
+
+}
+
+
+/* =====================================================
+   CLEAR / RESET
+===================================================== */
+
+function clearSearch() {
+
+    document
+        .getElementById("shopSearch")
+        .value = "";
+
+    filterProducts();
+
+}
+
+
+function resetProducts() {
+
+    document
+        .getElementById("shopSearch")
+        .value = "";
+
+    currentCategory = "all";
+
+
+    document
+        .querySelectorAll(".filter-btn")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    document
+        .querySelector(".filter-btn")
+        .classList.add("active");
+
+
+    displayProducts(products);
+
+}
+
+
+/* =====================================================
+   WISHLIST
+===================================================== */
+
+function toggleWishlist(id, button) {
+
+    button.classList.toggle("active");
+
+
+    if (button.classList.contains("active")) {
+
+        button.innerHTML = "♥";
+
+        localStorage.setItem(
+            "lumie-wishlist-" + id,
+            "true"
+        );
+
+    } else {
+
+        button.innerHTML = "♡";
+
+        localStorage.removeItem(
+            "lumie-wishlist-" + id
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   INITIAL LOAD
+===================================================== */
+
+displayProducts(products);
+
+</script>
+
+
+</body>
+
+</html>

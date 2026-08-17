@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Favorites</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* Background */
+
+        .orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(80px);
+            opacity: .3;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb-one {
+            width: 320px;
+            height: 320px;
+            background: #eadcff;
+            top: 12%;
+            left: -120px;
+        }
+
+        .orb-two {
+            width: 350px;
+            height: 350px;
+            background: #ffd9e8;
+            right: -130px;
+            bottom: 5%;
+        }
+
+        /* Glass */
+
+        .glass {
+            background: rgba(255,255,255,.58);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.78);
+            box-shadow: 0 25px 70px rgba(0,0,0,.07);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,.65);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.75);
+        }
+
+        /* Cards */
+
+        .favorite-card {
+            transition: all .35s ease;
+        }
+
+        .favorite-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 25px 60px rgba(0,0,0,.12);
+        }
+
+        .favorite-image {
+            transition: transform .7s ease;
+        }
+
+        .favorite-card:hover .favorite-image {
+            transform: scale(1.06);
+        }
+
+        /* Buttons */
+
+        .main-btn {
+            transition: all .3s ease;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,.15);
+        }
+
+        /* Mobile */
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,.8);
+            box-shadow: 0 15px 40px rgba(0,0,0,.15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width:768px) {
+            .mobile-nav {
+                display:none;
+            }
+        }
+
+        @media (max-width:767px) {
+            body {
+                padding-bottom:90px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a href="index.html"
+                   class="hover:opacity-50 transition">
+                    Home
+                </a>
+
+                <a href="fashion.html"
+                   class="hover:opacity-50 transition">
+                    Fashion
+                </a>
+
+                <a href="beauty.html"
+                   class="hover:opacity-50 transition">
+                    Beauty
+                </a>
+
+                <a href="accessories.html"
+                   class="hover:opacity-50 transition">
+                    Accessories
+                </a>
+
+                <a href="trending.html"
+                   class="hover:opacity-50 transition">
+                    Trending
+                </a>
+
+                <a href="blog.html"
+                   class="hover:opacity-50 transition">
+                    Blog
+                </a>
+
+                <a href="profile.html"
+                   class="hover:opacity-50 transition">
+                    Profile
+                </a>
+
+            </div>
+
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="favorites.html"
+                    class="hidden sm:flex w-10 h-10 rounded-full bg-black text-white items-center justify-center"
+                >
+                    ♥
+                </a>
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">Home</a>
+                <a href="fashion.html">Fashion</a>
+                <a href="beauty.html">Beauty</a>
+                <a href="accessories.html">Accessories</a>
+                <a href="trending.html">Trending</a>
+                <a href="blog.html">Blog</a>
+                <a href="profile.html">Profile</a>
+                <a href="favorites.html">Favorites ♥</a>
+                <a href="search.html">Search</a>
+                <a href="settings.html">Settings</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="pt-32 pb-24 px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+
+        <!-- HEADER -->
+
+        <section class="glass rounded-[40px] p-8 md:p-14">
+
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-7">
+
+                <div>
+
+                    <p
+                        class="uppercase tracking-[5px] text-xs text-gray-400"
+                    >
+                        YOUR COLLECTION
+                    </p>
+
+                    <h1
+                        class="serif text-5xl md:text-7xl mt-4"
+                    >
+                        Your
+                        <i>favorites.</i>
+                    </h1>
+
+                    <p
+                        class="text-gray-500 mt-5 max-w-xl leading-7"
+                    >
+                        All the looks, beauty ideas and
+                        inspiration you've saved in one
+                        beautiful place.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="bg-white/70 rounded-3xl px-6 py-5"
+                >
+
+                    <p class="text-xs text-gray-400 uppercase tracking-widest">
+                        SAVED
+                    </p>
+
+                    <p
+                        id="favoriteCount"
+                        class="serif text-4xl mt-1"
+                    >
+                        6
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FILTER -->
+
+        <div class="flex flex-wrap gap-3 mt-8">
+
+            <button
+                onclick="filterFavorites('all')"
+                class="filter-btn bg-black text-white px-6 py-3 rounded-full text-sm"
+            >
+                All
+            </button>
+
+            <button
+                onclick="filterFavorites('fashion')"
+                class="filter-btn bg-white/70 px-6 py-3 rounded-full text-sm"
+            >
+                👗 Fashion
+            </button>
+
+            <button
+                onclick="filterFavorites('beauty')"
+                class="filter-btn bg-white/70 px-6 py-3 rounded-full text-sm"
+            >
+                💄 Beauty
+            </button>
+
+            <button
+                onclick="filterFavorites('accessories')"
+                class="filter-btn bg-white/70 px-6 py-3 rounded-full text-sm"
+            >
+                👜 Accessories
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             FAVORITES GRID
+        ================================================= -->
+
+        <section
+            id="favoritesGrid"
+            class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-7"
+        >
+
+
+            <!-- CARD 1 -->
+
+            <article
+                class="favorite-card glass rounded-[30px] overflow-hidden"
+                data-category="fashion"
+            >
+
+                <div class="relative h-80 overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=900&q=90"
+                        alt="Fashion outfit"
+                        class="favorite-image w-full h-full object-cover"
+                    >
+
+                    <button
+                        onclick="removeFavorite(this)"
+                        class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/85 backdrop-blur flex items-center justify-center text-red-500 text-lg"
+                    >
+                        ♥
+                    </button>
+
+                    <span
+                        class="absolute bottom-4 left-4 bg-white/85 backdrop-blur px-4 py-2 rounded-full text-xs"
+                    >
+                        Fashion
+                    </span>
+
+                </div>
+
+
+                <div class="p-6">
+
+                    <p class="text-xs uppercase tracking-widest text-gray-400">
+                        STYLE EDIT
+                    </p>
+
+                    <h2 class="serif text-2xl mt-2">
+                        Effortless Everyday
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        Minimal pieces, maximum impact.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CARD 2 -->
+
+            <article
+                class="favorite-card glass rounded-[30px] overflow-hidden"
+                data-category="beauty"
+            >
+
+                <div class="relative h-80 overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=90"
+                        alt="Beauty makeup"
+                        class="favorite-image w-full h-full object-cover"
+                    >
+
+                    <button
+                        onclick="removeFavorite(this)"
+                        class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/85 backdrop-blur flex items-center justify-center text-red-500 text-lg"
+                    >
+                        ♥
+                    </button>
+
+                    <span
+                        class="absolute bottom-4 left-4 bg-white/85 backdrop-blur px-4 py-2 rounded-full text-xs"
+                    >
+                        Beauty
+                    </span>
+
+                </div>
+
+
+                <div class="p-6">
+
+                    <p class="text-xs uppercase tracking-widest text-gray-400">
+                        BEAUTY NOTES
+                    </p>
+
+                    <h2 class="serif text-2xl mt-2">
+                        Soft Glam
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        Fresh, natural and effortlessly polished.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CARD 3 -->
+
+            <article
+                class="favorite-card glass rounded-[30px] overflow-hidden"
+                data-category="accessories"
+            >
+
+                <div class="relative h-80 overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=90"
+                        alt="Jewellery accessories"
+                        class="favorite-image w-full h-full object-cover"
+                    >
+
+                    <button
+                        onclick="removeFavorite(this)"
+                        class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/85 backdrop-blur flex items-center justify-center text-red-500 text-lg"
+                    >
+                        ♥
+                    </button>
+
+                    <span
+                        class="absolute bottom-4 left-4 bg-white/85 backdrop-blur px-4 py-2 rounded-full text-xs"
+                    >
+                        Accessories
+                    </span>
+
+                </div>
+
+
+                <div class="p-6">
+
+                    <p class="text-xs uppercase tracking-widest text-gray-400">
+                        DETAILS
+                    </p>
+
+                    <h2 class="serif text-2xl mt-2">
+                        Golden Details
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        Small details that complete the look.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CARD 4 -->
+
+            <article
+                class="favorite-card glass rounded-[30px] overflow-hidden"
+                data-category="fashion"
+            >
+
+                <div class="relative h-80 overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=90"
+                        alt="Fashion editorial"
+                        class="favorite-image w-full h-full object-cover"
+                    >
+
+                    <button
+                        onclick="removeFavorite(this)"
+                        class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/85 backdrop-blur flex items-center justify-center text-red-500 text-lg"
+                    >
+                        ♥
+                    </button>
+
+                    <span
+                        class="absolute bottom-4 left-4 bg-white/85 backdrop-blur px-4 py-2 rounded-full text-xs"
+                    >
+                        Fashion
+                    </span>
+
+                </div>
+
+
+                <div class="p-6">
+
+                    <p class="text-xs uppercase tracking-widest text-gray-400">
+                        EDITORIAL
+                    </p>
+
+                    <h2 class="serif text-2xl mt-2">
+                        Modern Muse
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        A timeless approach to modern dressing.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CARD 5 -->
+
+            <article
+                class="favorite-card glass rounded-[30px] overflow-hidden"
+                data-category="beauty"
+            >
+
+                <div class="relative h-80 overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=90"
+                        alt="Beauty products"
+                        class="favorite-image w-full h-full object-cover"
+                    >
+
+                    <button
+                        onclick="removeFavorite(this)"
+                        class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/85 backdrop-blur flex items-center justify-center text-red-500 text-lg"
+                    >
+                        ♥
+                    </button>
+
+                    <span
+                        class="absolute bottom-4 left-4 bg-white/85 backdrop-blur px-4 py-2 rounded-full text-xs"
+                    >
+                        Beauty
+                    </span>
+
+                </div>
+
+
+                <div class="p-6">
+
+                    <p class="text-xs uppercase tracking-widest text-gray-400">
+                        BEAUTY
+                    </p>
+
+                    <h2 class="serif text-2xl mt-2">
+                        Beauty Shelf
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        Your curated beauty inspiration.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CARD 6 -->
+
+            <article
+                class="favorite-card glass rounded-[30px] overflow-hidden"
+                data-category="accessories"
+            >
+
+                <div class="relative h-80 overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=90"
+                        alt="Fashion necklace"
+                        class="favorite-image w-full h-full object-cover"
+                    >
+
+                    <button
+                        onclick="removeFavorite(this)"
+                        class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/85 backdrop-blur flex items-center justify-center text-red-500 text-lg"
+                    >
+                        ♥
+                    </button>
+
+                    <span
+                        class="absolute bottom-4 left-4 bg-white/85 backdrop-blur px-4 py-2 rounded-full text-xs"
+                    >
+                        Accessories
+                    </span>
+
+                </div>
+
+
+                <div class="p-6">
+
+                    <p class="text-xs uppercase tracking-widest text-gray-400">
+                        ACCESSORIES
+                    </p>
+
+                    <h2 class="serif text-2xl mt-2">
+                        Everyday Jewellery
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        Elegant pieces for every mood.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+
+        <!-- EMPTY STATE -->
+
+        <section
+            id="emptyState"
+            class="hidden glass rounded-[40px] p-12 md:p-20 text-center mt-7"
+        >
+
+            <div class="text-5xl">
+                ♡
+            </div>
+
+            <h2
+                class="serif text-4xl mt-5"
+            >
+                Nothing saved yet.
+            </h2>
+
+            <p
+                class="text-gray-500 max-w-md mx-auto mt-4 leading-7"
+            >
+                Start exploring LUMIÉ and save the looks,
+                beauty ideas and accessories you love.
+            </p>
+
+            <a
+                href="fashion.html"
+                class="main-btn inline-flex bg-black text-white px-7 py-4 rounded-full mt-7"
+            >
+                Explore Fashion →
+            </a>
+
+        </section>
+
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="border-t border-black/5 px-6 py-12">
+
+    <div class="max-w-7xl mx-auto text-center">
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+        <p class="text-sm text-gray-500 mt-3">
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="index.html">Home</a>
+
+            <a href="fashion.html">Fashion</a>
+
+            <a href="beauty.html">Beauty</a>
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="newsletter.html">Newsletter</a>
+
+            <a href="faq.html">FAQ</a>
+
+            <a href="privacy.html">Privacy</a>
+
+        </div>
+
+        <p class="text-xs text-gray-400 mt-8">
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE BOTTOM NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+        <a
+            href="search.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌕</span>
+            Search
+        </a>
+
+        <a
+            href="favorites.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♥</span>
+            Saved
+        </a>
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">●</span>
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+/* =========================
+   REMOVE FAVORITE
+========================= */
+
+function removeFavorite(button) {
+
+    const card =
+        button.closest(".favorite-card");
+
+    card.style.transform = "scale(.9)";
+    card.style.opacity = "0";
+
+    setTimeout(() => {
+
+        card.remove();
+
+        updateCount();
+        checkEmpty();
+
+    }, 300);
+
+}
+
+
+/* =========================
+   UPDATE COUNT
+========================= */
+
+function updateCount() {
+
+    const cards =
+        document.querySelectorAll(
+            ".favorite-card"
+        );
+
+    document
+        .getElementById("favoriteCount")
+        .textContent = cards.length;
+
+}
+
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+function checkEmpty() {
+
+    const cards =
+        document.querySelectorAll(
+            ".favorite-card"
+        );
+
+    const empty =
+        document.getElementById("emptyState");
+
+    if (cards.length === 0) {
+
+        empty.classList.remove("hidden");
+
+    }
+
+}
+
+
+/* =========================
+   FILTER
+========================= */
+
+function filterFavorites(category) {
+
+    const cards =
+        document.querySelectorAll(
+            ".favorite-card"
+        );
+
+    const buttons =
+        document.querySelectorAll(
+            ".filter-btn"
+        );
+
+
+    buttons.forEach(button => {
+
+        button.classList.remove(
+            "bg-black",
+            "text-white"
+        );
+
+        button.classList.add(
+            "bg-white/70"
+        );
+
+    });
+
+
+    event.currentTarget.classList.remove(
+        "bg-white/70"
+    );
+
+    event.currentTarget.classList.add(
+        "bg-black",
+        "text-white"
+    );
+
+
+    cards.forEach(card => {
+
+        if (
+            category === "all" ||
+            card.dataset.category === category
+        ) {
+
+            card.style.display = "";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Privacy Policy</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* =========================
+           GLASSMORPHISM
+        ========================= */
+
+        .glass {
+            background: rgba(255,255,255,0.58);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.07);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.62);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+        }
+
+        /* =========================
+           CONTENT CARD
+        ========================= */
+
+        .policy-card {
+            transition: all 0.35s ease;
+        }
+
+        .policy-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.09);
+        }
+
+        /* =========================
+           TABLE OF CONTENTS
+        ========================= */
+
+        .toc-link {
+            transition: all 0.25s ease;
+        }
+
+        .toc-link:hover {
+            padding-left: 7px;
+        }
+
+        /* =========================
+           MOBILE NAV
+        ========================= */
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,0.8);
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+
+            .mobile-nav {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            body {
+                padding-bottom: 90px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <!-- DESKTOP NAV -->
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a
+                    href="index.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Home
+                </a>
+
+                <a
+                    href="fashion.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Fashion
+                </a>
+
+                <a
+                    href="beauty.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Beauty
+                </a>
+
+                <a
+                    href="accessories.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Accessories
+                </a>
+
+                <a
+                    href="trending.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Trending
+                </a>
+
+                <a
+                    href="blog.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Blog
+                </a>
+
+                <a
+                    href="profile.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Profile
+                </a>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="wishlist.html"
+                    class="hidden sm:flex w-10 h-10 rounded-full hover:bg-black/5 items-center justify-center text-xl"
+                >
+                    ♡
+                </a>
+
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="fashion.html">
+                    Fashion
+                </a>
+
+                <a href="beauty.html">
+                    Beauty
+                </a>
+
+                <a href="accessories.html">
+                    Accessories
+                </a>
+
+                <a href="trending.html">
+                    Trending
+                </a>
+
+                <a href="blog.html">
+                    Blog
+                </a>
+
+                <a href="profile.html">
+                    Profile
+                </a>
+
+                <a href="wishlist.html">
+                    Wishlist ♡
+                </a>
+
+                <a href="search.html">
+                    Search
+                </a>
+
+                <a href="settings.html">
+                    Settings
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="pt-32 pb-24">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="px-6">
+
+    <div class="max-w-6xl mx-auto">
+
+        <div
+            class="glass rounded-[40px] p-8 md:p-14 relative overflow-hidden"
+        >
+
+            <!-- Decorative circles -->
+
+            <div
+                class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-pink-200/30 blur-3xl"
+            ></div>
+
+
+            <div
+                class="absolute -left-20 -bottom-24 w-72 h-72 rounded-full bg-purple-200/20 blur-3xl"
+            ></div>
+
+
+            <div class="relative">
+
+                <p
+                    class="uppercase tracking-[5px] text-xs text-gray-400"
+                >
+                    LUMIÉ • YOUR PRIVACY
+                </p>
+
+
+                <h1
+                    class="serif text-5xl md:text-7xl mt-5"
+                >
+                    Privacy
+                    <i>Policy</i>
+                </h1>
+
+
+                <p
+                    class="text-gray-500 max-w-2xl mt-6 leading-7"
+                >
+                    Your privacy matters to us. This page
+                    explains how LUMIÉ handles information
+                    when you use our website and services.
+                </p>
+
+
+                <div
+                    class="flex flex-wrap gap-3 mt-7"
+                >
+
+                    <span
+                        class="bg-white/70 px-5 py-2.5 rounded-full text-xs"
+                    >
+                        🔒 Privacy First
+                    </span>
+
+                    <span
+                        class="bg-white/70 px-5 py-2.5 rounded-full text-xs"
+                    >
+                        ✨ Transparent
+                    </span>
+
+                    <span
+                        class="bg-white/70 px-5 py-2.5 rounded-full text-xs"
+                    >
+                        🛡️ Secure
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CONTENT
+===================================================== -->
+
+<section class="px-6 mt-8">
+
+    <div
+        class="max-w-6xl mx-auto grid lg:grid-cols-[280px_1fr] gap-7"
+    >
+
+
+        <!-- =============================================
+             TABLE OF CONTENTS
+        ============================================== -->
+
+        <aside>
+
+            <div
+                class="glass rounded-[30px] p-6 lg:sticky lg:top-28"
+            >
+
+                <p
+                    class="uppercase tracking-[3px] text-xs text-gray-400"
+                >
+                    ON THIS PAGE
+                </p>
+
+
+                <div
+                    class="flex flex-col gap-4 mt-6 text-sm"
+                >
+
+                    <a
+                        href="#information"
+                        class="toc-link"
+                    >
+                        01. Information We Collect
+                    </a>
+
+                    <a
+                        href="#usage"
+                        class="toc-link"
+                    >
+                        02. How We Use Information
+                    </a>
+
+                    <a
+                        href="#cookies"
+                        class="toc-link"
+                    >
+                        03. Cookies
+                    </a>
+
+                    <a
+                        href="#sharing"
+                        class="toc-link"
+                    >
+                        04. Information Sharing
+                    </a>
+
+                    <a
+                        href="#security"
+                        class="toc-link"
+                    >
+                        05. Security
+                    </a>
+
+                    <a
+                        href="#rights"
+                        class="toc-link"
+                    >
+                        06. Your Choices
+                    </a>
+
+                    <a
+                        href="#children"
+                        class="toc-link"
+                    >
+                        07. Children's Privacy
+                    </a>
+
+                    <a
+                        href="#changes"
+                        class="toc-link"
+                    >
+                        08. Policy Changes
+                    </a>
+
+                    <a
+                        href="#contact"
+                        class="toc-link"
+                    >
+                        09. Contact Us
+                    </a>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =============================================
+             POLICY CONTENT
+        ============================================== -->
+
+        <div class="space-y-6">
+
+
+            <!-- INFORMATION -->
+
+            <article
+                id="information"
+                class="policy-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    01
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Information We Collect
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    When you create an account or interact
+                    with LUMIÉ, you may provide information
+                    such as your name, email address, profile
+                    information and preferences.
+                </p>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-4"
+                >
+                    We may also collect basic technical
+                    information such as browser type,
+                    device information and general usage
+                    activity to improve the experience.
+                </p>
+
+            </article>
+
+
+
+            <!-- USAGE -->
+
+            <article
+                id="usage"
+                class="policy-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    02
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    How We Use Information
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    Information may be used to provide,
+                    personalize and improve LUMIÉ features.
+                </p>
+
+
+                <ul
+                    class="mt-5 space-y-3 text-gray-500"
+                >
+
+                    <li class="flex gap-3">
+                        <span>✦</span>
+                        Personalize your content experience.
+                    </li>
+
+                    <li class="flex gap-3">
+                        <span>✦</span>
+                        Maintain and improve website functionality.
+                    </li>
+
+                    <li class="flex gap-3">
+                        <span>✦</span>
+                        Provide account and customer support.
+                    </li>
+
+                    <li class="flex gap-3">
+                        <span>✦</span>
+                        Help protect the security of our services.
+                    </li>
+
+                </ul>
+
+            </article>
+
+
+
+            <!-- COOKIES -->
+
+            <article
+                id="cookies"
+                class="policy-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    03
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Cookies
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    LUMIÉ may use cookies or similar
+                    technologies to remember preferences,
+                    maintain sessions and understand how
+                    visitors interact with the website.
+                </p>
+
+
+                <div
+                    class="mt-6 bg-white/50 rounded-2xl p-5"
+                >
+
+                    <p class="font-semibold">
+                        Your choice matters
+                    </p>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        You can manage cookies through your
+                        browser settings.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- SHARING -->
+
+            <article
+                id="sharing"
+                class="policy-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    04
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Information Sharing
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    LUMIÉ does not sell personal information
+                    simply because you use the website.
+                    Information may only be shared when
+                    necessary to operate services, comply
+                    with legal obligations or protect users
+                    and the platform.
+                </p>
+
+            </article>
+
+
+
+            <!-- SECURITY -->
+
+            <article
+                id="security"
+                class="policy-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    05
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Security
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    We aim to use reasonable technical and
+                    organizational measures to protect
+                    information from unauthorized access,
+                    alteration or misuse.
+                </p>
+
+
+                <div
+                    class="grid sm:grid-cols-3 gap-4 mt-7"
+                >
+
+                    <div
+                        class="bg-white/50 rounded-2xl p-5"
+                    >
+
+                        <div class="text-2xl">
+                            🔐
+                        </div>
+
+                        <p class="font-semibold mt-3">
+                            Protection
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="bg-white/50 rounded-2xl p-5"
+                    >
+
+                        <div class="text-2xl">
+                            🛡️
+                        </div>
+
+                        <p class="font-semibold mt-3">
+                            Privacy
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="bg-white/50 rounded-2xl p-5"
+                    >
+
+                        <div class="text-2xl">
+                            ✓
+                        </div>
+
+                        <p class="font-semibold mt-3">
+                            Control
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- RIGHTS -->
+
+            <article
+                id="rights"
+                class="policy-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    06
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Your Choices
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    Depending on the features available to
+                    you, you may be able to update your
+                    profile information, manage notification
+                    preferences, control privacy settings or
+                    request account deletion.
+                </p>
+
+
+                <a
+                    href="settings.html"
+                    class="inline-block bg-black text-white px-6 py-3 rounded-full mt-6 text-sm"
+                >
+                    Manage Settings →
+                </a>
+
+            </article>
+
+
+
+            <!-- CHILDREN -->
+
+            <article
+                id="children"
+                class="policy-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    07
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Children's Privacy
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    LUMIÉ is designed as a lifestyle and
+                    fashion platform. Users should provide
+                    information only when they are legally
+                    permitted to use the service in their
+                    jurisdiction.
+                </p>
+
+            </article>
+
+
+
+            <!-- CHANGES -->
+
+            <article
+                id="changes"
+                class="policy-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    08
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Policy Changes
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    We may update this policy from time to
+                    time as LUMIÉ evolves. Any updated version
+                    should display a revised effective date.
+                </p>
+
+
+                <div
+                    class="mt-6 bg-white/50 rounded-2xl p-5"
+                >
+
+                    <p class="text-sm text-gray-500">
+                        Last updated
+                    </p>
+
+                    <p class="font-semibold mt-1">
+                        August 2026
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CONTACT -->
+
+            <article
+                id="contact"
+                class="policy-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    09
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Contact Us
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    If you have questions about this privacy
+                    policy or how your information is handled,
+                    we'd love to hear from you.
+                </p>
+
+
+                <a
+                    href="contact.html"
+                    class="inline-flex items-center gap-2 bg-black text-white px-7 py-3.5 rounded-full mt-6 text-sm hover:-translate-y-1 transition"
+                >
+                    Contact LUMIÉ
+                    <span>→</span>
+                </a>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-12"
+>
+
+    <div
+        class="max-w-7xl mx-auto text-center"
+    >
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+
+        <p
+            class="text-sm text-gray-500 mt-3"
+        >
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="fashion.html">
+                Fashion
+            </a>
+
+            <a href="beauty.html">
+                Beauty
+            </a>
+
+            <a href="blog.html">
+                Blog
+            </a>
+
+            <a href="wishlist.html">
+                Wishlist
+            </a>
+
+            <a href="settings.html">
+                Settings
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+
+        <p
+            class="text-xs text-gray-400 mt-8"
+        >
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+
+        <a
+            href="search.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌕</span>
+            Search
+        </a>
+
+
+        <a
+            href="wishlist.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♥</span>
+            Saved
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">●</span>
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | FAQ</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* =========================
+           BACKGROUND
+        ========================= */
+
+        .orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(80px);
+            opacity: 0.32;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb-one {
+            width: 320px;
+            height: 320px;
+            background: #eadcff;
+            top: 12%;
+            left: -120px;
+        }
+
+        .orb-two {
+            width: 350px;
+            height: 350px;
+            background: #ffd9e8;
+            right: -130px;
+            bottom: 8%;
+        }
+
+        /* =========================
+           GLASS
+        ========================= */
+
+        .glass {
+            background: rgba(255,255,255,0.58);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.78);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.07);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.65);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+        }
+
+        /* =========================
+           FAQ
+        ========================= */
+
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 45px rgba(0,0,0,0.06);
+        }
+
+        .faq-question {
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition:
+                max-height 0.4s ease,
+                opacity 0.3s ease,
+                padding 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            opacity: 1;
+            padding-top: 15px;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search-box {
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            box-shadow: 0 0 0 4px rgba(0,0,0,0.05);
+        }
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .main-btn {
+            transition: all 0.3s ease;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        /* =========================
+           MOBILE NAV
+        ========================= */
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,0.8);
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+
+            .mobile-nav {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            body {
+                padding-bottom: 90px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- Background -->
+
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <!-- DESKTOP NAV -->
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a href="index.html"
+                   class="hover:opacity-50 transition">
+                    Home
+                </a>
+
+                <a href="fashion.html"
+                   class="hover:opacity-50 transition">
+                    Fashion
+                </a>
+
+                <a href="beauty.html"
+                   class="hover:opacity-50 transition">
+                    Beauty
+                </a>
+
+                <a href="accessories.html"
+                   class="hover:opacity-50 transition">
+                    Accessories
+                </a>
+
+                <a href="trending.html"
+                   class="hover:opacity-50 transition">
+                    Trending
+                </a>
+
+                <a href="blog.html"
+                   class="hover:opacity-50 transition">
+                    Blog
+                </a>
+
+                <a href="profile.html"
+                   class="hover:opacity-50 transition">
+                    Profile
+                </a>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="wishlist.html"
+                    class="hidden sm:flex w-10 h-10 rounded-full hover:bg-black/5 items-center justify-center text-xl"
+                >
+                    ♡
+                </a>
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">Home</a>
+
+                <a href="fashion.html">Fashion</a>
+
+                <a href="beauty.html">Beauty</a>
+
+                <a href="accessories.html">Accessories</a>
+
+                <a href="trending.html">Trending</a>
+
+                <a href="blog.html">Blog</a>
+
+                <a href="profile.html">Profile</a>
+
+                <a href="wishlist.html">Wishlist ♡</a>
+
+                <a href="search.html">Search</a>
+
+                <a href="settings.html">Settings</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="pt-32 pb-24">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="px-6">
+
+    <div class="max-w-4xl mx-auto text-center">
+
+        <div class="glass rounded-[40px] p-8 md:p-14">
+
+            <p
+                class="uppercase tracking-[5px] text-xs text-gray-400"
+            >
+                NEED A LITTLE HELP?
+            </p>
+
+
+            <h1
+                class="serif text-5xl md:text-7xl mt-5 leading-tight"
+            >
+                Frequently
+                <br>
+                <i>asked questions.</i>
+            </h1>
+
+
+            <p
+                class="text-gray-500 leading-7 max-w-xl mx-auto mt-6"
+            >
+                Everything you need to know about LUMIÉ,
+                your account and discovering your favourite
+                fashion and beauty inspiration.
+            </p>
+
+
+            <!-- SEARCH -->
+
+            <div class="relative max-w-xl mx-auto mt-8">
+
+                <span
+                    class="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-lg"
+                >
+                    ⌕
+                </span>
+
+                <input
+                    id="faqSearch"
+                    type="text"
+                    placeholder="Search your question..."
+                    oninput="searchFAQ()"
+                    class="search-box w-full bg-white/70 border border-white rounded-full px-12 py-4 outline-none"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FAQ SECTION
+===================================================== -->
+
+<section class="px-6 mt-10">
+
+    <div class="max-w-4xl mx-auto">
+
+
+        <!-- ACCOUNT -->
+
+        <div class="mb-8">
+
+            <div class="flex items-center gap-3 mb-4">
+
+                <span class="text-xl">
+                    👤
+                </span>
+
+                <h2 class="serif text-2xl">
+                    Account
+                </h2>
+
+            </div>
+
+
+            <div class="space-y-3">
+
+
+                <div
+                    class="faq-item glass rounded-3xl p-5"
+                >
+
+                    <div
+                        class="faq-question flex items-center justify-between gap-5"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span class="font-semibold">
+                            How do I create a LUMIÉ account?
+                        </span>
+
+                        <span
+                            class="faq-icon text-2xl font-light"
+                        >
+                            +
+                        </span>
+
+                    </div>
+
+
+                    <div class="faq-answer text-gray-500 leading-7">
+
+                        You can create an account by visiting
+                        the Sign Up page and entering your name,
+                        email address and password.
+
+                    </div>
+
+                </div>
+
+
+
+                <div
+                    class="faq-item glass rounded-3xl p-5"
+                >
+
+                    <div
+                        class="faq-question flex items-center justify-between gap-5"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span class="font-semibold">
+                            I forgot my password. What should I do?
+                        </span>
+
+                        <span
+                            class="faq-icon text-2xl font-light"
+                        >
+                            +
+                        </span>
+
+                    </div>
+
+
+                    <div class="faq-answer text-gray-500 leading-7">
+
+                        Visit the Forgot Password page and
+                        follow the instructions to reset your
+                        password.
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FASHION -->
+
+        <div class="mb-8">
+
+            <div class="flex items-center gap-3 mb-4">
+
+                <span class="text-xl">
+                    👗
+                </span>
+
+                <h2 class="serif text-2xl">
+                    Fashion & Beauty
+                </h2>
+
+            </div>
+
+
+            <div class="space-y-3">
+
+
+                <div
+                    class="faq-item glass rounded-3xl p-5"
+                >
+
+                    <div
+                        class="faq-question flex items-center justify-between gap-5"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span class="font-semibold">
+                            What can I discover on LUMIÉ?
+                        </span>
+
+                        <span
+                            class="faq-icon text-2xl font-light"
+                        >
+                            +
+                        </span>
+
+                    </div>
+
+
+                    <div class="faq-answer text-gray-500 leading-7">
+
+                        LUMIÉ brings together fashion,
+                        beauty, accessories, trends, lifestyle
+                        inspiration and editorial stories.
+
+                    </div>
+
+                </div>
+
+
+
+                <div
+                    class="faq-item glass rounded-3xl p-5"
+                >
+
+                    <div
+                        class="faq-question flex items-center justify-between gap-5"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span class="font-semibold">
+                            Where can I find trending styles?
+                        </span>
+
+                        <span
+                            class="faq-icon text-2xl font-light"
+                        >
+                            +
+                        </span>
+
+                    </div>
+
+
+                    <div class="faq-answer text-gray-500 leading-7">
+
+                        Visit the Trending page to discover
+                        popular looks, aesthetics and fashion
+                        inspiration.
+
+                    </div>
+
+                </div>
+
+
+
+                <div
+                    class="faq-item glass rounded-3xl p-5"
+                >
+
+                    <div
+                        class="faq-question flex items-center justify-between gap-5"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span class="font-semibold">
+                            Can I save my favourite looks?
+                        </span>
+
+                        <span
+                            class="faq-icon text-2xl font-light"
+                        >
+                            +
+                        </span>
+
+                    </div>
+
+
+                    <div class="faq-answer text-gray-500 leading-7">
+
+                        Yes. Use the wishlist feature to save
+                        the looks and inspiration you want to
+                        revisit later.
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- NEWSLETTER -->
+
+        <div class="mb-8">
+
+            <div class="flex items-center gap-3 mb-4">
+
+                <span class="text-xl">
+                    💌
+                </span>
+
+                <h2 class="serif text-2xl">
+                    Newsletter
+                </h2>
+
+            </div>
+
+
+            <div class="space-y-3">
+
+
+                <div
+                    class="faq-item glass rounded-3xl p-5"
+                >
+
+                    <div
+                        class="faq-question flex items-center justify-between gap-5"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span class="font-semibold">
+                            What is the LUMIÉ newsletter?
+                        </span>
+
+                        <span
+                            class="faq-icon text-2xl font-light"
+                        >
+                            +
+                        </span>
+
+                    </div>
+
+
+                    <div class="faq-answer text-gray-500 leading-7">
+
+                        It is a curated collection of fashion,
+                        beauty, lifestyle and trending
+                        inspiration delivered to your inbox.
+
+                    </div>
+
+                </div>
+
+
+
+                <div
+                    class="faq-item glass rounded-3xl p-5"
+                >
+
+                    <div
+                        class="faq-question flex items-center justify-between gap-5"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span class="font-semibold">
+                            How can I subscribe?
+                        </span>
+
+                        <span
+                            class="faq-icon text-2xl font-light"
+                        >
+                            +
+                        </span>
+
+                    </div>
+
+
+                    <div class="faq-answer text-gray-500 leading-7">
+
+                        Visit our Newsletter page and enter
+                        your email address to join the LUMIÉ
+                        community.
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PRIVACY -->
+
+        <div class="mb-8">
+
+            <div class="flex items-center gap-3 mb-4">
+
+                <span class="text-xl">
+                    🔒
+                </span>
+
+                <h2 class="serif text-2xl">
+                    Privacy
+                </h2>
+
+            </div>
+
+
+            <div class="space-y-3">
+
+
+                <div
+                    class="faq-item glass rounded-3xl p-5"
+                >
+
+                    <div
+                        class="faq-question flex items-center justify-between gap-5"
+                        onclick="toggleFAQ(this)"
+                    >
+
+                        <span class="font-semibold">
+                            How is my information handled?
+                        </span>
+
+                        <span
+                            class="faq-icon text-2xl font-light"
+                        >
+                            +
+                        </span>
+
+                    </div>
+
+
+                    <div class="faq-answer text-gray-500 leading-7">
+
+                        LUMIÉ is designed with user privacy in
+                        mind. Please visit the Privacy Policy
+                        page for the complete details.
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- NO RESULTS -->
+
+        <div
+            id="noResults"
+            class="hidden glass rounded-3xl p-10 text-center"
+        >
+
+            <div class="text-4xl">
+                ✨
+            </div>
+
+            <h3
+                class="serif text-2xl mt-4"
+            >
+                Nothing found.
+            </h3>
+
+            <p
+                class="text-gray-500 mt-2"
+            >
+                Try searching with another word.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CONTACT CTA
+===================================================== -->
+
+<section class="px-6 mt-10">
+
+    <div class="max-w-4xl mx-auto">
+
+        <div
+            class="glass rounded-[40px] p-10 md:p-14 text-center"
+        >
+
+            <div class="text-3xl">
+                ♡
+            </div>
+
+
+            <h2
+                class="serif text-4xl md:text-5xl mt-4"
+            >
+                Still have a
+                <i>question?</i>
+            </h2>
+
+
+            <p
+                class="text-gray-500 max-w-xl mx-auto mt-4"
+            >
+                We'd love to hear from you.
+                Send us a message and we'll help you out.
+            </p>
+
+
+            <a
+                href="contact.html"
+                class="main-btn inline-flex bg-black text-white px-7 py-4 rounded-full mt-7"
+            >
+                Contact LUMIÉ →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-12"
+>
+
+    <div
+        class="max-w-7xl mx-auto text-center"
+    >
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+
+        <p
+            class="text-sm text-gray-500 mt-3"
+        >
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="fashion.html">
+                Fashion
+            </a>
+
+            <a href="beauty.html">
+                Beauty
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+            <a href="newsletter.html">
+                Newsletter
+            </a>
+
+            <a href="privacy.html">
+                Privacy
+            </a>
+
+            <a href="terms.html">
+                Terms
+            </a>
+
+        </div>
+
+
+        <p
+            class="text-xs text-gray-400 mt-8"
+        >
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE BOTTOM NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+
+        <a
+            href="search.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌕</span>
+            Search
+        </a>
+
+
+        <a
+            href="wishlist.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♥</span>
+            Saved
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">●</span>
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+
+/* =========================
+   FAQ ACCORDION
+========================= */
+
+function toggleFAQ(question) {
+
+    const item =
+        question.parentElement;
+
+    const allItems =
+        document.querySelectorAll(".faq-item");
+
+
+    allItems.forEach(faq => {
+
+        if (faq !== item) {
+
+            faq.classList.remove("active");
+
+        }
+
+    });
+
+
+    item.classList.toggle("active");
+
+}
+
+
+
+/* =========================
+   FAQ SEARCH
+========================= */
+
+function searchFAQ() {
+
+    const search =
+        document
+            .getElementById("faqSearch")
+            .value
+            .toLowerCase()
+            .trim();
+
+
+    const items =
+        document.querySelectorAll(".faq-item");
+
+
+    const sections =
+        document.querySelectorAll(
+            "section .mb-8"
+        );
+
+
+    let found = false;
+
+
+    items.forEach(item => {
+
+        const text =
+            item.innerText.toLowerCase();
+
+
+        if (
+            search === "" ||
+            text.includes(search)
+        ) {
+
+            item.style.display = "";
+
+            found = true;
+
+        } else {
+
+            item.style.display = "none";
+
+        }
+
+    });
+
+
+    document
+        .getElementById("noResults")
+        .classList.toggle(
+            "hidden",
+            found || search === ""
+        );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

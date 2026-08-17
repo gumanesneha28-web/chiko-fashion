@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Product Details</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(100px);
+            opacity: .28;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb-one {
+            width: 350px;
+            height: 350px;
+            background: #e4d8ff;
+            top: 5%;
+            left: -140px;
+        }
+
+        .orb-two {
+            width: 380px;
+            height: 380px;
+            background: #ffd6e6;
+            right: -150px;
+            bottom: 5%;
+        }
+
+        .glass {
+            background: rgba(255,255,255,.64);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.85);
+            box-shadow: 0 25px 70px rgba(0,0,0,.07);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,.72);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.85);
+        }
+
+        .product-main-image {
+            transition: transform .5s ease;
+        }
+
+        .main-image-wrapper:hover .product-main-image {
+            transform: scale(1.04);
+        }
+
+        .thumbnail {
+            transition: all .25s ease;
+        }
+
+        .thumbnail.active {
+            border: 2px solid #191817;
+            opacity: 1;
+        }
+
+        .size-btn {
+            transition: all .2s ease;
+        }
+
+        .size-btn:hover {
+            border-color: #191817;
+        }
+
+        .size-btn.active {
+            background: #191817;
+            color: white;
+            border-color: #191817;
+        }
+
+        .quantity-btn {
+            transition: .2s ease;
+        }
+
+        .quantity-btn:hover {
+            background: #191817;
+            color: white;
+        }
+
+        .main-btn {
+            transition: all .3s ease;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,.15);
+        }
+
+        .heart-btn {
+            transition: .25s ease;
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .heart-btn.active {
+            background: #191817;
+            color: white;
+        }
+
+        .feature-card {
+            transition: .3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,.8);
+            box-shadow: 0 15px 40px rgba(0,0,0,.15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 767px) {
+            body {
+                padding-bottom: 90px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a href="index.html"
+                   class="hover:opacity-50 transition">
+                    Home
+                </a>
+
+                <a href="fashion.html"
+                   class="hover:opacity-50 transition">
+                    Fashion
+                </a>
+
+                <a href="beauty.html"
+                   class="hover:opacity-50 transition">
+                    Beauty
+                </a>
+
+                <a href="accessories.html"
+                   class="hover:opacity-50 transition">
+                    Accessories
+                </a>
+
+                <a href="trending.html"
+                   class="hover:opacity-50 transition">
+                    Trending
+                </a>
+
+                <a href="shop.html"
+                   class="font-semibold">
+                    Shop
+                </a>
+
+                <a href="blog.html"
+                   class="hover:opacity-50 transition">
+                    Blog
+                </a>
+
+                <a href="profile.html"
+                   class="hover:opacity-50 transition">
+                    Profile
+                </a>
+
+            </div>
+
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="search.html"
+                    class="hidden md:flex w-10 h-10 rounded-full bg-white items-center justify-center hover:bg-black hover:text-white transition"
+                >
+                    🔎
+                </a>
+
+                <a
+                    href="wishlist.html"
+                    class="hidden md:flex w-10 h-10 rounded-full bg-white items-center justify-center hover:bg-black hover:text-white transition"
+                >
+                    ♡
+                </a>
+
+                <a
+                    href="cart.html"
+                    class="hidden md:flex w-10 h-10 rounded-full bg-white items-center justify-center hover:bg-black hover:text-white transition"
+                >
+                    🛍️
+                </a>
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">Home</a>
+                <a href="fashion.html">Fashion</a>
+                <a href="beauty.html">Beauty</a>
+                <a href="accessories.html">Accessories</a>
+                <a href="trending.html">Trending</a>
+                <a href="shop.html">Shop</a>
+                <a href="search.html">Search</a>
+                <a href="wishlist.html">Wishlist ♡</a>
+                <a href="cart.html">Bag 🛍️</a>
+                <a href="profile.html">Profile</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="pt-32 pb-24 px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+
+        <!-- BREADCRUMB -->
+
+        <div
+            class="flex items-center gap-2 text-sm text-gray-400 mb-8"
+        >
+
+            <a
+                href="shop.html"
+                class="hover:text-black transition"
+            >
+                Shop
+            </a>
+
+            <span>→</span>
+
+            <span id="breadcrumbName">
+                Product
+            </span>
+
+        </div>
+
+
+
+        <!-- PRODUCT -->
+
+        <section
+            class="grid lg:grid-cols-2 gap-8"
+        >
+
+
+            <!-- =================================================
+                 IMAGE GALLERY
+            ================================================= -->
+
+            <div>
+
+                <div
+                    class="main-image-wrapper glass rounded-[35px] overflow-hidden"
+                >
+
+                    <div class="h-[500px] md:h-[680px]">
+
+                        <img
+                            id="mainImage"
+                            src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1400&q=90"
+                            alt="Satin Slip Dress"
+                            class="product-main-image w-full h-full object-cover"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- THUMBNAILS -->
+
+                <div
+                    id="thumbnailContainer"
+                    class="grid grid-cols-4 gap-3 mt-4"
+                >
+
+                    <button
+                        onclick="changeImage(0)"
+                        class="thumbnail active rounded-2xl overflow-hidden"
+                    >
+
+                        <img
+                            src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=500&q=85"
+                            class="w-full h-28 object-cover"
+                            alt="Product image 1"
+                        >
+
+                    </button>
+
+
+                    <button
+                        onclick="changeImage(1)"
+                        class="thumbnail rounded-2xl overflow-hidden opacity-70"
+                    >
+
+                        <img
+                            src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=500&q=85"
+                            class="w-full h-28 object-cover"
+                            alt="Product image 2"
+                        >
+
+                    </button>
+
+
+                    <button
+                        onclick="changeImage(2)"
+                        class="thumbnail rounded-2xl overflow-hidden opacity-70"
+                    >
+
+                        <img
+                            src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=500&q=85"
+                            class="w-full h-28 object-cover"
+                            alt="Product image 3"
+                        >
+
+                    </button>
+
+
+                    <button
+                        onclick="changeImage(3)"
+                        class="thumbnail rounded-2xl overflow-hidden opacity-70"
+                    >
+
+                        <img
+                            src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=500&q=85"
+                            class="w-full h-28 object-cover"
+                            alt="Product image 4"
+                        >
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PRODUCT INFO
+            ================================================= -->
+
+            <div
+                class="glass rounded-[35px] p-7 md:p-10 lg:p-12"
+            >
+
+                <div
+                    class="flex items-start justify-between gap-5"
+                >
+
+                    <div>
+
+                        <p
+                            class="uppercase tracking-[4px] text-xs text-gray-400"
+                        >
+                            LUMIÉ EDIT
+                        </p>
+
+                        <h1
+                            id="productName"
+                            class="serif text-4xl md:text-5xl mt-3"
+                        >
+                            Satin Slip Dress
+                        </h1>
+
+                    </div>
+
+
+                    <button
+                        id="wishlistButton"
+                        onclick="toggleWishlist()"
+                        class="heart-btn w-12 h-12 rounded-full bg-white flex items-center justify-center text-xl shrink-0"
+                    >
+                        ♡
+                    </button>
+
+                </div>
+
+
+
+                <!-- RATING -->
+
+                <div
+                    class="flex items-center gap-3 mt-5"
+                >
+
+                    <div class="text-sm">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+
+                    <span class="text-sm text-gray-500">
+                        4.8
+                    </span>
+
+                    <span class="text-sm text-gray-400">
+                        • 126 reviews
+                    </span>
+
+                </div>
+
+
+
+                <!-- PRICE -->
+
+                <div
+                    class="flex items-center gap-3 mt-7"
+                >
+
+                    <span
+                        id="productPrice"
+                        class="text-2xl font-bold"
+                    >
+                        ₹1,899
+                    </span>
+
+                    <span
+                        id="productOldPrice"
+                        class="text-gray-400 line-through"
+                    >
+                        ₹2,499
+                    </span>
+
+                    <span
+                        class="text-xs bg-black text-white px-3 py-1 rounded-full"
+                    >
+                        24% OFF
+                    </span>
+
+                </div>
+
+
+
+                <!-- DESCRIPTION -->
+
+                <p
+                    id="productDescription"
+                    class="text-gray-500 leading-7 mt-6"
+                >
+                    A timeless satin silhouette designed for
+                    effortless elegance. Perfect for dinner dates,
+                    evening plans and special occasions.
+                </p>
+
+
+
+                <!-- DIVIDER -->
+
+                <div
+                    class="border-t border-black/10 my-7"
+                ></div>
+
+
+
+                <!-- SIZE -->
+
+                <div>
+
+                    <div
+                        class="flex items-center justify-between"
+                    >
+
+                        <h3 class="font-semibold">
+                            Select Size
+                        </h3>
+
+                        <button
+                            onclick="showSizeGuide()"
+                            class="text-sm underline"
+                        >
+                            Size Guide
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="flex gap-3 mt-4"
+                    >
+
+                        <button
+                            onclick="selectSize(this)"
+                            class="size-btn w-14 h-12 rounded-xl border border-black/10 bg-white"
+                        >
+                            XS
+                        </button>
+
+                        <button
+                            onclick="selectSize(this)"
+                            class="size-btn w-14 h-12 rounded-xl border border-black/10 bg-white"
+                        >
+                            S
+                        </button>
+
+                        <button
+                            onclick="selectSize(this)"
+                            class="size-btn active w-14 h-12 rounded-xl border border-black/10"
+                        >
+                            M
+                        </button>
+
+                        <button
+                            onclick="selectSize(this)"
+                            class="size-btn w-14 h-12 rounded-xl border border-black/10 bg-white"
+                        >
+                            L
+                        </button>
+
+                        <button
+                            onclick="selectSize(this)"
+                            class="size-btn w-14 h-12 rounded-xl border border-black/10 bg-white"
+                        >
+                            XL
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- QUANTITY -->
+
+                <div class="mt-7">
+
+                    <h3 class="font-semibold">
+                        Quantity
+                    </h3>
+
+
+                    <div
+                        class="inline-flex items-center bg-white rounded-full mt-4 p-1"
+                    >
+
+                        <button
+                            onclick="changeQuantity(-1)"
+                            class="quantity-btn w-10 h-10 rounded-full"
+                        >
+                            −
+                        </button>
+
+                        <span
+                            id="quantity"
+                            class="w-12 text-center font-semibold"
+                        >
+                            1
+                        </span>
+
+                        <button
+                            onclick="changeQuantity(1)"
+                            class="quantity-btn w-10 h-10 rounded-full"
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BUTTONS -->
+
+                <div
+                    class="grid sm:grid-cols-2 gap-3 mt-8"
+                >
+
+                    <button
+                        onclick="addToBag()"
+                        class="main-btn bg-black text-white py-4 rounded-full font-semibold"
+                    >
+                        Add to Bag 🛍️
+                    </button>
+
+                    <button
+                        onclick="buyNow()"
+                        class="main-btn bg-white border border-black/10 py-4 rounded-full font-semibold"
+                    >
+                        Buy Now →
+                    </button>
+
+                </div>
+
+
+
+                <!-- DELIVERY -->
+
+                <div
+                    class="mt-8 space-y-4"
+                >
+
+                    <div
+                        class="flex gap-4 items-center"
+                    >
+
+                        <div
+                            class="w-11 h-11 rounded-full bg-white flex items-center justify-center"
+                        >
+                            🚚
+                        </div>
+
+                        <div>
+
+                            <p class="font-semibold text-sm">
+                                Free delivery
+                            </p>
+
+                            <p class="text-xs text-gray-500">
+                                On orders above ₹999
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="flex gap-4 items-center"
+                    >
+
+                        <div
+                            class="w-11 h-11 rounded-full bg-white flex items-center justify-center"
+                        >
+                            ↩️
+                        </div>
+
+                        <div>
+
+                            <p class="font-semibold text-sm">
+                                Easy returns
+                            </p>
+
+                            <p class="text-xs text-gray-500">
+                                7-day return policy
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="flex gap-4 items-center"
+                    >
+
+                        <div
+                            class="w-11 h-11 rounded-full bg-white flex items-center justify-center"
+                        >
+                            🔒
+                        </div>
+
+                        <div>
+
+                            <p class="font-semibold text-sm">
+                                Secure checkout
+                            </p>
+
+                            <p class="text-xs text-gray-500">
+                                Your payment information is protected
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             DETAILS
+        ===================================================== -->
+
+        <section class="mt-10">
+
+            <div
+                class="grid md:grid-cols-3 gap-5"
+            >
+
+                <div
+                    class="feature-card glass rounded-[30px] p-7"
+                >
+
+                    <span class="text-3xl">
+                        ✨
+                    </span>
+
+                    <h3
+                        class="serif text-2xl mt-4"
+                    >
+                        Premium feel
+                    </h3>
+
+                    <p
+                        class="text-sm text-gray-500 leading-6 mt-2"
+                    >
+                        Thoughtfully selected pieces that
+                        bring effortless style to your wardrobe.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="feature-card glass rounded-[30px] p-7"
+                >
+
+                    <span class="text-3xl">
+                        ♡
+                    </span>
+
+                    <h3
+                        class="serif text-2xl mt-4"
+                    >
+                        Curated for you
+                    </h3>
+
+                    <p
+                        class="text-sm text-gray-500 leading-6 mt-2"
+                    >
+                        Discover pieces inspired by modern
+                        fashion and timeless aesthetics.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="feature-card glass rounded-[30px] p-7"
+                >
+
+                    <span class="text-3xl">
+                        🌿
+                    </span>
+
+                    <h3
+                        class="serif text-2xl mt-4"
+                    >
+                        Easy everyday style
+                    </h3>
+
+                    <p
+                        class="text-sm text-gray-500 leading-6 mt-2"
+                    >
+                        Versatile pieces designed to work
+                        across different occasions.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             BACK TO SHOP
+        ===================================================== -->
+
+        <div class="text-center mt-12">
+
+            <a
+                href="shop.html"
+                class="main-btn inline-block bg-black text-white px-7 py-4 rounded-full"
+            >
+                ← Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-12"
+>
+
+    <div class="max-w-7xl mx-auto text-center">
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+        <p class="text-sm text-gray-500 mt-3">
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+
+        </div>
+
+        <p class="text-xs text-gray-400 mt-8">
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+        <a
+            href="shop.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">✦</span>
+            Shop
+        </a>
+
+        <a
+            href="wishlist.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♥</span>
+            Saved
+        </a>
+
+        <a
+            href="cart.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">🛍️</span>
+            Bag
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     SIZE GUIDE MODAL
+===================================================== -->
+
+<div
+    id="sizeModal"
+    class="hidden fixed inset-0 z-[200] bg-black/40 backdrop-blur-sm flex items-center justify-center px-5"
+>
+
+    <div
+        class="glass max-w-lg w-full rounded-[30px] p-7 md:p-9"
+    >
+
+        <div class="flex items-center justify-between">
+
+            <h2
+                class="serif text-3xl"
+            >
+                Size Guide
+            </h2>
+
+            <button
+                onclick="closeSizeGuide()"
+                class="w-10 h-10 rounded-full bg-white"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="overflow-x-auto mt-7">
+
+            <table class="w-full text-sm">
+
+                <thead>
+
+                    <tr class="border-b">
+
+                        <th class="text-left py-3">
+                            Size
+                        </th>
+
+                        <th class="py-3">
+                            Bust
+                        </th>
+
+                        <th class="py-3">
+                            Waist
+                        </th>
+
+                        <th class="py-3">
+                            Hip
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr class="border-b">
+
+                        <td class="py-3">
+                            XS
+                        </td>
+
+                        <td class="text-center">
+                            32"
+                        </td>
+
+                        <td class="text-center">
+                            25"
+                        </td>
+
+                        <td class="text-center">
+                            34"
+                        </td>
+
+                    </tr>
+
+                    <tr class="border-b">
+
+                        <td class="py-3">
+                            S
+                        </td>
+
+                        <td class="text-center">
+                            34"
+                        </td>
+
+                        <td class="text-center">
+                            27"
+                        </td>
+
+                        <td class="text-center">
+                            36"
+                        </td>
+
+                    </tr>
+
+                    <tr class="border-b">
+
+                        <td class="py-3">
+                            M
+                        </td>
+
+                        <td class="text-center">
+                            36"
+                        </td>
+
+                        <td class="text-center">
+                            29"
+                        </td>
+
+                        <td class="text-center">
+                            38"
+                        </td>
+
+                    </tr>
+
+                    <tr class="border-b">
+
+                        <td class="py-3">
+                            L
+                        </td>
+
+                        <td class="text-center">
+                            38"
+                        </td>
+
+                        <td class="text-center">
+                            31"
+                        </td>
+
+                        <td class="text-center">
+                            40"
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td class="py-3">
+                            XL
+                        </td>
+
+                        <td class="text-center">
+                            40"
+                        </td>
+
+                        <td class="text-center">
+                            33"
+                        </td>
+
+                        <td class="text-center">
+                            42"
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+const productImages = [
+
+    "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1400&q=90",
+
+    "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1400&q=90",
+
+    "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1400&q=90",
+
+    "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=1400&q=90"
+
+];
+
+
+let quantity = 1;
+
+let selectedSize = "M";
+
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+/* =====================================================
+   IMAGE GALLERY
+===================================================== */
+
+function changeImage(index) {
+
+    document
+        .getElementById("mainImage")
+        .src = productImages[index];
+
+
+    document
+        .querySelectorAll(".thumbnail")
+        .forEach((thumbnail, i) => {
+
+            thumbnail.classList.remove("active");
+
+            thumbnail.classList.add("opacity-70");
+
+            if (i === index) {
+
+                thumbnail.classList.add("active");
+
+                thumbnail.classList.remove("opacity-70");
+
+            }
+
+        });
+
+}
+
+
+/* =====================================================
+   SIZE
+===================================================== */
+
+function selectSize(button) {
+
+    document
+        .querySelectorAll(".size-btn")
+        .forEach(btn => {
+
+            btn.classList.remove("active");
+
+        });
+
+
+    button.classList.add("active");
+
+    selectedSize = button.textContent.trim();
+
+}
+
+
+/* =====================================================
+   QUANTITY
+===================================================== */
+
+function changeQuantity(amount) {
+
+    quantity += amount;
+
+
+    if (quantity < 1) {
+        quantity = 1;
+    }
+
+
+    if (quantity > 10) {
+        quantity = 10;
+    }
+
+
+    document
+        .getElementById("quantity")
+        .textContent = quantity;
+
+}
+
+
+/* =====================================================
+   WISHLIST
+===================================================== */
+
+function toggleWishlist() {
+
+    const button =
+        document.getElementById("wishlistButton");
+
+
+    button.classList.toggle("active");
+
+
+    if (button.classList.contains("active")) {
+
+        button.innerHTML = "♥";
+
+        localStorage.setItem(
+            "lumie-product-wishlist",
+            "true"
+        );
+
+    } else {
+
+        button.innerHTML = "♡";
+
+        localStorage.removeItem(
+            "lumie-product-wishlist"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   ADD TO BAG
+===================================================== */
+
+function addToBag() {
+
+    const cartItem = {
+
+        id: Date.now(),
+
+        name:
+            document
+            .getElementById("productName")
+            .textContent,
+
+        price:
+            document
+            .getElementById("productPrice")
+            .textContent,
+
+        image:
+            document
+            .getElementById("mainImage")
+            .src,
+
+        size: selectedSize,
+
+        quantity: quantity
+
+    };
+
+
+    let cart =
+        JSON.parse(
+            localStorage.getItem("lumie-cart")
+        ) || [];
+
+
+    cart.push(cartItem);
+
+
+    localStorage.setItem(
+        "lumie-cart",
+        JSON.stringify(cart)
+    );
+
+
+    showNotification(
+        "Added to your bag 🛍️"
+    );
+
+}
+
+
+/* =====================================================
+   BUY NOW
+===================================================== */
+
+function buyNow() {
+
+    addToBag();
+
+
+    setTimeout(() => {
+
+        window.location.href =
+            "cart.html";
+
+    }, 500);
+
+}
+
+
+/* =====================================================
+   SIZE GUIDE
+===================================================== */
+
+function showSizeGuide() {
+
+    document
+        .getElementById("sizeModal")
+        .classList.remove("hidden");
+
+}
+
+
+function closeSizeGuide() {
+
+    document
+        .getElementById("sizeModal")
+        .classList.add("hidden");
+
+}
+
+
+/* =====================================================
+   NOTIFICATION
+===================================================== */
+
+function showNotification(message) {
+
+    const notification =
+        document.createElement("div");
+
+
+    notification.className =
+        "fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-[300] bg-black text-white px-6 py-4 rounded-full shadow-2xl text-sm";
+
+
+    notification.textContent = message;
+
+
+    document.body.appendChild(
+        notification
+    );
+
+
+    setTimeout(() => {
+
+        notification.remove();
+
+    }, 2500);
+
+}
+
+
+/* =====================================================
+   LOAD WISHLIST STATE
+===================================================== */
+
+function loadWishlist() {
+
+    const saved =
+        localStorage.getItem(
+            "lumie-product-wishlist"
+        );
+
+
+    if (saved === "true") {
+
+        const button =
+            document.getElementById(
+                "wishlistButton"
+            );
+
+
+        button.classList.add("active");
+
+        button.innerHTML = "♥";
+
+    }
+
+}
+
+
+loadWishlist();
+
+</script>
+
+
+</body>
+
+</html>

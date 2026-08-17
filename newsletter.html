@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Newsletter</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* =========================
+           GLASSMORPHISM
+        ========================= */
+
+        .glass {
+            background: rgba(255, 255, 255, 0.58);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.07);
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+        }
+
+        /* =========================
+           BACKGROUND ORBS
+        ========================= */
+
+        .orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(80px);
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb-one {
+            width: 320px;
+            height: 320px;
+            background: #eadcff;
+            top: 15%;
+            left: -120px;
+        }
+
+        .orb-two {
+            width: 350px;
+            height: 350px;
+            background: #ffd9e8;
+            right: -130px;
+            bottom: 5%;
+        }
+
+        /* =========================
+           HERO IMAGE
+        ========================= */
+
+        .image-wrapper {
+            overflow: hidden;
+        }
+
+        .hero-image {
+            transition: transform 0.8s ease;
+        }
+
+        .image-wrapper:hover .hero-image {
+            transform: scale(1.06);
+        }
+
+        /* =========================
+           INPUT
+        ========================= */
+
+        .email-input {
+            transition: all 0.3s ease;
+        }
+
+        .email-input:focus {
+            box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.06);
+            transform: translateY(-1px);
+        }
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .main-btn {
+            transition: all 0.3s ease;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* =========================
+           CATEGORY CARDS
+        ========================= */
+
+        .category-card {
+            transition: all 0.35s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.10);
+        }
+
+        /* =========================
+           SUCCESS MESSAGE
+        ========================= */
+
+        #successMessage {
+            display: none;
+        }
+
+        /* =========================
+           MOBILE NAV
+        ========================= */
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,0.8);
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+
+            .mobile-nav {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            body {
+                padding-bottom: 90px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- Background -->
+
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <!-- DESKTOP NAV -->
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a
+                    href="index.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Home
+                </a>
+
+                <a
+                    href="fashion.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Fashion
+                </a>
+
+                <a
+                    href="beauty.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Beauty
+                </a>
+
+                <a
+                    href="accessories.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Accessories
+                </a>
+
+                <a
+                    href="trending.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Trending
+                </a>
+
+                <a
+                    href="blog.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Blog
+                </a>
+
+                <a
+                    href="profile.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Profile
+                </a>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="wishlist.html"
+                    class="hidden sm:flex w-10 h-10 rounded-full hover:bg-black/5 items-center justify-center text-xl"
+                >
+                    ♡
+                </a>
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">Home</a>
+
+                <a href="fashion.html">Fashion</a>
+
+                <a href="beauty.html">Beauty</a>
+
+                <a href="accessories.html">Accessories</a>
+
+                <a href="trending.html">Trending</a>
+
+                <a href="blog.html">Blog</a>
+
+                <a href="profile.html">Profile</a>
+
+                <a href="wishlist.html">Wishlist ♡</a>
+
+                <a href="search.html">Search</a>
+
+                <a href="settings.html">Settings</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="pt-32 pb-24">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div
+            class="grid lg:grid-cols-2 gap-7 items-stretch"
+        >
+
+
+            <!-- LEFT -->
+
+            <div
+                class="glass rounded-[40px] p-8 md:p-14 flex flex-col justify-center"
+            >
+
+                <p
+                    class="uppercase tracking-[5px] text-xs text-gray-400"
+                >
+                    THE LUMIÉ EDIT
+                </p>
+
+
+                <h1
+                    class="serif text-5xl md:text-7xl leading-tight mt-5"
+                >
+                    A little
+                    <br>
+                    <i>inspiration</i>
+                    <br>
+                    in your inbox.
+                </h1>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-7 max-w-xl"
+                >
+                    Get the latest fashion discoveries,
+                    beauty tips, trending looks and
+                    lifestyle inspiration — carefully
+                    selected for you.
+                </p>
+
+
+                <!-- FORM -->
+
+                <form
+                    id="newsletterForm"
+                    onsubmit="subscribeNewsletter(event)"
+                    class="mt-8"
+                >
+
+                    <div
+                        class="flex flex-col sm:flex-row gap-3"
+                    >
+
+                        <input
+                            id="email"
+                            type="email"
+                            placeholder="Your email address"
+                            required
+                            class="email-input w-full bg-white/70 border border-white rounded-full px-6 py-4 outline-none"
+                        >
+
+
+                        <button
+                            type="submit"
+                            class="main-btn bg-black text-white px-7 py-4 rounded-full whitespace-nowrap"
+                        >
+                            Subscribe ✨
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        class="text-xs text-gray-400 mt-4"
+                    >
+                        No spam. Just beautiful inspiration.
+                    </p>
+
+                </form>
+
+
+                <!-- SUCCESS -->
+
+                <div
+                    id="successMessage"
+                    class="mt-5 bg-white/70 rounded-2xl p-5"
+                >
+
+                    <div class="flex gap-3">
+
+                        <span class="text-xl">
+                            ✓
+                        </span>
+
+                        <div>
+
+                            <p class="font-semibold">
+                                You're on the list! ✨
+                            </p>
+
+                            <p
+                                class="text-sm text-gray-500 mt-1"
+                            >
+                                Welcome to the LUMIÉ community.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- RIGHT IMAGE -->
+
+            <div
+                class="image-wrapper rounded-[40px] min-h-[500px] lg:min-h-0 relative"
+            >
+
+                <img
+                    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1400&q=90"
+                    alt="Fashion editorial"
+                    class="hero-image absolute inset-0 w-full h-full object-cover"
+                >
+
+
+                <!-- IMAGE OVERLAY -->
+
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"
+                ></div>
+
+
+                <div
+                    class="absolute bottom-7 left-7 right-7 glass rounded-3xl p-5"
+                >
+
+                    <p
+                        class="serif text-2xl"
+                    >
+                        Curated for
+                        <i>your world.</i>
+                    </p>
+
+                    <p
+                        class="text-sm text-gray-500 mt-2"
+                    >
+                        Weekly style inspiration
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     WHAT YOU'LL RECEIVE
+===================================================== -->
+
+<section class="px-6 mt-10">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="text-center mb-9">
+
+            <p
+                class="uppercase tracking-[5px] text-xs text-gray-400"
+            >
+                WHAT YOU'LL RECEIVE
+            </p>
+
+            <h2
+                class="serif text-4xl md:text-5xl mt-4"
+            >
+                Your weekly dose of
+                <i>beautiful things.</i>
+            </h2>
+
+        </div>
+
+
+        <div
+            class="grid md:grid-cols-3 gap-6"
+        >
+
+
+            <!-- CARD 1 -->
+
+            <div
+                class="category-card glass rounded-[30px] p-7"
+            >
+
+                <div
+                    class="w-14 h-14 rounded-2xl bg-white/70 flex items-center justify-center text-2xl"
+                >
+                    👗
+                </div>
+
+
+                <h3
+                    class="serif text-2xl mt-6"
+                >
+                    Fashion Finds
+                </h3>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-3"
+                >
+                    Discover outfit ideas, seasonal
+                    trends and effortless styling
+                    inspiration.
+                </p>
+
+            </div>
+
+
+
+            <!-- CARD 2 -->
+
+            <div
+                class="category-card glass rounded-[30px] p-7"
+            >
+
+                <div
+                    class="w-14 h-14 rounded-2xl bg-white/70 flex items-center justify-center text-2xl"
+                >
+                    💄
+                </div>
+
+
+                <h3
+                    class="serif text-2xl mt-6"
+                >
+                    Beauty Notes
+                </h3>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-3"
+                >
+                    Beauty discoveries, routines,
+                    inspiration and simple tips to
+                    try.
+                </p>
+
+            </div>
+
+
+
+            <!-- CARD 3 -->
+
+            <div
+                class="category-card glass rounded-[30px] p-7"
+            >
+
+                <div
+                    class="w-14 h-14 rounded-2xl bg-white/70 flex items-center justify-center text-2xl"
+                >
+                    🔥
+                </div>
+
+
+                <h3
+                    class="serif text-2xl mt-6"
+                >
+                    What's Trending
+                </h3>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-3"
+                >
+                    Stay updated with the aesthetics,
+                    pieces and ideas everyone is talking
+                    about.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     EDITORIAL IMAGE STRIP
+===================================================== -->
+
+<section class="px-6 mt-10">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div
+            class="glass rounded-[40px] p-5 md:p-7"
+        >
+
+            <div
+                class="grid grid-cols-2 md:grid-cols-4 gap-4"
+            >
+
+                <div
+                    class="rounded-3xl overflow-hidden h-64 md:h-80"
+                >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=700&q=90"
+                        alt="Fashion look"
+                        class="w-full h-full object-cover hover:scale-105 transition duration-700"
+                    >
+
+                </div>
+
+
+                <div
+                    class="rounded-3xl overflow-hidden h-64 md:h-80"
+                >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=90"
+                        alt="Street fashion"
+                        class="w-full h-full object-cover hover:scale-105 transition duration-700"
+                    >
+
+                </div>
+
+
+                <div
+                    class="rounded-3xl overflow-hidden h-64 md:h-80"
+                >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=90"
+                        alt="Fashion inspiration"
+                        class="w-full h-full object-cover hover:scale-105 transition duration-700"
+                    >
+
+                </div>
+
+
+                <div
+                    class="rounded-3xl overflow-hidden h-64 md:h-80"
+                >
+
+                    <img
+                        src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=700&q=90"
+                        alt="Lifestyle fashion"
+                        class="w-full h-full object-cover hover:scale-105 transition duration-700"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PREFERENCES
+===================================================== -->
+
+<section class="px-6 mt-10">
+
+    <div class="max-w-5xl mx-auto">
+
+        <div
+            class="glass rounded-[40px] p-8 md:p-12"
+        >
+
+            <div class="text-center">
+
+                <p
+                    class="uppercase tracking-[5px] text-xs text-gray-400"
+                >
+                    MAKE IT YOURS
+                </p>
+
+
+                <h2
+                    class="serif text-4xl md:text-5xl mt-4"
+                >
+                    Choose what you
+                    <i>love.</i>
+                </h2>
+
+
+                <p
+                    class="text-gray-500 mt-4 max-w-xl mx-auto"
+                >
+                    Your inbox should feel personal.
+                    Explore your favourite parts of LUMIÉ.
+                </p>
+
+            </div>
+
+
+            <div
+                class="flex flex-wrap justify-center gap-3 mt-8"
+            >
+
+                <button
+                    onclick="selectPreference(this)"
+                    class="preference bg-white/70 px-6 py-3 rounded-full hover:bg-black hover:text-white transition"
+                >
+                    👗 Fashion
+                </button>
+
+
+                <button
+                    onclick="selectPreference(this)"
+                    class="preference bg-white/70 px-6 py-3 rounded-full hover:bg-black hover:text-white transition"
+                >
+                    💄 Beauty
+                </button>
+
+
+                <button
+                    onclick="selectPreference(this)"
+                    class="preference bg-white/70 px-6 py-3 rounded-full hover:bg-black hover:text-white transition"
+                >
+                    👜 Accessories
+                </button>
+
+
+                <button
+                    onclick="selectPreference(this)"
+                    class="preference bg-white/70 px-6 py-3 rounded-full hover:bg-black hover:text-white transition"
+                >
+                    🔥 Trends
+                </button>
+
+
+                <button
+                    onclick="selectPreference(this)"
+                    class="preference bg-white/70 px-6 py-3 rounded-full hover:bg-black hover:text-white transition"
+                >
+                    🌷 Lifestyle
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FINAL CTA
+===================================================== -->
+
+<section class="px-6 mt-10">
+
+    <div class="max-w-4xl mx-auto">
+
+        <div
+            class="glass rounded-[40px] p-10 md:p-14 text-center"
+        >
+
+            <div class="text-3xl">
+                ♡
+            </div>
+
+
+            <h2
+                class="serif text-4xl md:text-5xl mt-4"
+            >
+                Come for the style.
+                <br>
+                <i>Stay for the inspiration.</i>
+            </h2>
+
+
+            <p
+                class="text-gray-500 mt-5"
+            >
+                Already part of LUMIÉ?
+            </p>
+
+
+            <a
+                href="profile.html"
+                class="main-btn inline-flex bg-black text-white px-7 py-3.5 rounded-full mt-5"
+            >
+                Visit Your Profile →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-12"
+>
+
+    <div
+        class="max-w-7xl mx-auto text-center"
+    >
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+
+        <p
+            class="text-sm text-gray-500 mt-3"
+        >
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="fashion.html">
+                Fashion
+            </a>
+
+            <a href="beauty.html">
+                Beauty
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+            <a href="privacy.html">
+                Privacy
+            </a>
+
+            <a href="terms.html">
+                Terms
+            </a>
+
+        </div>
+
+
+        <p
+            class="text-xs text-gray-400 mt-8"
+        >
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE BOTTOM NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+
+        <a
+            href="search.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌕</span>
+            Search
+        </a>
+
+
+        <a
+            href="wishlist.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♥</span>
+            Saved
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">●</span>
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+
+function subscribeNewsletter(event) {
+
+    event.preventDefault();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    if (!email) {
+        return;
+    }
+
+
+    document
+        .getElementById("newsletterForm")
+        .style.display = "none";
+
+
+    document
+        .getElementById("successMessage")
+        .style.display = "block";
+
+
+    localStorage.setItem(
+        "lumieNewsletterEmail",
+        email
+    );
+
+}
+
+
+
+function selectPreference(button) {
+
+    document
+        .querySelectorAll(".preference")
+        .forEach(item => {
+
+            item.classList.remove(
+                "bg-black",
+                "text-white"
+            );
+
+            item.classList.add(
+                "bg-white/70"
+            );
+
+        });
+
+
+    button.classList.remove(
+        "bg-white/70"
+    );
+
+
+    button.classList.add(
+        "bg-black",
+        "text-white"
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

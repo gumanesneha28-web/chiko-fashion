@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Blog</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* GLASS NAVBAR */
+
+        .navbar {
+            background: rgba(255,255,255,0.48);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.7);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+        }
+
+        /* GLASS */
+
+        .glass {
+            background: rgba(255,255,255,0.48);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.7);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.07);
+        }
+
+        /* BLOG CARD */
+
+        .blog-card {
+            transition: all 0.45s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 55px rgba(0,0,0,0.13);
+        }
+
+        .blog-card img {
+            transition: transform 0.7s ease;
+        }
+
+        .blog-card:hover img {
+            transform: scale(1.06);
+        }
+
+        /* BUTTON */
+
+        .luxury-btn {
+            transition: all 0.3s ease;
+        }
+
+        .luxury-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.16);
+        }
+
+        /* CATEGORY */
+
+        .category {
+            transition: all 0.3s ease;
+        }
+
+        .category:hover {
+            background: #000;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+
+        .hero-image {
+            transition: transform 1s ease;
+        }
+
+        .hero:hover .hero-image {
+            transform: scale(1.04);
+        }
+
+        /* ANIMATION */
+
+        .fade-up {
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        /* MOBILE NAV */
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+
+            .mobile-nav {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            body {
+                padding-bottom: 90px;
+            }
+
+        }
+
+        /* DARK MODE */
+
+        .dark body {
+            background: #11100f;
+            color: #f5f2ef;
+        }
+
+        .dark .navbar {
+            background: rgba(30,28,26,0.85);
+            border-color: rgba(255,255,255,0.08);
+        }
+
+        .dark .mobile-nav {
+            background: rgba(30,28,26,0.92);
+            color: white;
+        }
+
+        .dark .bg-white {
+            background: #1d1a18 !important;
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold tracking-wide"
+            >
+                LUMIÉ
+            </a>
+
+
+            <!-- DESKTOP NAV -->
+
+            <div class="hidden lg:flex items-center gap-7 text-sm font-medium">
+
+                <a
+                    href="index.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Home
+                </a>
+
+                <a
+                    href="fashion.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Fashion
+                </a>
+
+                <a
+                    href="beauty.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Beauty
+                </a>
+
+                <a
+                    href="accessories.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Accessories
+                </a>
+
+                <a
+                    href="trending.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Trending
+                </a>
+
+                <a
+                    href="blog.html"
+                    class="font-semibold underline underline-offset-4"
+                >
+                    Blog
+                </a>
+
+            </div>
+
+
+            <!-- CONTROLS -->
+
+            <div class="flex items-center gap-2">
+
+                <button
+                    onclick="openSearch()"
+                    class="w-10 h-10 rounded-full hover:bg-black/5 transition"
+                >
+                    🔍
+                </button>
+
+                <button
+                    onclick="toggleTheme()"
+                    id="themeButton"
+                    class="w-10 h-10 rounded-full hover:bg-black/5 transition"
+                >
+                    🌙
+                </button>
+
+                <a
+                    href="login.html"
+                    class="hidden sm:block px-4 text-sm"
+                >
+                    Login
+                </a>
+
+                <a
+                    href="signup.html"
+                    class="hidden sm:block bg-black text-white px-5 py-2.5 rounded-full text-sm hover:scale-105 transition"
+                >
+                    Join LUMIÉ
+                </a>
+
+                <a
+                    href="profile.html"
+                    class="hidden md:flex w-10 h-10 rounded-full bg-black text-white items-center justify-center"
+                >
+                    👤
+                </a>
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full text-xl"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="fashion.html">
+                    Fashion
+                </a>
+
+                <a href="beauty.html">
+                    Beauty
+                </a>
+
+                <a href="accessories.html">
+                    Accessories
+                </a>
+
+                <a href="trending.html">
+                    Trending
+                </a>
+
+                <a href="blog.html">
+                    Blog
+                </a>
+
+                <a href="profile.html">
+                    Profile
+                </a>
+
+                <a href="login.html">
+                    Login
+                </a>
+
+                <a
+                    href="signup.html"
+                    class="bg-black text-white rounded-full py-3"
+                >
+                    Join LUMIÉ
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section
+    class="hero relative h-[75vh] min-h-[580px] overflow-hidden"
+>
+
+    <img
+        class="hero-image absolute inset-0 w-full h-full object-cover"
+        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2200&q=95"
+        alt="LUMIÉ fashion editorial"
+    >
+
+    <div
+        class="absolute inset-0 bg-black/45"
+    ></div>
+
+
+    <div
+        class="relative h-full flex items-end px-6 md:px-12 pb-20"
+    >
+
+        <div
+            class="text-white max-w-3xl fade-up"
+        >
+
+            <p
+                class="uppercase tracking-[6px] text-xs md:text-sm"
+            >
+                THE LUMIÉ JOURNAL
+            </p>
+
+
+            <h1
+                class="serif text-5xl md:text-7xl lg:text-8xl leading-[.95] mt-5"
+            >
+
+                Stories worth
+
+                <br>
+
+                <span class="italic">
+                    knowing.
+                </span>
+
+            </h1>
+
+
+            <p
+                class="text-gray-200 max-w-xl mt-6 leading-relaxed"
+            >
+
+                Fashion notes, beauty rituals, lifestyle ideas
+                and everything inspiring the modern woman.
+
+            </p>
+
+
+            <a
+                href="#articles"
+                class="luxury-btn inline-block bg-white text-black px-7 py-4 rounded-full mt-8"
+            >
+                Read the Journal ↓
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     INTRO
+===================================================== -->
+
+<section
+    class="py-20 px-6"
+>
+
+    <div
+        class="max-w-4xl mx-auto text-center"
+    >
+
+        <p
+            class="uppercase tracking-[5px] text-xs text-gray-500"
+        >
+            LUMIÉ EDIT
+        </p>
+
+
+        <h2
+            class="serif text-4xl md:text-6xl mt-4"
+        >
+
+            Ideas, inspiration &
+
+            <span class="italic">
+                everyday beauty.
+            </span>
+
+        </h2>
+
+
+        <p
+            class="text-gray-500 max-w-2xl mx-auto mt-6 leading-relaxed"
+        >
+
+            Take a moment. Explore something new.
+            Our editors curate stories designed to inspire
+            your personal style and everyday life.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CATEGORY FILTER
+===================================================== -->
+
+<section
+    class="px-6 pb-12"
+>
+
+    <div
+        class="max-w-7xl mx-auto flex gap-3 overflow-x-auto pb-2"
+    >
+
+        <button
+            onclick="filterArticles('all', this)"
+            class="category active-category bg-black text-white px-6 py-3 rounded-full whitespace-nowrap text-sm"
+        >
+            All Stories
+        </button>
+
+        <button
+            onclick="filterArticles('fashion', this)"
+            class="category border border-black/10 px-6 py-3 rounded-full whitespace-nowrap text-sm"
+        >
+            Fashion
+        </button>
+
+        <button
+            onclick="filterArticles('beauty', this)"
+            class="category border border-black/10 px-6 py-3 rounded-full whitespace-nowrap text-sm"
+        >
+            Beauty
+        </button>
+
+        <button
+            onclick="filterArticles('lifestyle', this)"
+            class="category border border-black/10 px-6 py-3 rounded-full whitespace-nowrap text-sm"
+        >
+            Lifestyle
+        </button>
+
+        <button
+            onclick="filterArticles('wellness', this)"
+            class="category border border-black/10 px-6 py-3 rounded-full whitespace-nowrap text-sm"
+        >
+            Wellness
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEATURED ARTICLE
+===================================================== -->
+
+<section
+    id="articles"
+    class="px-6 pb-24"
+>
+
+    <div
+        class="max-w-7xl mx-auto"
+    >
+
+        <div
+            class="grid lg:grid-cols-2 gap-6 items-stretch"
+        >
+
+
+            <article
+                class="blog-card featured-article bg-white rounded-[32px] overflow-hidden"
+                data-category="fashion"
+            >
+
+                <div class="h-[480px]">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=95"
+                        alt="Fashion editorial"
+                        class="w-full h-full object-cover"
+                    >
+
+                </div>
+
+
+                <div class="p-7 md:p-9">
+
+                    <div
+                        class="flex items-center gap-3 text-xs text-gray-400 uppercase tracking-wider"
+                    >
+
+                        <span>
+                            Fashion
+                        </span>
+
+                        <span>
+                            •
+                        </span>
+
+                        <span>
+                            6 min read
+                        </span>
+
+                    </div>
+
+
+                    <h2
+                        class="serif text-3xl md:text-4xl mt-3"
+                    >
+                        How to Build a Wardrobe That Actually Feels Like You
+                    </h2>
+
+
+                    <p
+                        class="text-gray-500 mt-4 leading-relaxed"
+                    >
+
+                        Forget chasing every micro-trend.
+                        Here's how to create a wardrobe filled
+                        with pieces that reflect your personality.
+
+                    </p>
+
+
+                    <button
+                        onclick="openArticle('wardrobe')"
+                        class="luxury-btn bg-black text-white px-6 py-3 rounded-full mt-6"
+                    >
+                        Read Story →
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- SIDE FEATURE -->
+
+            <div
+                class="grid gap-6"
+            >
+
+
+                <article
+                    class="blog-card bg-white rounded-[32px] overflow-hidden grid sm:grid-cols-2"
+                    data-category="beauty"
+                >
+
+                    <div class="h-[300px] sm:h-full">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=95"
+                            alt="Beauty skincare"
+                            class="w-full h-full object-cover"
+                        >
+
+                    </div>
+
+
+                    <div class="p-6 md:p-8 flex flex-col justify-center">
+
+                        <p
+                            class="text-xs text-gray-400 uppercase tracking-wider"
+                        >
+                            Beauty • 4 min
+                        </p>
+
+
+                        <h3
+                            class="serif text-2xl md:text-3xl mt-2"
+                        >
+                            The Art of Simple Skincare
+                        </h3>
+
+
+                        <p
+                            class="text-gray-500 text-sm mt-3 leading-relaxed"
+                        >
+
+                            A minimalist approach to creating
+                            a calm and consistent skincare ritual.
+
+                        </p>
+
+
+                        <button
+                            onclick="openArticle('skincare')"
+                            class="text-sm font-semibold mt-5 text-left"
+                        >
+                            Read more →
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+
+                <article
+                    class="blog-card bg-white rounded-[32px] overflow-hidden grid sm:grid-cols-2"
+                    data-category="lifestyle"
+                >
+
+                    <div class="h-[300px] sm:h-full">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1000&q=95"
+                            alt="Lifestyle coffee"
+                            class="w-full h-full object-cover"
+                        >
+
+                    </div>
+
+
+                    <div class="p-6 md:p-8 flex flex-col justify-center">
+
+                        <p
+                            class="text-xs text-gray-400 uppercase tracking-wider"
+                        >
+                            Lifestyle • 5 min
+                        </p>
+
+
+                        <h3
+                            class="serif text-2xl md:text-3xl mt-2"
+                        >
+                            Romanticise Your Everyday
+                        </h3>
+
+
+                        <p
+                            class="text-gray-500 text-sm mt-3 leading-relaxed"
+                        >
+
+                            Small rituals that can make an ordinary
+                            day feel a little more special.
+
+                        </p>
+
+
+                        <button
+                            onclick="openArticle('lifestyle')"
+                            class="text-sm font-semibold mt-5 text-left"
+                        >
+                            Read more →
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LATEST STORIES
+===================================================== -->
+
+<section
+    class="bg-[#ebe3de] px-6 py-24"
+>
+
+    <div
+        class="max-w-7xl mx-auto"
+    >
+
+        <div
+            class="flex items-end justify-between mb-10"
+        >
+
+            <div>
+
+                <p
+                    class="uppercase tracking-[5px] text-xs text-gray-500"
+                >
+                    FRESH FROM THE EDIT
+                </p>
+
+
+                <h2
+                    class="serif text-4xl md:text-6xl mt-3"
+                >
+                    Latest Stories
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="articleGrid"
+            class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+
+
+            <!-- ARTICLE 1 -->
+
+            <article
+                class="blog-card article-card bg-white rounded-[28px] overflow-hidden"
+                data-category="fashion"
+            >
+
+                <div class="h-[330px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=1000&q=90"
+                        alt="Street fashion"
+                        class="w-full h-full object-cover"
+                    >
+
+                </div>
+
+
+                <div class="p-6">
+
+                    <p
+                        class="text-xs text-gray-400 uppercase tracking-wider"
+                    >
+                        Fashion
+                    </p>
+
+
+                    <h3
+                        class="serif text-2xl mt-2"
+                    >
+                        The New Rules of Street Style
+                    </h3>
+
+
+                    <p
+                        class="text-sm text-gray-500 mt-3"
+                    >
+                        Why effortless dressing is becoming the new statement.
+                    </p>
+
+
+                    <button
+                        onclick="openArticle('street')"
+                        class="font-semibold text-sm mt-5"
+                    >
+                        Read →
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ARTICLE 2 -->
+
+            <article
+                class="blog-card article-card bg-white rounded-[28px] overflow-hidden"
+                data-category="beauty"
+            >
+
+                <div class="h-[330px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=1000&q=90"
+                        alt="Skincare products"
+                        class="w-full h-full object-cover"
+                    >
+
+                </div>
+
+
+                <div class="p-6">
+
+                    <p
+                        class="text-xs text-gray-400 uppercase tracking-wider"
+                    >
+                        Beauty
+                    </p>
+
+
+                    <h3
+                        class="serif text-2xl mt-2"
+                    >
+                        Your Guide to Glowy Skin
+                    </h3>
+
+
+                    <p
+                        class="text-sm text-gray-500 mt-3"
+                    >
+                        Simple habits behind that fresh, luminous look.
+                    </p>
+
+
+                    <button
+                        onclick="openArticle('glow')"
+                        class="font-semibold text-sm mt-5"
+                    >
+                        Read →
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ARTICLE 3 -->
+
+            <article
+                class="blog-card article-card bg-white rounded-[28px] overflow-hidden"
+                data-category="lifestyle"
+            >
+
+                <div class="h-[330px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1000&q=90"
+                        alt="Aesthetic workspace"
+                        class="w-full h-full object-cover"
+                    >
+
+                </div>
+
+
+                <div class="p-6">
+
+                    <p
+                        class="text-xs text-gray-400 uppercase tracking-wider"
+                    >
+                        Lifestyle
+                    </p>
+
+
+                    <h3
+                        class="serif text-2xl mt-2"
+                    >
+                        Creating Your Dream Space
+                    </h3>
+
+
+                    <p
+                        class="text-sm text-gray-500 mt-3"
+                    >
+                        Turn your room into a space that feels completely yours.
+                    </p>
+
+
+                    <button
+                        onclick="openArticle('space')"
+                        class="font-semibold text-sm mt-5"
+                    >
+                        Read →
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ARTICLE 4 -->
+
+            <article
+                class="blog-card article-card bg-white rounded-[28px] overflow-hidden"
+                data-category="wellness"
+            >
+
+                <div class="h-[330px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1000&q=90"
+                        alt="Wellness lifestyle"
+                        class="w-full h-full object-cover"
+                    >
+
+                </div>
+
+
+                <div class="p-6">
+
+                    <p
+                        class="text-xs text-gray-400 uppercase tracking-wider"
+                    >
+                        Wellness
+                    </p>
+
+
+                    <h3
+                        class="serif text-2xl mt-2"
+                    >
+                        Slow Mornings, Better Days
+                    </h3>
+
+
+                    <p
+                        class="text-sm text-gray-500 mt-3"
+                    >
+                        Create a morning routine that gives you room to breathe.
+                    </p>
+
+
+                    <button
+                        onclick="openArticle('morning')"
+                        class="font-semibold text-sm mt-5"
+                    >
+                        Read →
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ARTICLE 5 -->
+
+            <article
+                class="blog-card article-card bg-white rounded-[28px] overflow-hidden"
+                data-category="fashion"
+            >
+
+                <div class="h-[330px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=90"
+                        alt="Modern fashion"
+                        class="w-full h-full object-cover"
+                    >
+
+                </div>
+
+
+                <div class="p-6">
+
+                    <p
+                        class="text-xs text-gray-400 uppercase tracking-wider"
+                    >
+                        Fashion
+                    </p>
+
+
+                    <h3
+                        class="serif text-2xl mt-2"
+                    >
+                        Five Pieces Worth Investing In
+                    </h3>
+
+
+                    <p
+                        class="text-sm text-gray-500 mt-3"
+                    >
+                        Timeless pieces that can transform your wardrobe.
+                    </p>
+
+
+                    <button
+                        onclick="openArticle('investment')"
+                        class="font-semibold text-sm mt-5"
+                    >
+                        Read →
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ARTICLE 6 -->
+
+            <article
+                class="blog-card article-card bg-white rounded-[28px] overflow-hidden"
+                data-category="beauty"
+            >
+
+                <div class="h-[330px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=90"
+                        alt="Makeup products"
+                        class="w-full h-full object-cover"
+                    >
+
+                </div>
+
+
+                <div class="p-6">
+
+                    <p
+                        class="text-xs text-gray-400 uppercase tracking-wider"
+                    >
+                        Beauty
+                    </p>
+
+
+                    <h3
+                        class="serif text-2xl mt-2"
+                    >
+                        The Soft Makeup Edit
+                    </h3>
+
+
+                    <p
+                        class="text-sm text-gray-500 mt-3"
+                    >
+                        Fresh skin, soft blush and understated definition.
+                    </p>
+
+
+                    <button
+                        onclick="openArticle('makeup')"
+                        class="font-semibold text-sm mt-5"
+                    >
+                        Read →
+                    </button>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     QUOTE
+===================================================== -->
+
+<section
+    class="px-6 py-24"
+>
+
+    <div
+        class="max-w-4xl mx-auto text-center"
+    >
+
+        <div
+            class="text-5xl mb-5"
+        >
+            “
+        </div>
+
+
+        <blockquote
+            class="serif text-3xl md:text-5xl leading-tight"
+        >
+
+            Style isn't about being noticed.
+            It's about being remembered.
+
+        </blockquote>
+
+
+        <p
+            class="uppercase tracking-[4px] text-xs text-gray-400 mt-7"
+        >
+            — LUMIÉ EDITORIAL
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     NEWSLETTER
+===================================================== -->
+
+<section
+    class="px-6 pb-24"
+>
+
+    <div
+        class="max-w-5xl mx-auto glass rounded-[35px] p-8 md:p-14 text-center"
+    >
+
+        <p
+            class="uppercase tracking-[5px] text-xs text-gray-500"
+        >
+            THE WEEKLY EDIT
+        </p>
+
+
+        <h2
+            class="serif text-4xl md:text-6xl mt-3"
+        >
+            Stay in the know.
+        </h2>
+
+
+        <p
+            class="text-gray-500 max-w-xl mx-auto mt-5"
+        >
+
+            New stories, trend reports and inspiration,
+            delivered once a week.
+
+        </p>
+
+
+        <form
+            onsubmit="subscribeNewsletter(event)"
+            class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto mt-8"
+        >
+
+            <input
+                id="newsletterEmail"
+                type="email"
+                required
+                placeholder="Your email address"
+                class="flex-1 px-6 py-4 rounded-full border border-black/10 outline-none bg-white"
+            >
+
+
+            <button
+                type="submit"
+                class="luxury-btn bg-black text-white px-7 py-4 rounded-full"
+            >
+                Subscribe ✨
+            </button>
+
+        </form>
+
+
+        <p
+            id="newsletterMessage"
+            class="text-sm mt-4 hidden"
+        ></p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="bg-black text-white px-6 pt-16 pb-8"
+>
+
+    <div class="max-w-7xl mx-auto">
+
+
+        <div class="grid md:grid-cols-4 gap-10 pb-14">
+
+
+            <div>
+
+                <h2 class="serif text-4xl">
+                    LUMIÉ
+                </h2>
+
+                <p
+                    class="text-gray-400 text-sm leading-relaxed mt-5 max-w-xs"
+                >
+
+                    Fashion, beauty and lifestyle inspiration
+                    for women who love expressing themselves.
+
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3 class="font-medium mb-5">
+                    Explore
+                </h3>
+
+                <div
+                    class="flex flex-col gap-3 text-sm text-gray-400"
+                >
+
+                    <a
+                        href="index.html"
+                        class="hover:text-white"
+                    >
+                        Home
+                    </a>
+
+                    <a
+                        href="fashion.html"
+                        class="hover:text-white"
+                    >
+                        Fashion
+                    </a>
+
+                    <a
+                        href="beauty.html"
+                        class="hover:text-white"
+                    >
+                        Beauty
+                    </a>
+
+                    <a
+                        href="accessories.html"
+                        class="hover:text-white"
+                    >
+                        Accessories
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <h3 class="font-medium mb-5">
+                    Discover
+                </h3>
+
+                <div
+                    class="flex flex-col gap-3 text-sm text-gray-400"
+                >
+
+                    <a
+                        href="trending.html"
+                        class="hover:text-white"
+                    >
+                        Trending
+                    </a>
+
+                    <a
+                        href="blog.html"
+                        class="hover:text-white"
+                    >
+                        Blog
+                    </a>
+
+                    <a
+                        href="profile.html"
+                        class="hover:text-white"
+                    >
+                        Profile
+                    </a>
+
+                    <a
+                        href="signup.html"
+                        class="hover:text-white"
+                    >
+                        Join LUMIÉ
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <h3 class="font-medium mb-5">
+                    Follow us
+                </h3>
+
+                <div class="flex gap-3">
+
+                    <a
+                        href="#"
+                        class="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition"
+                    >
+                        ig
+                    </a>
+
+                    <a
+                        href="#"
+                        class="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition"
+                    >
+                        p
+                    </a>
+
+                    <a
+                        href="#"
+                        class="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition"
+                    >
+                        t
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="border-t border-white/10 pt-7 flex flex-col md:flex-row justify-between gap-3 text-xs text-gray-500"
+        >
+
+            <p>
+                © 2026 LUMIÉ. All rights reserved.
+            </p>
+
+            <p>
+                Made with ♡ for modern women.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+
+            <span class="text-lg">
+                ⌂
+            </span>
+
+            Home
+
+        </a>
+
+
+        <a
+            href="fashion.html"
+            class="mobile-nav-item"
+        >
+
+            <span class="text-lg">
+                ✦
+            </span>
+
+            Fashion
+
+        </a>
+
+
+        <a
+            href="trending.html"
+            class="mobile-nav-item"
+        >
+
+            <span class="text-lg">
+                ♡
+            </span>
+
+            Trending
+
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+
+            <span class="text-lg">
+                ○
+            </span>
+
+            Profile
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     SEARCH MODAL
+===================================================== -->
+
+<div
+    id="searchModal"
+    class="hidden fixed inset-0 z-[200] bg-black/55 backdrop-blur-md items-start justify-center pt-24 px-5"
+>
+
+    <div
+        class="bg-white w-full max-w-2xl rounded-[30px] shadow-2xl overflow-hidden"
+    >
+
+        <div
+            class="flex items-center gap-3 p-5 border-b border-black/10"
+        >
+
+            <span class="text-xl">
+                🔍
+            </span>
+
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Search articles..."
+                oninput="performSearch()"
+                class="flex-1 outline-none text-lg bg-transparent"
+            >
+
+
+            <button
+                onclick="closeSearch()"
+                class="w-9 h-9 rounded-full bg-black/5"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div
+            id="searchResults"
+            class="p-4 max-h-[65vh] overflow-y-auto"
+        >
+
+            <div
+                class="text-center py-16 text-gray-500"
+            >
+
+                <div class="text-5xl mb-4">
+                    ✦
+                </div>
+
+                Search the LUMIÉ journal.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     ARTICLE MODAL
+===================================================== -->
+
+<div
+    id="articleModal"
+    class="hidden fixed inset-0 z-[250] bg-black/60 backdrop-blur-md items-center justify-center p-5"
+>
+
+    <div
+        class="bg-white max-w-3xl w-full max-h-[88vh] overflow-y-auto rounded-[32px]"
+    >
+
+        <div class="relative">
+
+            <img
+                id="articleImage"
+                src=""
+                alt="Article"
+                class="w-full h-[300px] md:h-[430px] object-cover"
+            >
+
+
+            <button
+                onclick="closeArticle()"
+                class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/90 backdrop-blur-md text-xl"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="p-7 md:p-10">
+
+            <p
+                id="articleCategory"
+                class="text-xs uppercase tracking-widest text-gray-400"
+            ></p>
+
+
+            <h2
+                id="articleTitle"
+                class="serif text-3xl md:text-5xl mt-3"
+            ></h2>
+
+
+            <p
+                id="articleText"
+                class="text-gray-500 leading-relaxed mt-6"
+            ></p>
+
+
+            <div
+                class="glass rounded-2xl p-5 mt-7"
+            >
+
+                <p
+                    class="serif text-xl"
+                >
+                    “The best style is the one that feels completely like you.”
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+
+/* THEME */
+
+function applyTheme(theme) {
+
+    if (theme === "dark") {
+
+        document.documentElement.classList.add("dark");
+
+        document.body.classList.add("dark");
+
+    } else {
+
+        document.documentElement.classList.remove("dark");
+
+        document.body.classList.remove("dark");
+
+    }
+
+
+    localStorage.setItem(
+        "lumieTheme",
+        theme
+    );
+
+
+    const button =
+        document.getElementById("themeButton");
+
+
+    if (button) {
+
+        button.innerText =
+            theme === "dark"
+                ? "☀️"
+                : "🌙";
+
+    }
+
+}
+
+
+function toggleTheme() {
+
+    const current =
+        localStorage.getItem("lumieTheme") || "light";
+
+
+    applyTheme(
+        current === "light"
+            ? "dark"
+            : "light"
+    );
+
+}
+
+
+
+/* ARTICLE FILTER */
+
+function filterArticles(category, button) {
+
+    document
+        .querySelectorAll(".category")
+        .forEach(item => {
+
+            item.classList.remove(
+                "bg-black",
+                "text-white"
+            );
+
+        });
+
+
+    button.classList.add(
+        "bg-black",
+        "text-white"
+    );
+
+
+    document
+        .querySelectorAll(".article-card")
+        .forEach(card => {
+
+            if (
+                category === "all" ||
+                card.dataset.category === category
+            ) {
+
+                card.style.display = "block";
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+}
+
+
+
+/* NEWSLETTER */
+
+function subscribeNewsletter(event) {
+
+    event.preventDefault();
+
+
+    const email =
+        document
+            .getElementById("newsletterEmail")
+            .value;
+
+
+    const message =
+        document
+            .getElementById("newsletterMessage");
+
+
+    const subscribers =
+        JSON.parse(
+            localStorage.getItem("lumieSubscribers") || "[]"
+        );
+
+
+    if (!subscribers.includes(email)) {
+
+        subscribers.push(email);
+
+    }
+
+
+    localStorage.setItem(
+        "lumieSubscribers",
+        JSON.stringify(subscribers)
+    );
+
+
+    message.innerText =
+        "You're subscribed! Welcome to the LUMIÉ edit ✨";
+
+
+    message.classList.remove("hidden");
+
+    message.classList.add("text-green-600");
+
+
+    document
+        .getElementById("newsletterEmail")
+        .value = "";
+
+}
+
+
+
+/* SEARCH DATA */
+
+const articles = [
+
+    {
+        title: "How to Build a Wardrobe That Actually Feels Like You",
+        category: "Fashion",
+        image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=90"
+    },
+
+    {
+        title: "The Art of Simple Skincare",
+        category: "Beauty",
+        image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=90"
+    },
+
+    {
+        title: "Romanticise Your Everyday",
+        category: "Lifestyle",
+        image: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=700&q=90"
+    },
+
+    {
+        title: "The New Rules of Street Style",
+        category: "Fashion",
+        image: "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=700&q=90"
+    },
+
+    {
+        title: "Your Guide to Glowy Skin",
+        category: "Beauty",
+        image: "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=700&q=90"
+    },
+
+    {
+        title: "Creating Your Dream Space",
+        category: "Lifestyle",
+        image: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=700&q=90"
+    }
+
+];
+
+
+function openSearch() {
+
+    const modal =
+        document.getElementById("searchModal");
+
+
+    modal.classList.remove("hidden");
+
+    modal.classList.add("flex");
+
+
+    document
+        .getElementById("searchInput")
+        .focus();
+
+}
+
+
+function closeSearch() {
+
+    const modal =
+        document.getElementById("searchModal");
+
+
+    modal.classList.add("hidden");
+
+    modal.classList.remove("flex");
+
+}
+
+
+function performSearch() {
+
+    const query =
+        document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase()
+            .trim();
+
+
+    const results =
+        document.getElementById("searchResults");
+
+
+    if (!query) {
+
+        results.innerHTML = `
+
+            <div class="text-center py-16 text-gray-500">
+
+                <div class="text-5xl mb-4">
+                    ✦
+                </div>
+
+                Search the LUMIÉ journal.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    const filtered =
+        articles.filter(article =>
+
+            article.title
+                .toLowerCase()
+                .includes(query) ||
+
+            article.category
+                .toLowerCase()
+                .includes(query)
+
+        );
+
+
+    if (!filtered.length) {
+
+        results.innerHTML = `
+
+            <div class="text-center py-16 text-gray-500">
+
+                <div class="text-5xl mb-4">
+                    ♡
+                </div>
+
+                No stories found.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    results.innerHTML =
+        filtered.map(article => `
+
+            <button
+                onclick="openArticleByTitle('${article.title.replace(/'/g, "\\'")}')"
+                class="w-full flex items-center gap-4 p-3 rounded-2xl hover:bg-black/5 transition text-left"
+            >
+
+                <img
+                    src="${article.image}"
+                    class="w-16 h-16 rounded-xl object-cover"
+                >
+
+                <div>
+
+                    <h3 class="font-medium">
+                        ${article.title}
+                    </h3>
+
+                    <p class="text-xs text-gray-500 mt-1">
+                        ${article.category}
+                    </p>
+
+                </div>
+
+                <span class="ml-auto">
+                    →
+                </span>
+
+            </button>
+
+        `).join("");
+
+}
+
+
+
+/* ARTICLE CONTENT */
+
+const articleData = {
+
+    wardrobe: {
+
+        title:
+            "How to Build a Wardrobe That Actually Feels Like You",
+
+        category:
+            "Fashion • 6 min read",
+
+        image:
+            "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=90",
+
+        text:
+            "A great wardrobe doesn't need hundreds of pieces. Start with silhouettes you genuinely enjoy, choose a palette that works naturally with your lifestyle and invest in pieces that can be styled in several different ways. The goal isn't to copy someone else's aesthetic — it's to create a wardrobe that makes getting dressed feel effortless and personal."
+
+    },
+
+    skincare: {
+
+        title:
+            "The Art of Simple Skincare",
+
+        category:
+            "Beauty • 4 min read",
+
+        image:
+            "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=90",
+
+        text:
+            "Beautiful skincare doesn't have to mean a complicated routine. A gentle cleanser, moisturiser and daily sun protection can form a simple foundation. The most important part is consistency — give your routine time to work and focus on what your skin actually needs."
+
+    },
+
+    lifestyle: {
+
+        title:
+            "Romanticise Your Everyday",
+
+        category:
+            "Lifestyle • 5 min read",
+
+        image:
+            "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1400&q=90",
+
+        text:
+            "Romanticising your life can be as simple as making your morning coffee slowly, playing music while getting ready or taking yourself somewhere beautiful. Small rituals can turn ordinary moments into memories."
+
+    },
+
+    street: {
+
+        title:
+            "The New Rules of Street Style",
+
+        category:
+            "Fashion • 5 min read",
+
+        image:
+            "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=1400&q=90",
+
+        text:
+            "Today's best street style is less about following strict rules and more about combining comfort with personality. Oversized silhouettes, thoughtful layering and simple accessories can create a look that feels effortless."
+
+    },
+
+    glow: {
+
+        title:
+            "Your Guide to Glowy Skin",
+
+        category:
+            "Beauty • 4 min read",
+
+        image:
+            "https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&w=1400&q=90",
+
+        text:
+            "The secret behind luminous skin is usually consistency rather than an endless collection of products. Hydration, gentle skincare, enough rest and daily sun protection create the foundation for a naturally fresh appearance."
+
+    },
+
+    space: {
+
+        title:
+            "Creating Your Dream Space",
+
+        category:
+            "Lifestyle • 5 min read",
+
+        image:
+            "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1400&q=90",
+
+        text:
+            "Your room should reflect how you want to feel. Start with good lighting, comfortable textures and objects that have meaning to you. A few thoughtful details can completely change the atmosphere of a space."
+
+    },
+
+    morning: {
+
+        title:
+            "Slow Mornings, Better Days",
+
+        category:
+            "Wellness • 4 min read",
+
+        image:
+            "https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1400&q=90",
+
+        text:
+            "A slower morning gives you a chance to begin the day intentionally. Try putting your phone away for the first few minutes, drinking some water and giving yourself time before jumping into your responsibilities."
+
+    },
+
+    investment: {
+
+        title:
+            "Five Pieces Worth Investing In",
+
+        category:
+            "Fashion • 6 min read",
+
+        image:
+            "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=90",
+
+        text:
+            "A quality blazer, versatile trousers, timeless shoes, a great everyday bag and a classic outer layer can form the backbone of a wardrobe. Choose pieces you can imagine wearing for years rather than just one season."
+
+    },
+
+    makeup: {
+
+        title:
+            "The Soft Makeup Edit",
+
+        category:
+            "Beauty • 4 min read",
+
+        image:
+            "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1400&q=90",
+
+        text:
+            "Soft makeup is all about enhancing rather than hiding. Think lightweight base products, naturally flushed cheeks, softly defined eyes and a comfortable lip. The finished look should feel fresh and effortless."
+
+    }
+
+};
+
+
+
+/* OPEN ARTICLE */
+
+function openArticle(id) {
+
+    const article =
+        articleData[id];
+
+
+    if (!article) return;
+
+
+    document
+        .getElementById("articleImage")
+        .src = article.image;
+
+
+    document
+        .getElementById("articleCategory")
+        .innerText = article.category;
+
+
+    document
+        .getElementById("articleTitle")
+        .innerText = article.title;
+
+
+    document
+        .getElementById("articleText")
+        .innerText = article.text;
+
+
+    const modal =
+        document.getElementById("articleModal");
+
+
+    modal.classList.remove("hidden");
+
+    modal.classList.add("flex");
+
+}
+
+
+function closeArticle() {
+
+    const modal =
+        document.getElementById("articleModal");
+
+
+    modal.classList.add("hidden");
+
+    modal.classList.remove("flex");
+
+}
+
+
+
+/* OPEN ARTICLE FROM SEARCH */
+
+function openArticleByTitle(title) {
+
+    const entry =
+        Object.entries(articleData)
+            .find(
+                ([id, article]) =>
+                    article.title === title
+            );
+
+
+    if (entry) {
+
+        closeSearch();
+
+        openArticle(entry[0]);
+
+    }
+
+}
+
+
+
+/* ESC KEY */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "Escape") {
+
+            closeSearch();
+
+            closeArticle();
+
+        }
+
+    }
+);
+
+
+
+/* INITIALIZE */
+
+window.addEventListener(
+    "load",
+    () => {
+
+        const theme =
+            localStorage.getItem("lumieTheme") || "light";
+
+
+        applyTheme(theme);
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

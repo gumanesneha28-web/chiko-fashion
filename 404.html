@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Page Not Found</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* =========================
+           BACKGROUND
+        ========================= */
+
+        .orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(70px);
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .orb-one {
+            width: 300px;
+            height: 300px;
+            background: #eadcff;
+            top: 10%;
+            left: -100px;
+        }
+
+        .orb-two {
+            width: 350px;
+            height: 350px;
+            background: #ffd9e8;
+            right: -120px;
+            bottom: 5%;
+        }
+
+        /* =========================
+           GLASS
+        ========================= */
+
+        .glass {
+            background: rgba(255,255,255,0.58);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.78);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.08);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.65);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+        }
+
+        /* =========================
+           404 NUMBER
+        ========================= */
+
+        .error-number {
+            font-size: clamp(130px, 25vw, 300px);
+            line-height: 0.8;
+            letter-spacing: -12px;
+        }
+
+        /* =========================
+           FLOATING ICONS
+        ========================= */
+
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        .floating-two {
+            animation: floating 5s ease-in-out infinite 1s;
+        }
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(4deg);
+            }
+
+        }
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .main-btn {
+            transition: all 0.3s ease;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 35px rgba(0,0,0,0.15);
+        }
+
+        /* =========================
+           MOBILE NAV
+        ========================= */
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,0.8);
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+
+            .mobile-nav {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            body {
+                padding-bottom: 90px;
+            }
+
+            .error-number {
+                letter-spacing: -5px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- Decorative background -->
+
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <!-- DESKTOP NAV -->
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a
+                    href="index.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Home
+                </a>
+
+                <a
+                    href="fashion.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Fashion
+                </a>
+
+                <a
+                    href="beauty.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Beauty
+                </a>
+
+                <a
+                    href="accessories.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Accessories
+                </a>
+
+                <a
+                    href="trending.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Trending
+                </a>
+
+                <a
+                    href="blog.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Blog
+                </a>
+
+                <a
+                    href="profile.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Profile
+                </a>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="wishlist.html"
+                    class="hidden sm:flex w-10 h-10 rounded-full hover:bg-black/5 items-center justify-center text-xl"
+                >
+                    ♡
+                </a>
+
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">Home</a>
+
+                <a href="fashion.html">Fashion</a>
+
+                <a href="beauty.html">Beauty</a>
+
+                <a href="accessories.html">Accessories</a>
+
+                <a href="trending.html">Trending</a>
+
+                <a href="blog.html">Blog</a>
+
+                <a href="profile.html">Profile</a>
+
+                <a href="wishlist.html">Wishlist ♡</a>
+
+                <a href="search.html">Search</a>
+
+                <a href="settings.html">Settings</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main
+    class="min-h-screen flex items-center justify-center px-6 pt-28 pb-20"
+>
+
+    <div
+        class="max-w-5xl w-full text-center"
+    >
+
+
+        <!-- GLASS CARD -->
+
+        <div
+            class="glass rounded-[45px] p-8 md:p-16 relative overflow-hidden"
+        >
+
+
+            <!-- Decorative circles -->
+
+            <div
+                class="absolute w-32 h-32 rounded-full border border-black/5 top-10 left-10"
+            ></div>
+
+            <div
+                class="absolute w-20 h-20 rounded-full border border-black/5 bottom-10 right-10"
+            ></div>
+
+
+
+            <!-- FLOATING ICON -->
+
+            <div
+                class="floating absolute hidden md:flex top-16 left-[14%] w-16 h-16 rounded-2xl bg-white/70 items-center justify-center text-2xl shadow-lg"
+            >
+                ♡
+            </div>
+
+
+            <div
+                class="floating-two absolute hidden md:flex bottom-20 right-[14%] w-16 h-16 rounded-2xl bg-white/70 items-center justify-center text-2xl shadow-lg"
+            >
+                ✨
+            </div>
+
+
+
+            <!-- 404 -->
+
+            <div
+                class="error-number serif font-bold text-gray-900"
+            >
+                404
+            </div>
+
+
+
+            <!-- MESSAGE -->
+
+            <div class="relative mt-8">
+
+                <p
+                    class="uppercase tracking-[5px] text-xs text-gray-400"
+                >
+                    OOPS • LOST IN STYLE
+                </p>
+
+
+                <h1
+                    class="serif text-4xl md:text-6xl mt-5"
+                >
+                    This page took a
+                    <i>wrong turn.</i>
+                </h1>
+
+
+                <p
+                    class="text-gray-500 leading-7 max-w-xl mx-auto mt-5"
+                >
+                    Looks like the page you're searching for
+                    doesn't exist anymore, or perhaps it was
+                    never here in the first place.
+                </p>
+
+
+
+                <!-- BUTTONS -->
+
+                <div
+                    class="flex flex-wrap justify-center gap-3 mt-8"
+                >
+
+                    <a
+                        href="index.html"
+                        class="main-btn bg-black text-white px-7 py-4 rounded-full"
+                    >
+                        ← Back Home
+                    </a>
+
+
+                    <a
+                        href="fashion.html"
+                        class="main-btn bg-white/70 px-7 py-4 rounded-full"
+                    >
+                        Explore Fashion ✨
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SMALL SUGGESTIONS -->
+
+        <div
+            class="grid sm:grid-cols-3 gap-4 mt-5"
+        >
+
+            <a
+                href="beauty.html"
+                class="glass rounded-3xl p-5 hover:-translate-y-1 transition"
+            >
+
+                <div class="text-2xl">
+                    💄
+                </div>
+
+                <p class="font-semibold mt-3">
+                    Beauty
+                </p>
+
+                <p class="text-xs text-gray-500 mt-1">
+                    Discover beauty inspiration
+                </p>
+
+            </a>
+
+
+            <a
+                href="trending.html"
+                class="glass rounded-3xl p-5 hover:-translate-y-1 transition"
+            >
+
+                <div class="text-2xl">
+                    🔥
+                </div>
+
+                <p class="font-semibold mt-3">
+                    Trending
+                </p>
+
+                <p class="text-xs text-gray-500 mt-1">
+                    See what's trending
+                </p>
+
+            </a>
+
+
+            <a
+                href="blog.html"
+                class="glass rounded-3xl p-5 hover:-translate-y-1 transition"
+            >
+
+                <div class="text-2xl">
+                    📝
+                </div>
+
+                <p class="font-semibold mt-3">
+                    Journal
+                </p>
+
+                <p class="text-xs text-gray-500 mt-1">
+                    Read our latest stories
+                </p>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-10"
+>
+
+    <div
+        class="max-w-7xl mx-auto text-center"
+    >
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+
+        <p
+            class="text-sm text-gray-500 mt-3"
+        >
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="fashion.html">
+                Fashion
+            </a>
+
+            <a href="beauty.html">
+                Beauty
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+            <a href="privacy.html">
+                Privacy
+            </a>
+
+            <a href="terms.html">
+                Terms
+            </a>
+
+        </div>
+
+
+        <p
+            class="text-xs text-gray-400 mt-7"
+        >
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE BOTTOM NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+
+        <a
+            href="search.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌕</span>
+            Search
+        </a>
+
+
+        <a
+            href="wishlist.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♥</span>
+            Saved
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">●</span>
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+</script>
+
+
+</body>
+
+</html>

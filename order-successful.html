@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Order Confirmed</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(100px);
+            opacity: .28;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb-one {
+            width: 350px;
+            height: 350px;
+            background: #e4d8ff;
+            top: 5%;
+            left: -140px;
+        }
+
+        .orb-two {
+            width: 380px;
+            height: 380px;
+            background: #ffd6e6;
+            right: -150px;
+            bottom: 5%;
+        }
+
+        .glass {
+            background: rgba(255,255,255,.67);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.85);
+            box-shadow: 0 25px 70px rgba(0,0,0,.07);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,.72);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.85);
+        }
+
+        .check-circle {
+            animation: pop .7s ease forwards;
+        }
+
+        @keyframes pop {
+
+            0% {
+                transform: scale(.3);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+        }
+
+        .main-btn {
+            transition: all .3s ease;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,.15);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,.8);
+            box-shadow: 0 15px 40px rgba(0,0,0,.15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+
+            .mobile-nav {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            body {
+                padding-bottom: 90px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a href="index.html"
+                   class="hover:opacity-50 transition">
+                    Home
+                </a>
+
+                <a href="fashion.html"
+                   class="hover:opacity-50 transition">
+                    Fashion
+                </a>
+
+                <a href="beauty.html"
+                   class="hover:opacity-50 transition">
+                    Beauty
+                </a>
+
+                <a href="accessories.html"
+                   class="hover:opacity-50 transition">
+                    Accessories
+                </a>
+
+                <a href="trending.html"
+                   class="hover:opacity-50 transition">
+                    Trending
+                </a>
+
+                <a href="shop.html"
+                   class="hover:opacity-50 transition">
+                    Shop
+                </a>
+
+                <a href="blog.html"
+                   class="hover:opacity-50 transition">
+                    Blog
+                </a>
+
+                <a href="profile.html"
+                   class="hover:opacity-50 transition">
+                    Profile
+                </a>
+
+            </div>
+
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="wishlist.html"
+                    class="hidden md:flex w-10 h-10 rounded-full bg-white items-center justify-center hover:bg-black hover:text-white transition"
+                >
+                    ♡
+                </a>
+
+                <a
+                    href="shop.html"
+                    class="hidden md:flex w-10 h-10 rounded-full bg-black text-white items-center justify-center"
+                >
+                    ✦
+                </a>
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">Home</a>
+                <a href="fashion.html">Fashion</a>
+                <a href="beauty.html">Beauty</a>
+                <a href="accessories.html">Accessories</a>
+                <a href="trending.html">Trending</a>
+                <a href="shop.html">Shop</a>
+                <a href="search.html">Search</a>
+                <a href="wishlist.html">Wishlist ♡</a>
+                <a href="cart.html">Bag 🛍️</a>
+                <a href="profile.html">Profile</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main
+    class="min-h-screen pt-32 pb-24 px-6 flex items-center"
+>
+
+    <div class="max-w-3xl mx-auto w-full">
+
+
+        <!-- SUCCESS CARD -->
+
+        <section
+            class="glass rounded-[40px] p-8 md:p-14 text-center"
+        >
+
+
+            <!-- CHECK -->
+
+            <div
+                class="check-circle w-24 h-24 md:w-28 md:h-28 rounded-full bg-black text-white mx-auto flex items-center justify-center text-5xl"
+            >
+                ✓
+            </div>
+
+
+            <p
+                class="uppercase tracking-[5px] text-xs text-gray-400 mt-8"
+            >
+                ORDER CONFIRMED
+            </p>
+
+
+            <h1
+                class="serif text-5xl md:text-6xl mt-3"
+            >
+                Thank You!
+            </h1>
+
+
+            <p
+                class="text-gray-500 max-w-xl mx-auto leading-7 mt-5"
+            >
+                Your order has been successfully placed.
+                We're getting your beautiful LUMIÉ pieces
+                ready for you.
+            </p>
+
+
+            <!-- ORDER NUMBER -->
+
+            <div
+                class="bg-white rounded-3xl p-5 mt-8"
+            >
+
+                <p
+                    class="text-xs uppercase tracking-[3px] text-gray-400"
+                >
+                    ORDER NUMBER
+                </p>
+
+                <p
+                    id="orderNumber"
+                    class="font-semibold text-xl mt-2"
+                >
+                    LUMIE-000000
+                </p>
+
+            </div>
+
+
+            <!-- ORDER DETAILS -->
+
+            <div
+                class="grid sm:grid-cols-2 gap-4 mt-5"
+            >
+
+                <div
+                    class="bg-white rounded-3xl p-5 text-left"
+                >
+
+                    <p
+                        class="text-xs text-gray-400 uppercase tracking-wider"
+                    >
+                        Estimated Delivery
+                    </p>
+
+                    <p
+                        id="deliveryDate"
+                        class="font-semibold mt-2"
+                    >
+                        3–5 business days
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="bg-white rounded-3xl p-5 text-left"
+                >
+
+                    <p
+                        class="text-xs text-gray-400 uppercase tracking-wider"
+                    >
+                        Payment
+                    </p>
+
+                    <p
+                        id="paymentMethod"
+                        class="font-semibold mt-2"
+                    >
+                        Cash on Delivery
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL -->
+
+            <div
+                class="border-t border-black/10 mt-8 pt-7"
+            >
+
+                <div
+                    class="flex justify-between items-center"
+                >
+
+                    <span class="text-gray-500">
+                        Order Total
+                    </span>
+
+                    <span
+                        id="orderTotal"
+                        class="text-2xl font-bold"
+                    >
+                        ₹0
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div
+                class="grid sm:grid-cols-2 gap-3 mt-8"
+            >
+
+                <a
+                    href="shop.html"
+                    class="main-btn bg-black text-white py-4 rounded-full font-semibold"
+                >
+                    Continue Shopping →
+                </a>
+
+
+                <a
+                    href="profile.html"
+                    class="main-btn bg-white border border-black/10 py-4 rounded-full font-semibold"
+                >
+                    View My Orders
+                </a>
+
+            </div>
+
+
+            <p
+                class="text-xs text-gray-400 mt-7"
+            >
+                A confirmation of your order details will be
+                available in your LUMIÉ account.
+            </p>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section
+            class="grid sm:grid-cols-3 gap-4 mt-6"
+        >
+
+            <div
+                class="glass rounded-3xl p-5 text-center"
+            >
+
+                <div class="text-2xl">
+                    🚚
+                </div>
+
+                <p class="font-semibold text-sm mt-2">
+                    Fast Delivery
+                </p>
+
+                <p class="text-xs text-gray-500 mt-1">
+                    Carefully packed for you
+                </p>
+
+            </div>
+
+
+            <div
+                class="glass rounded-3xl p-5 text-center"
+            >
+
+                <div class="text-2xl">
+                    🔒
+                </div>
+
+                <p class="font-semibold text-sm mt-2">
+                    Secure Order
+                </p>
+
+                <p class="text-xs text-gray-500 mt-1">
+                    Your details are protected
+                </p>
+
+            </div>
+
+
+            <div
+                class="glass rounded-3xl p-5 text-center"
+            >
+
+                <div class="text-2xl">
+                    ♡
+                </div>
+
+                <p class="font-semibold text-sm mt-2">
+                    Made With Love
+                </p>
+
+                <p class="text-xs text-gray-500 mt-1">
+                    Thank you for choosing LUMIÉ
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-12"
+>
+
+    <div class="max-w-7xl mx-auto text-center">
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+        <p class="text-sm text-gray-500 mt-3">
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+
+        </div>
+
+        <p class="text-xs text-gray-400 mt-8">
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+        <a
+            href="shop.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">✦</span>
+            Shop
+        </a>
+
+        <a
+            href="wishlist.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♥</span>
+            Saved
+        </a>
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">●</span>
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+/* =====================================================
+   GENERATE ORDER NUMBER
+===================================================== */
+
+function generateOrderNumber() {
+
+    const savedOrder =
+        localStorage.getItem(
+            "lumie-order-number"
+        );
+
+
+    if (savedOrder) {
+
+        return savedOrder;
+
+    }
+
+
+    const randomNumber =
+        Math.floor(
+            100000 +
+            Math.random() * 900000
+        );
+
+
+    const orderNumber =
+        "LUMIE-" + randomNumber;
+
+
+    localStorage.setItem(
+        "lumie-order-number",
+        orderNumber
+    );
+
+
+    return orderNumber;
+
+}
+
+
+/* =====================================================
+   LOAD ORDER DATA
+===================================================== */
+
+function loadOrderData() {
+
+    const orderNumber =
+        generateOrderNumber();
+
+
+    document
+        .getElementById("orderNumber")
+        .textContent =
+            orderNumber;
+
+
+    const total =
+        localStorage.getItem(
+            "lumie-order-total"
+        );
+
+
+    if (total) {
+
+        document
+            .getElementById("orderTotal")
+            .textContent =
+                "₹" +
+                Number(total)
+                    .toLocaleString("en-IN");
+
+    }
+
+
+    const payment =
+        localStorage.getItem(
+            "lumie-payment-method"
+        );
+
+
+    if (payment) {
+
+        document
+            .getElementById("paymentMethod")
+            .textContent =
+                payment;
+
+    }
+
+
+    calculateDeliveryDate();
+
+}
+
+
+/* =====================================================
+   DELIVERY DATE
+===================================================== */
+
+function calculateDeliveryDate() {
+
+    const today =
+        new Date();
+
+
+    const deliveryStart =
+        new Date(today);
+
+
+    const deliveryEnd =
+        new Date(today);
+
+
+    deliveryStart.setDate(
+        today.getDate() + 3
+    );
+
+
+    deliveryEnd.setDate(
+        today.getDate() + 5
+    );
+
+
+    const options = {
+        day: "numeric",
+        month: "short"
+    };
+
+
+    const start =
+        deliveryStart.toLocaleDateString(
+            "en-IN",
+            options
+        );
+
+
+    const end =
+        deliveryEnd.toLocaleDateString(
+            "en-IN",
+            options
+        );
+
+
+    document
+        .getElementById("deliveryDate")
+        .textContent =
+            `${start} – ${end}`;
+
+}
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+loadOrderData();
+
+</script>
+
+</body>
+
+</html>

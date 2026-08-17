@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Community</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* =========================
+           BACKGROUND
+        ========================= */
+
+        .orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(80px);
+            opacity: .32;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb-one {
+            width: 320px;
+            height: 320px;
+            background: #eadcff;
+            top: 12%;
+            left: -120px;
+        }
+
+        .orb-two {
+            width: 350px;
+            height: 350px;
+            background: #ffd9e8;
+            right: -130px;
+            bottom: 5%;
+        }
+
+        /* =========================
+           GLASS
+        ========================= */
+
+        .glass {
+            background: rgba(255,255,255,.58);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.78);
+            box-shadow: 0 25px 70px rgba(0,0,0,.07);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,.65);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.75);
+        }
+
+        /* =========================
+           POST
+        ========================= */
+
+        .post-card {
+            transition: all .35s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 60px rgba(0,0,0,.10);
+        }
+
+        .post-image {
+            transition: transform .7s ease;
+        }
+
+        .post-card:hover .post-image {
+            transform: scale(1.04);
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .main-btn {
+            transition: all .3s ease;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0,0,0,.15);
+        }
+
+        .follow-btn {
+            transition: all .3s ease;
+        }
+
+        .follow-btn.active {
+            background: #000;
+            color: white;
+        }
+
+        /* =========================
+           MOBILE NAV
+        ========================= */
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,.8);
+            box-shadow: 0 15px 40px rgba(0,0,0,.15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width:768px) {
+
+            .mobile-nav {
+                display:none;
+            }
+
+        }
+
+        @media (max-width:767px) {
+
+            body {
+                padding-bottom:90px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <!-- DESKTOP NAV -->
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a
+                    href="index.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Home
+                </a>
+
+                <a
+                    href="fashion.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Fashion
+                </a>
+
+                <a
+                    href="beauty.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Beauty
+                </a>
+
+                <a
+                    href="accessories.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Accessories
+                </a>
+
+                <a
+                    href="trending.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Trending
+                </a>
+
+                <a
+                    href="blog.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Blog
+                </a>
+
+                <a
+                    href="community.html"
+                    class="font-semibold"
+                >
+                    Community
+                </a>
+
+                <a
+                    href="profile.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Profile
+                </a>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="favorites.html"
+                    class="hidden sm:flex w-10 h-10 rounded-full hover:bg-black/5 items-center justify-center text-xl"
+                >
+                    ♡
+                </a>
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">Home</a>
+
+                <a href="fashion.html">Fashion</a>
+
+                <a href="beauty.html">Beauty</a>
+
+                <a href="accessories.html">Accessories</a>
+
+                <a href="trending.html">Trending</a>
+
+                <a href="blog.html">Blog</a>
+
+                <a href="community.html">Community</a>
+
+                <a href="profile.html">Profile</a>
+
+                <a href="favorites.html">Favorites ♡</a>
+
+                <a href="search.html">Search</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="pt-32 pb-24 px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+
+        <!-- =================================================
+             HERO
+        ================================================= -->
+
+        <section
+            class="glass rounded-[40px] p-8 md:p-14"
+        >
+
+            <div class="max-w-3xl">
+
+                <p
+                    class="uppercase tracking-[5px] text-xs text-gray-400"
+                >
+                    THE LUMIÉ COMMUNITY
+                </p>
+
+
+                <h1
+                    class="serif text-5xl md:text-7xl mt-5 leading-tight"
+                >
+                    Style is better
+                    <br>
+                    <i>together.</i>
+                </h1>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-6 max-w-2xl"
+                >
+                    Discover real style inspiration from
+                    people who love fashion, beauty and
+                    creativity just as much as you do.
+                </p>
+
+
+                <div class="flex flex-wrap gap-3 mt-7">
+
+                    <a
+                        href="signup.html"
+                        class="main-btn bg-black text-white px-7 py-4 rounded-full"
+                    >
+                        Join the Community ✨
+                    </a>
+
+                    <a
+                        href="#posts"
+                        class="main-btn bg-white/70 px-7 py-4 rounded-full"
+                    >
+                        Explore Looks
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CREATORS
+        ================================================= -->
+
+        <section class="mt-10">
+
+            <div class="flex items-end justify-between mb-6">
+
+                <div>
+
+                    <p
+                        class="uppercase tracking-[4px] text-xs text-gray-400"
+                    >
+                        PEOPLE TO DISCOVER
+                    </p>
+
+                    <h2 class="serif text-3xl md:text-4xl mt-2">
+                        Featured creators
+                    </h2>
+
+                </div>
+
+                <a
+                    href="search.html"
+                    class="text-sm hidden sm:block hover:underline"
+                >
+                    Discover more →
+                </a>
+
+            </div>
+
+
+            <div
+                class="grid grid-cols-2 md:grid-cols-4 gap-4"
+            >
+
+
+                <!-- CREATOR 1 -->
+
+                <div class="glass rounded-3xl p-5 text-center">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=90"
+                        alt="Creator"
+                        class="w-20 h-20 rounded-full object-cover mx-auto"
+                    >
+
+                    <h3 class="font-semibold mt-4">
+                        Ananya
+                    </h3>
+
+                    <p class="text-xs text-gray-500 mt-1">
+                        Fashion • Mumbai
+                    </p>
+
+                    <button
+                        onclick="toggleFollow(this)"
+                        class="follow-btn mt-4 bg-white/70 px-5 py-2 rounded-full text-xs"
+                    >
+                        Follow
+                    </button>
+
+                </div>
+
+
+                <!-- CREATOR 2 -->
+
+                <div class="glass rounded-3xl p-5 text-center">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=500&q=90"
+                        alt="Creator"
+                        class="w-20 h-20 rounded-full object-cover mx-auto"
+                    >
+
+                    <h3 class="font-semibold mt-4">
+                        Riya
+                    </h3>
+
+                    <p class="text-xs text-gray-500 mt-1">
+                        Beauty • Pune
+                    </p>
+
+                    <button
+                        onclick="toggleFollow(this)"
+                        class="follow-btn mt-4 bg-white/70 px-5 py-2 rounded-full text-xs"
+                    >
+                        Follow
+                    </button>
+
+                </div>
+
+
+                <!-- CREATOR 3 -->
+
+                <div class="glass rounded-3xl p-5 text-center">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=500&q=90"
+                        alt="Creator"
+                        class="w-20 h-20 rounded-full object-cover mx-auto"
+                    >
+
+                    <h3 class="font-semibold mt-4">
+                        Meera
+                    </h3>
+
+                    <p class="text-xs text-gray-500 mt-1">
+                        Lifestyle • Delhi
+                    </p>
+
+                    <button
+                        onclick="toggleFollow(this)"
+                        class="follow-btn mt-4 bg-white/70 px-5 py-2 rounded-full text-xs"
+                    >
+                        Follow
+                    </button>
+
+                </div>
+
+
+                <!-- CREATOR 4 -->
+
+                <div class="glass rounded-3xl p-5 text-center">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=500&q=90"
+                        alt="Creator"
+                        class="w-20 h-20 rounded-full object-cover mx-auto"
+                    >
+
+                    <h3 class="font-semibold mt-4">
+                        Tara
+                    </h3>
+
+                    <p class="text-xs text-gray-500 mt-1">
+                        Style • Nashik
+                    </p>
+
+                    <button
+                        onclick="toggleFollow(this)"
+                        class="follow-btn mt-4 bg-white/70 px-5 py-2 rounded-full text-xs"
+                    >
+                        Follow
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             POSTS
+        ================================================= -->
+
+        <section
+            id="posts"
+            class="mt-12"
+        >
+
+            <div class="mb-7">
+
+                <p
+                    class="uppercase tracking-[4px] text-xs text-gray-400"
+                >
+                    COMMUNITY FEED
+                </p>
+
+                <h2 class="serif text-3xl md:text-4xl mt-2">
+                    Today's inspiration
+                </h2>
+
+            </div>
+
+
+            <div
+                class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+
+
+                <!-- POST 1 -->
+
+                <article
+                    class="post-card glass rounded-[30px] overflow-hidden"
+                >
+
+                    <div class="relative h-[430px] overflow-hidden">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1000&q=90"
+                            alt="Fashion look"
+                            class="post-image w-full h-full object-cover"
+                        >
+
+                        <div
+                            class="absolute top-4 left-4 glass rounded-full px-4 py-2 text-xs"
+                        >
+                            #MinimalStyle
+                        </div>
+
+                    </div>
+
+
+                    <div class="p-6">
+
+                        <div class="flex items-center gap-3">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=100&q=90"
+                                class="w-10 h-10 rounded-full object-cover"
+                                alt="Profile"
+                            >
+
+                            <div>
+
+                                <p class="font-semibold text-sm">
+                                    Ananya Sharma
+                                </p>
+
+                                <p class="text-xs text-gray-400">
+                                    2h ago
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <p class="text-sm leading-6 mt-5">
+                            Keeping it simple with neutral
+                            tones and timeless silhouettes. 🤍
+                        </p>
+
+
+                        <div
+                            class="flex items-center gap-5 mt-5 text-sm"
+                        >
+
+                            <button
+                                onclick="toggleLike(this)"
+                                class="like-btn"
+                            >
+                                ♡ <span>248</span>
+                            </button>
+
+                            <button>
+                                💬 32
+                            </button>
+
+                            <button
+                                onclick="savePost(this)"
+                                class="ml-auto"
+                            >
+                                ♧
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- POST 2 -->
+
+                <article
+                    class="post-card glass rounded-[30px] overflow-hidden"
+                >
+
+                    <div class="relative h-[430px] overflow-hidden">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=90"
+                            alt="Street style"
+                            class="post-image w-full h-full object-cover"
+                        >
+
+                        <div
+                            class="absolute top-4 left-4 glass rounded-full px-4 py-2 text-xs"
+                        >
+                            #StreetStyle
+                        </div>
+
+                    </div>
+
+
+                    <div class="p-6">
+
+                        <div class="flex items-center gap-3">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=90"
+                                class="w-10 h-10 rounded-full object-cover"
+                                alt="Profile"
+                            >
+
+                            <div>
+
+                                <p class="font-semibold text-sm">
+                                    Riya Kapoor
+                                </p>
+
+                                <p class="text-xs text-gray-400">
+                                    5h ago
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <p class="text-sm leading-6 mt-5">
+                            A little street-style energy for
+                            today's mood. 🖤
+                        </p>
+
+
+                        <div
+                            class="flex items-center gap-5 mt-5 text-sm"
+                        >
+
+                            <button
+                                onclick="toggleLike(this)"
+                                class="like-btn"
+                            >
+                                ♡ <span>392</span>
+                            </button>
+
+                            <button>
+                                💬 41
+                            </button>
+
+                            <button
+                                onclick="savePost(this)"
+                                class="ml-auto"
+                            >
+                                ♧
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- POST 3 -->
+
+                <article
+                    class="post-card glass rounded-[30px] overflow-hidden"
+                >
+
+                    <div class="relative h-[430px] overflow-hidden">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1000&q=90"
+                            alt="Fashion inspiration"
+                            class="post-image w-full h-full object-cover"
+                        >
+
+                        <div
+                            class="absolute top-4 left-4 glass rounded-full px-4 py-2 text-xs"
+                        >
+                            #OOTD
+                        </div>
+
+                    </div>
+
+
+                    <div class="p-6">
+
+                        <div class="flex items-center gap-3">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=90"
+                                class="w-10 h-10 rounded-full object-cover"
+                                alt="Profile"
+                            >
+
+                            <div>
+
+                                <p class="font-semibold text-sm">
+                                    Meera Joshi
+                                </p>
+
+                                <p class="text-xs text-gray-400">
+                                    Yesterday
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <p class="text-sm leading-6 mt-5">
+                            This outfit just feels like a
+                            perfect Sunday morning. ☕✨
+                        </p>
+
+
+                        <div
+                            class="flex items-center gap-5 mt-5 text-sm"
+                        >
+
+                            <button
+                                onclick="toggleLike(this)"
+                                class="like-btn"
+                            >
+                                ♡ <span>517</span>
+                            </button>
+
+                            <button>
+                                💬 56
+                            </button>
+
+                            <button
+                                onclick="savePost(this)"
+                                class="ml-auto"
+                            >
+                                ♧
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             JOIN CTA
+        ================================================= -->
+
+        <section class="mt-10">
+
+            <div
+                class="glass rounded-[40px] p-10 md:p-14 text-center"
+            >
+
+                <div class="text-4xl">
+                    ✨
+                </div>
+
+                <h2
+                    class="serif text-4xl md:text-5xl mt-5"
+                >
+                    Your style deserves
+                    <i>a place here.</i>
+                </h2>
+
+                <p
+                    class="text-gray-500 max-w-xl mx-auto mt-4 leading-7"
+                >
+                    Create your LUMIÉ profile, share your
+                    favourite looks and inspire someone
+                    today.
+                </p>
+
+                <a
+                    href="signup.html"
+                    class="main-btn inline-flex bg-black text-white px-7 py-4 rounded-full mt-7"
+                >
+                    Create Your Profile →
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-12"
+>
+
+    <div class="max-w-7xl mx-auto text-center">
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+        <p class="text-sm text-gray-500 mt-3">
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="index.html">Home</a>
+
+            <a href="fashion.html">Fashion</a>
+
+            <a href="beauty.html">Beauty</a>
+
+            <a href="blog.html">Blog</a>
+
+            <a href="community.html">Community</a>
+
+            <a href="newsletter.html">Newsletter</a>
+
+            <a href="faq.html">FAQ</a>
+
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <p class="text-xs text-gray-400 mt-8">
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE BOTTOM NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+        <a
+            href="search.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌕</span>
+            Search
+        </a>
+
+        <a
+            href="favorites.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♥</span>
+            Saved
+        </a>
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">●</span>
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+/* =========================
+   FOLLOW BUTTON
+========================= */
+
+function toggleFollow(button) {
+
+    button.classList.toggle("active");
+
+    if (button.classList.contains("active")) {
+
+        button.textContent = "Following ✓";
+
+    } else {
+
+        button.textContent = "Follow";
+
+    }
+
+}
+
+
+/* =========================
+   LIKE BUTTON
+========================= */
+
+function toggleLike(button) {
+
+    const count =
+        button.querySelector("span");
+
+    let number =
+        parseInt(count.textContent);
+
+
+    if (
+        button.dataset.liked !== "true"
+    ) {
+
+        number++;
+
+        button.dataset.liked = "true";
+
+        button.classList.add(
+            "font-semibold"
+        );
+
+        button.firstChild.textContent = "♥ ";
+
+    } else {
+
+        number--;
+
+        button.dataset.liked = "false";
+
+        button.classList.remove(
+            "font-semibold"
+        );
+
+        button.firstChild.textContent = "♡ ";
+
+    }
+
+
+    count.textContent = number;
+
+}
+
+
+/* =========================
+   SAVE POST
+========================= */
+
+function savePost(button) {
+
+    if (
+        button.dataset.saved !== "true"
+    ) {
+
+        button.dataset.saved = "true";
+
+        button.textContent = "✓";
+
+    } else {
+
+        button.dataset.saved = "false";
+
+        button.textContent = "♧";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

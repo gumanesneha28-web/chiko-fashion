@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Search</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* GLASS */
+
+        .glass {
+            background: rgba(255,255,255,0.55);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.07);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.58);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus-within {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .search-input {
+            outline: none;
+        }
+
+        /* FILTER */
+
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .filter-active {
+            background: #000;
+            color: white;
+        }
+
+        /* CARDS */
+
+        .result-card {
+            transition: all 0.4s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 25px 55px rgba(0,0,0,0.13);
+        }
+
+        .result-card img {
+            transition: transform 0.7s ease;
+        }
+
+        .result-card:hover img {
+            transform: scale(1.06);
+        }
+
+        /* HEART */
+
+        .heart {
+            transition: all 0.25s ease;
+        }
+
+        .heart:hover {
+            transform: scale(1.15);
+        }
+
+        /* MOBILE NAV */
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,0.8);
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+
+            .mobile-nav {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            body {
+                padding-bottom: 90px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <!-- DESKTOP NAV -->
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a href="index.html"
+                   class="hover:opacity-50 transition">
+                    Home
+                </a>
+
+                <a href="fashion.html"
+                   class="hover:opacity-50 transition">
+                    Fashion
+                </a>
+
+                <a href="beauty.html"
+                   class="hover:opacity-50 transition">
+                    Beauty
+                </a>
+
+                <a href="accessories.html"
+                   class="hover:opacity-50 transition">
+                    Accessories
+                </a>
+
+                <a href="trending.html"
+                   class="hover:opacity-50 transition">
+                    Trending
+                </a>
+
+                <a href="blog.html"
+                   class="hover:opacity-50 transition">
+                    Blog
+                </a>
+
+                <a href="profile.html"
+                   class="hover:opacity-50 transition">
+                    Profile
+                </a>
+
+            </div>
+
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="wishlist.html"
+                    class="hidden sm:flex w-10 h-10 rounded-full hover:bg-black/5 items-center justify-center text-xl"
+                >
+                    ♡
+                </a>
+
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">Home</a>
+
+                <a href="fashion.html">Fashion</a>
+
+                <a href="beauty.html">Beauty</a>
+
+                <a href="accessories.html">Accessories</a>
+
+                <a href="trending.html">Trending</a>
+
+                <a href="blog.html">Blog</a>
+
+                <a href="profile.html">Profile</a>
+
+                <a href="wishlist.html">Wishlist ♡</a>
+
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="pt-32">
+
+
+<!-- =====================================================
+     SEARCH HERO
+===================================================== -->
+
+<section class="px-6">
+
+    <div class="max-w-5xl mx-auto text-center">
+
+        <p
+            class="uppercase tracking-[5px] text-xs text-gray-400"
+        >
+            DISCOVER YOUR STYLE
+        </p>
+
+
+        <h1
+            class="serif text-5xl md:text-7xl mt-5"
+        >
+            What are you
+            <i>looking for?</i>
+        </h1>
+
+
+        <p
+            class="text-gray-500 mt-5"
+        >
+            Search fashion, beauty, accessories,
+            trends and inspiration.
+        </p>
+
+
+        <!-- SEARCH BOX -->
+
+        <div
+            class="search-box glass rounded-full p-2 mt-9 max-w-3xl mx-auto flex items-center"
+        >
+
+            <span
+                class="text-xl ml-4"
+            >
+                🔍
+            </span>
+
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Try “summer outfits”, “makeup”, “bags”..."
+                class="search-input bg-transparent w-full px-4 py-4 text-sm"
+                oninput="searchItems()"
+            >
+
+
+            <button
+                onclick="clearSearch()"
+                class="mr-2 px-5 py-3 rounded-full text-sm hover:bg-black/5 transition"
+            >
+                Clear
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FILTERS
+===================================================== -->
+
+<section class="px-6 py-10">
+
+    <div
+        class="max-w-7xl mx-auto flex flex-wrap gap-3"
+    >
+
+        <button
+            onclick="filterItems('all', this)"
+            class="filter-btn filter-active px-6 py-3 rounded-full text-sm"
+        >
+            All
+        </button>
+
+
+        <button
+            onclick="filterItems('fashion', this)"
+            class="filter-btn bg-white/70 px-6 py-3 rounded-full text-sm"
+        >
+            Fashion
+        </button>
+
+
+        <button
+            onclick="filterItems('beauty', this)"
+            class="filter-btn bg-white/70 px-6 py-3 rounded-full text-sm"
+        >
+            Beauty
+        </button>
+
+
+        <button
+            onclick="filterItems('accessories', this)"
+            class="filter-btn bg-white/70 px-6 py-3 rounded-full text-sm"
+        >
+            Accessories
+        </button>
+
+
+        <button
+            onclick="filterItems('trending', this)"
+            class="filter-btn bg-white/70 px-6 py-3 rounded-full text-sm"
+        >
+            Trending
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RESULTS
+===================================================== -->
+
+<section class="px-6 pb-24">
+
+    <div
+        class="max-w-7xl mx-auto"
+    >
+
+        <div
+            class="flex items-end justify-between mb-7"
+        >
+
+            <div>
+
+                <p
+                    id="resultText"
+                    class="text-sm text-gray-500"
+                >
+                    Showing all inspiration
+                </p>
+
+            </div>
+
+            <span
+                id="resultCount"
+                class="text-sm text-gray-400"
+            >
+                8 results
+            </span>
+
+        </div>
+
+
+        <div
+            id="resultsGrid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+        >
+
+
+            <!-- CARD 1 -->
+
+            <article
+                class="result-card glass rounded-[28px] overflow-hidden"
+                data-category="fashion"
+                data-search="summer outfit fashion dress casual summer style"
+            >
+
+                <div class="relative h-[390px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=95"
+                        alt="Summer fashion"
+                        class="w-full h-full object-cover"
+                    >
+
+
+                    <button
+                        onclick="saveItem(this)"
+                        class="heart absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur"
+                    >
+                        ♡
+                    </button>
+
+                </div>
+
+
+                <div class="p-5">
+
+                    <span class="text-xs text-gray-400">
+                        FASHION
+                    </span>
+
+                    <h2 class="serif text-xl mt-2">
+                        Effortless Summer
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Light and elegant everyday looks.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CARD 2 -->
+
+            <article
+                class="result-card glass rounded-[28px] overflow-hidden"
+                data-category="beauty"
+                data-search="makeup beauty natural makeup glow skincare beauty look"
+            >
+
+                <div class="relative h-[390px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?auto=format&fit=crop&w=800&q=95"
+                        alt="Natural beauty"
+                        class="w-full h-full object-cover"
+                    >
+
+
+                    <button
+                        onclick="saveItem(this)"
+                        class="heart absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur"
+                    >
+                        ♡
+                    </button>
+
+                </div>
+
+
+                <div class="p-5">
+
+                    <span class="text-xs text-gray-400">
+                        BEAUTY
+                    </span>
+
+                    <h2 class="serif text-xl mt-2">
+                        Natural Glow
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Soft beauty inspiration.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CARD 3 -->
+
+            <article
+                class="result-card glass rounded-[28px] overflow-hidden"
+                data-category="accessories"
+                data-search="watch accessories luxury jewellery jewelry gold minimal"
+            >
+
+                <div class="relative h-[390px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=95"
+                        alt="Luxury watch"
+                        class="w-full h-full object-cover"
+                    >
+
+
+                    <button
+                        onclick="saveItem(this)"
+                        class="heart absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur"
+                    >
+                        ♡
+                    </button>
+
+                </div>
+
+
+                <div class="p-5">
+
+                    <span class="text-xs text-gray-400">
+                        ACCESSORIES
+                    </span>
+
+                    <h2 class="serif text-xl mt-2">
+                        Timeless Details
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Minimal accessories.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CARD 4 -->
+
+            <article
+                class="result-card glass rounded-[28px] overflow-hidden"
+                data-category="trending"
+                data-search="trending street style city outfit fashion trend"
+            >
+
+                <div class="relative h-[390px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=95"
+                        alt="Street fashion"
+                        class="w-full h-full object-cover"
+                    >
+
+
+                    <button
+                        onclick="saveItem(this)"
+                        class="heart absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur"
+                    >
+                        ♡
+                    </button>
+
+                </div>
+
+
+                <div class="p-5">
+
+                    <span class="text-xs text-gray-400">
+                        TRENDING
+                    </span>
+
+                    <h2 class="serif text-xl mt-2">
+                        Street Style
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        What's trending right now.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CARD 5 -->
+
+            <article
+                class="result-card glass rounded-[28px] overflow-hidden"
+                data-category="beauty"
+                data-search="skincare skin glow beauty routine face care"
+            >
+
+                <div class="relative h-[390px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=95"
+                        alt="Skincare"
+                        class="w-full h-full object-cover"
+                    >
+
+
+                    <button
+                        onclick="saveItem(this)"
+                        class="heart absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur"
+                    >
+                        ♡
+                    </button>
+
+                </div>
+
+
+                <div class="p-5">
+
+                    <span class="text-xs text-gray-400">
+                        BEAUTY
+                    </span>
+
+                    <h2 class="serif text-xl mt-2">
+                        Glow Routine
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Simple skincare inspiration.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CARD 6 -->
+
+            <article
+                class="result-card glass rounded-[28px] overflow-hidden"
+                data-category="accessories"
+                data-search="bag handbag accessories luxury leather fashion bag"
+            >
+
+                <div class="relative h-[390px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=95"
+                        alt="Luxury handbag"
+                        class="w-full h-full object-cover"
+                    >
+
+
+                    <button
+                        onclick="saveItem(this)"
+                        class="heart absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur"
+                    >
+                        ♡
+                    </button>
+
+                </div>
+
+
+                <div class="p-5">
+
+                    <span class="text-xs text-gray-400">
+                        ACCESSORIES
+                    </span>
+
+                    <h2 class="serif text-xl mt-2">
+                        The Perfect Bag
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Everyday accessory inspiration.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CARD 7 -->
+
+            <article
+                class="result-card glass rounded-[28px] overflow-hidden"
+                data-category="fashion"
+                data-search="minimal outfit fashion neutral clothes beige aesthetic"
+            >
+
+                <div class="relative h-[390px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=800&q=95"
+                        alt="Minimal fashion"
+                        class="w-full h-full object-cover"
+                    >
+
+
+                    <button
+                        onclick="saveItem(this)"
+                        class="heart absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur"
+                    >
+                        ♡
+                    </button>
+
+                </div>
+
+
+                <div class="p-5">
+
+                    <span class="text-xs text-gray-400">
+                        FASHION
+                    </span>
+
+                    <h2 class="serif text-xl mt-2">
+                        Minimal Wardrobe
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Clean and timeless styling.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- CARD 8 -->
+
+            <article
+                class="result-card glass rounded-[28px] overflow-hidden"
+                data-category="trending"
+                data-search="fashion trend aesthetic editorial modern style trending look"
+            >
+
+                <div class="relative h-[390px] overflow-hidden">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=95"
+                        alt="Fashion shopping"
+                        class="w-full h-full object-cover"
+                    >
+
+
+                    <button
+                        onclick="saveItem(this)"
+                        class="heart absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur"
+                    >
+                        ♡
+                    </button>
+
+                </div>
+
+
+                <div class="p-5">
+
+                    <span class="text-xs text-gray-400">
+                        TRENDING
+                    </span>
+
+                    <h2 class="serif text-xl mt-2">
+                        New Season Mood
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Fresh ideas for your wardrobe.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+
+        <!-- NO RESULTS -->
+
+        <div
+            id="noResults"
+            class="hidden text-center py-24"
+        >
+
+            <div
+                class="glass w-24 h-24 rounded-full mx-auto flex items-center justify-center text-4xl"
+            >
+                🔍
+            </div>
+
+
+            <h2
+                class="serif text-3xl mt-7"
+            >
+                Nothing found
+            </h2>
+
+
+            <p
+                class="text-gray-500 mt-3"
+            >
+                Try searching for something like
+                "dress", "makeup", "bag" or "summer".
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-12"
+>
+
+    <div class="max-w-7xl mx-auto text-center">
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+
+        <p
+            class="text-sm text-gray-500 mt-3"
+        >
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="index.html">Home</a>
+
+            <a href="fashion.html">Fashion</a>
+
+            <a href="beauty.html">Beauty</a>
+
+            <a href="blog.html">Blog</a>
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+
+        <p
+            class="text-xs text-gray-400 mt-8"
+        >
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+
+        <a
+            href="fashion.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">✦</span>
+            Fashion
+        </a>
+
+
+        <a
+            href="search.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌕</span>
+            Search
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">●</span>
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* ==========================================
+   MOBILE MENU
+========================================== */
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+
+/* ==========================================
+   SEARCH
+========================================== */
+
+let currentCategory = "all";
+
+
+function searchItems() {
+
+    const searchValue =
+        document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase()
+            .trim();
+
+
+    const cards =
+        document.querySelectorAll(
+            ".result-card"
+        );
+
+
+    let visibleCount = 0;
+
+
+    cards.forEach(
+        function(card) {
+
+            const searchableText =
+                card.dataset.search.toLowerCase();
+
+            const category =
+                card.dataset.category;
+
+
+            const matchesSearch =
+                searchableText.includes(
+                    searchValue
+                );
+
+
+            const matchesCategory =
+                currentCategory === "all" ||
+                category === currentCategory;
+
+
+            if (
+                matchesSearch &&
+                matchesCategory
+            ) {
+
+                card.style.display = "block";
+
+                visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        }
+    );
+
+
+    updateResults(visibleCount, searchValue);
+
+}
+
+
+
+/* ==========================================
+   CATEGORY FILTER
+========================================== */
+
+function filterItems(
+    category,
+    clickedButton
+) {
+
+    currentCategory = category;
+
+
+    document
+        .querySelectorAll(".filter-btn")
+        .forEach(
+            function(button) {
+
+                button.classList.remove(
+                    "filter-active"
+                );
+
+            }
+        );
+
+
+    clickedButton.classList.add(
+        "filter-active"
+    );
+
+
+    searchItems();
+
+}
+
+
+
+/* ==========================================
+   UPDATE RESULTS
+========================================== */
+
+function updateResults(
+    count,
+    searchValue
+) {
+
+    const resultCount =
+        document.getElementById(
+            "resultCount"
+        );
+
+
+    const resultText =
+        document.getElementById(
+            "resultText"
+        );
+
+
+    const noResults =
+        document.getElementById(
+            "noResults"
+        );
+
+
+    resultCount.innerText =
+        count +
+        (count === 1 ? " result" : " results");
+
+
+    if (searchValue) {
+
+        resultText.innerText =
+            'Results for "' +
+            searchValue +
+            '"';
+
+    } else if (currentCategory === "all") {
+
+        resultText.innerText =
+            "Showing all inspiration";
+
+    } else {
+
+        resultText.innerText =
+            "Showing " +
+            currentCategory +
+            " inspiration";
+
+    }
+
+
+    if (count === 0) {
+
+        noResults.classList.remove(
+            "hidden"
+        );
+
+    } else {
+
+        noResults.classList.add(
+            "hidden"
+        );
+
+    }
+
+}
+
+
+
+/* ==========================================
+   CLEAR SEARCH
+========================================== */
+
+function clearSearch() {
+
+    document
+        .getElementById("searchInput")
+        .value = "";
+
+
+    currentCategory = "all";
+
+
+    document
+        .querySelectorAll(".filter-btn")
+        .forEach(
+            function(button) {
+
+                button.classList.remove(
+                    "filter-active"
+                );
+
+            }
+        );
+
+
+    document
+        .querySelector(".filter-btn")
+        .classList.add(
+            "filter-active"
+        );
+
+
+    searchItems();
+
+}
+
+
+
+/* ==========================================
+   SAVE ITEM
+========================================== */
+
+function saveItem(button) {
+
+    if (
+        button.innerText === "♥"
+    ) {
+
+        button.innerText = "♡";
+
+    } else {
+
+        button.innerText = "♥";
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Settings</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* =========================
+           GLASS
+        ========================= */
+
+        .glass {
+            background: rgba(255,255,255,0.58);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.07);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.62);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+        }
+
+        /* =========================
+           SETTING CARD
+        ========================= */
+
+        .setting-card {
+            transition: all 0.35s ease;
+        }
+
+        .setting-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.09);
+        }
+
+        /* =========================
+           TOGGLE
+        ========================= */
+
+        .toggle {
+            width: 52px;
+            height: 30px;
+            border-radius: 999px;
+            background: #d7d2cf;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle::after {
+            content: "";
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 7px rgba(0,0,0,0.15);
+        }
+
+        .toggle.active {
+            background: #111;
+        }
+
+        .toggle.active::after {
+            transform: translateX(22px);
+        }
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .setting-button {
+            transition: all 0.3s ease;
+        }
+
+        .setting-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           DARK MODE
+        ========================= */
+
+        body.dark {
+            background: #11100f;
+            color: #f7f3f1;
+        }
+
+        body.dark .glass {
+            background: rgba(35,33,32,0.72);
+            border-color: rgba(255,255,255,0.08);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+        }
+
+        body.dark .navbar {
+            background: rgba(30,29,28,0.78);
+            border-color: rgba(255,255,255,0.08);
+        }
+
+        body.dark .text-gray-500 {
+            color: #aaa3a0 !important;
+        }
+
+        body.dark .text-gray-400 {
+            color: #8f8986 !important;
+        }
+
+        body.dark .bg-white\/70 {
+            background: rgba(255,255,255,0.08) !important;
+        }
+
+        body.dark .border-black\/5 {
+            border-color: rgba(255,255,255,0.08);
+        }
+
+        body.dark input {
+            color: white;
+        }
+
+        /* =========================
+           MOBILE NAV
+        ========================= */
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,0.8);
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        body.dark .mobile-nav {
+            background: rgba(30,29,28,0.94);
+            border-color: rgba(255,255,255,0.08);
+        }
+
+        @media (min-width: 768px) {
+
+            .mobile-nav {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            body {
+                padding-bottom: 90px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <!-- DESKTOP NAV -->
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a
+                    href="index.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Home
+                </a>
+
+                <a
+                    href="fashion.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Fashion
+                </a>
+
+                <a
+                    href="beauty.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Beauty
+                </a>
+
+                <a
+                    href="accessories.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Accessories
+                </a>
+
+                <a
+                    href="trending.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Trending
+                </a>
+
+                <a
+                    href="blog.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Blog
+                </a>
+
+                <a
+                    href="profile.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Profile
+                </a>
+
+            </div>
+
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="wishlist.html"
+                    class="hidden sm:flex w-10 h-10 rounded-full hover:bg-black/5 items-center justify-center text-xl"
+                >
+                    ♡
+                </a>
+
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="fashion.html">
+                    Fashion
+                </a>
+
+                <a href="beauty.html">
+                    Beauty
+                </a>
+
+                <a href="accessories.html">
+                    Accessories
+                </a>
+
+                <a href="trending.html">
+                    Trending
+                </a>
+
+                <a href="blog.html">
+                    Blog
+                </a>
+
+                <a href="profile.html">
+                    Profile
+                </a>
+
+                <a href="wishlist.html">
+                    Wishlist ♡
+                </a>
+
+                <a href="search.html">
+                    Search
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="pt-32 pb-24">
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<section class="px-6">
+
+    <div class="max-w-5xl mx-auto">
+
+        <p
+            class="uppercase tracking-[5px] text-xs text-gray-400"
+        >
+            PERSONALIZE YOUR EXPERIENCE
+        </p>
+
+
+        <h1
+            class="serif text-5xl md:text-7xl mt-4"
+        >
+            Settings
+        </h1>
+
+
+        <p
+            class="text-gray-500 mt-4 max-w-xl"
+        >
+            Manage your LUMIÉ account, appearance,
+            notifications and privacy preferences.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SETTINGS
+===================================================== -->
+
+<section class="px-6 mt-10">
+
+    <div
+        class="max-w-5xl mx-auto space-y-6"
+    >
+
+
+        <!-- =========================================
+             ACCOUNT
+        ========================================== -->
+
+        <div
+            class="setting-card glass rounded-[32px] overflow-hidden"
+        >
+
+            <div class="p-7 md:p-8">
+
+                <div class="flex items-center gap-4 mb-7">
+
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-black text-white flex items-center justify-center text-xl"
+                    >
+                        👤
+                    </div>
+
+
+                    <div>
+
+                        <h2 class="serif text-2xl">
+                            Account
+                        </h2>
+
+                        <p class="text-sm text-gray-500">
+                            Manage your personal information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="space-y-5">
+
+
+                    <!-- NAME -->
+
+                    <div
+                        class="flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    >
+
+                        <div>
+
+                            <p class="font-semibold">
+                                Name
+                            </p>
+
+                            <p class="text-sm text-gray-500">
+                                How your name appears on LUMIÉ.
+                            </p>
+
+                        </div>
+
+
+                        <input
+                            id="userName"
+                            type="text"
+                            value="Sneha"
+                            class="glass rounded-full px-5 py-3 outline-none w-full md:w-64"
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div
+                        class="flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    >
+
+                        <div>
+
+                            <p class="font-semibold">
+                                Email
+                            </p>
+
+                            <p class="text-sm text-gray-500">
+                                Your account email address.
+                            </p>
+
+                        </div>
+
+
+                        <input
+                            id="userEmail"
+                            type="email"
+                            value="hello@example.com"
+                            class="glass rounded-full px-5 py-3 outline-none w-full md:w-64"
+                        >
+
+                    </div>
+
+
+                    <button
+                        onclick="saveAccount()"
+                        class="setting-button bg-black text-white px-7 py-3 rounded-full text-sm"
+                    >
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================================
+             APPEARANCE
+        ========================================== -->
+
+        <div
+            class="setting-card glass rounded-[32px]"
+        >
+
+            <div class="p-7 md:p-8">
+
+                <div class="flex items-center gap-4 mb-7">
+
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-black text-white flex items-center justify-center text-xl"
+                    >
+                        ✦
+                    </div>
+
+
+                    <div>
+
+                        <h2 class="serif text-2xl">
+                            Appearance
+                        </h2>
+
+                        <p class="text-sm text-gray-500">
+                            Make LUMIÉ feel like yours.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DARK MODE -->
+
+                <div
+                    class="flex items-center justify-between gap-5"
+                >
+
+                    <div>
+
+                        <p class="font-semibold">
+                            Dark Mode
+                        </p>
+
+                        <p class="text-sm text-gray-500">
+                            Switch between light and dark appearance.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        id="darkToggle"
+                        onclick="toggleDarkMode()"
+                        class="toggle"
+                        aria-label="Toggle dark mode"
+                    ></button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================================
+             NOTIFICATIONS
+        ========================================== -->
+
+        <div
+            class="setting-card glass rounded-[32px]"
+        >
+
+            <div class="p-7 md:p-8">
+
+                <div class="flex items-center gap-4 mb-7">
+
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-black text-white flex items-center justify-center text-xl"
+                    >
+                        ♡
+                    </div>
+
+
+                    <div>
+
+                        <h2 class="serif text-2xl">
+                            Notifications
+                        </h2>
+
+                        <p class="text-sm text-gray-500">
+                            Choose what you want to hear about.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="space-y-6">
+
+
+                    <!-- TRENDING -->
+
+                    <div
+                        class="flex items-center justify-between gap-5"
+                    >
+
+                        <div>
+
+                            <p class="font-semibold">
+                                Trending Styles
+                            </p>
+
+                            <p class="text-sm text-gray-500">
+                                Get notified about new trends.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            onclick="toggleSetting(this)"
+                            class="toggle active"
+                        ></button>
+
+                    </div>
+
+
+                    <!-- BLOG -->
+
+                    <div
+                        class="flex items-center justify-between gap-5"
+                    >
+
+                        <div>
+
+                            <p class="font-semibold">
+                                New Articles
+                            </p>
+
+                            <p class="text-sm text-gray-500">
+                                Receive updates when new stories are published.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            onclick="toggleSetting(this)"
+                            class="toggle active"
+                        ></button>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div
+                        class="flex items-center justify-between gap-5"
+                    >
+
+                        <div>
+
+                            <p class="font-semibold">
+                                Email Updates
+                            </p>
+
+                            <p class="text-sm text-gray-500">
+                                Occasional LUMIÉ updates and recommendations.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            onclick="toggleSetting(this)"
+                            class="toggle"
+                        ></button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================================
+             PRIVACY
+        ========================================== -->
+
+        <div
+            class="setting-card glass rounded-[32px]"
+        >
+
+            <div class="p-7 md:p-8">
+
+                <div class="flex items-center gap-4 mb-7">
+
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-black text-white flex items-center justify-center text-xl"
+                    >
+                        🔒
+                    </div>
+
+
+                    <div>
+
+                        <h2 class="serif text-2xl">
+                            Privacy
+                        </h2>
+
+                        <p class="text-sm text-gray-500">
+                            Control your visibility and data preferences.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="space-y-6">
+
+
+                    <!-- PROFILE -->
+
+                    <div
+                        class="flex items-center justify-between gap-5"
+                    >
+
+                        <div>
+
+                            <p class="font-semibold">
+                                Public Profile
+                            </p>
+
+                            <p class="text-sm text-gray-500">
+                                Allow others to discover your profile.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            onclick="toggleSetting(this)"
+                            class="toggle active"
+                        ></button>
+
+                    </div>
+
+
+                    <!-- ACTIVITY -->
+
+                    <div
+                        class="flex items-center justify-between gap-5"
+                    >
+
+                        <div>
+
+                            <p class="font-semibold">
+                                Activity Status
+                            </p>
+
+                            <p class="text-sm text-gray-500">
+                                Show when you are active on LUMIÉ.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            onclick="toggleSetting(this)"
+                            class="toggle"
+                        ></button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================================
+             SECURITY
+        ========================================== -->
+
+        <div
+            class="setting-card glass rounded-[32px]"
+        >
+
+            <div class="p-7 md:p-8">
+
+                <div class="flex items-center gap-4 mb-7">
+
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-black text-white flex items-center justify-center text-xl"
+                    >
+                        🔐
+                    </div>
+
+
+                    <div>
+
+                        <h2 class="serif text-2xl">
+                            Security
+                        </h2>
+
+                        <p class="text-sm text-gray-500">
+                            Keep your account secure.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="flex flex-col sm:flex-row gap-3">
+
+                    <button
+                        onclick="changePassword()"
+                        class="setting-button border border-black/10 px-6 py-3 rounded-full text-sm"
+                    >
+                        Change Password
+                    </button>
+
+
+                    <button
+                        onclick="logoutUser()"
+                        class="setting-button bg-black text-white px-6 py-3 rounded-full text-sm"
+                    >
+                        Log Out
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================================
+             DANGER ZONE
+        ========================================== -->
+
+        <div
+            class="glass rounded-[32px] border border-red-200/60"
+        >
+
+            <div class="p-7 md:p-8">
+
+                <h2
+                    class="serif text-2xl text-red-600"
+                >
+                    Danger Zone
+                </h2>
+
+
+                <p
+                    class="text-sm text-gray-500 mt-2"
+                >
+                    These actions cannot be easily undone.
+                </p>
+
+
+                <button
+                    onclick="deleteAccount()"
+                    class="setting-button mt-6 border border-red-300 text-red-600 px-6 py-3 rounded-full text-sm hover:bg-red-50"
+                >
+                    Delete Account
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-12"
+>
+
+    <div
+        class="max-w-7xl mx-auto text-center"
+    >
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+
+        <p
+            class="text-sm text-gray-500 mt-3"
+        >
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="fashion.html">
+                Fashion
+            </a>
+
+            <a href="beauty.html">
+                Beauty
+            </a>
+
+            <a href="blog.html">
+                Blog
+            </a>
+
+            <a href="wishlist.html">
+                Wishlist
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+
+        <p
+            class="text-xs text-gray-400 mt-8"
+        >
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+
+        <a
+            href="search.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌕</span>
+            Search
+        </a>
+
+
+        <a
+            href="wishlist.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♥</span>
+            Saved
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">●</span>
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* ==========================================
+   MOBILE MENU
+========================================== */
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+
+/* ==========================================
+   GENERIC TOGGLE
+========================================== */
+
+function toggleSetting(button) {
+
+    button.classList.toggle("active");
+
+}
+
+
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+function toggleDarkMode() {
+
+    document.body.classList.toggle("dark");
+
+
+    const toggle =
+        document.getElementById(
+            "darkToggle"
+        );
+
+
+    toggle.classList.toggle("active");
+
+
+    if (
+        document.body.classList.contains("dark")
+    ) {
+
+        localStorage.setItem(
+            "lumieDarkMode",
+            "enabled"
+        );
+
+    } else {
+
+        localStorage.setItem(
+            "lumieDarkMode",
+            "disabled"
+        );
+
+    }
+
+}
+
+
+
+/* ==========================================
+   LOAD DARK MODE
+========================================== */
+
+function loadTheme() {
+
+    const savedTheme =
+        localStorage.getItem(
+            "lumieDarkMode"
+        );
+
+
+    if (savedTheme === "enabled") {
+
+        document.body.classList.add("dark");
+
+        document
+            .getElementById("darkToggle")
+            .classList.add("active");
+
+    }
+
+}
+
+
+
+/* ==========================================
+   SAVE ACCOUNT
+========================================== */
+
+function saveAccount() {
+
+    const name =
+        document
+            .getElementById("userName")
+            .value;
+
+
+    const email =
+        document
+            .getElementById("userEmail")
+            .value;
+
+
+    if (!name || !email) {
+
+        alert(
+            "Please enter your name and email."
+        );
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+        "lumieUserName",
+        name
+    );
+
+
+    localStorage.setItem(
+        "lumieUserEmail",
+        email
+    );
+
+
+    alert(
+        "Your account details have been saved ✨"
+    );
+
+}
+
+
+
+/* ==========================================
+   LOAD ACCOUNT
+========================================== */
+
+function loadAccount() {
+
+    const savedName =
+        localStorage.getItem(
+            "lumieUserName"
+        );
+
+
+    const savedEmail =
+        localStorage.getItem(
+            "lumieUserEmail"
+        );
+
+
+    if (savedName) {
+
+        document
+            .getElementById("userName")
+            .value = savedName;
+
+    }
+
+
+    if (savedEmail) {
+
+        document
+            .getElementById("userEmail")
+            .value = savedEmail;
+
+    }
+
+}
+
+
+
+/* ==========================================
+   CHANGE PASSWORD
+========================================== */
+
+function changePassword() {
+
+    window.location.href =
+        "forgot-password.html";
+
+}
+
+
+
+/* ==========================================
+   LOGOUT
+========================================== */
+
+function logoutUser() {
+
+    const confirmLogout =
+        confirm(
+            "Are you sure you want to log out?"
+        );
+
+
+    if (confirmLogout) {
+
+        localStorage.removeItem(
+            "lumieLoggedIn"
+        );
+
+        window.location.href =
+            "login.html";
+
+    }
+
+}
+
+
+
+/* ==========================================
+   DELETE ACCOUNT
+========================================== */
+
+function deleteAccount() {
+
+    const confirmDelete =
+        confirm(
+            "Are you sure you want to delete your account? This action cannot be easily undone."
+        );
+
+
+    if (confirmDelete) {
+
+        localStorage.clear();
+
+
+        alert(
+            "Your local LUMIÉ account data has been removed."
+        );
+
+
+        window.location.href =
+            "signup.html";
+
+    }
+
+}
+
+
+
+/* ==========================================
+   INITIALIZE
+========================================== */
+
+loadTheme();
+
+loadAccount();
+
+
+</script>
+
+
+</body>
+
+</html>

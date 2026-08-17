@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Sign Up</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f6f1ee;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* GLASSMORPHISM */
+
+        .glass {
+            background: rgba(255, 255, 255, 0.48);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.12);
+        }
+
+        /* INPUTS */
+
+        .input-box {
+            transition: all 0.3s ease;
+        }
+
+        .input-box:focus {
+            transform: translateY(-2px);
+            border-color: rgba(0, 0, 0, 0.35);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+        }
+
+        /* SIGNUP BUTTON */
+
+        .signup-btn {
+            transition: all 0.3s ease;
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.22);
+        }
+
+        .signup-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* IMAGE */
+
+        .hero-image {
+            transition: transform 1s ease;
+        }
+
+        .image-container:hover .hero-image {
+            transform: scale(1.05);
+        }
+
+        /* FLOATING CARD */
+
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+        }
+
+        /* CHECKBOX */
+
+        .custom-check {
+            accent-color: #000;
+        }
+
+    </style>
+
+</head>
+
+
+<body class="min-h-screen">
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main
+    class="min-h-screen flex items-center justify-center p-5 md:p-8"
+>
+
+    <!-- BACKGROUND DECORATIONS -->
+
+    <div
+        class="fixed -top-32 -left-32 w-80 h-80 bg-pink-200/40 rounded-full blur-3xl pointer-events-none"
+    ></div>
+
+    <div
+        class="fixed -bottom-32 -right-32 w-96 h-96 bg-orange-200/40 rounded-full blur-3xl pointer-events-none"
+    ></div>
+
+
+    <!-- =================================================
+         SIGNUP CONTAINER
+    ================================================== -->
+
+    <div
+        class="w-full max-w-6xl glass rounded-[40px] overflow-hidden"
+    >
+
+        <div
+            class="grid md:grid-cols-2"
+        >
+
+
+            <!-- =========================================
+                 LEFT SIGNUP FORM
+            ========================================== -->
+
+            <div
+                class="flex items-center justify-center p-7 sm:p-10 md:p-14 lg:p-20 order-2 md:order-1"
+            >
+
+                <div class="w-full max-w-md">
+
+
+                    <!-- MOBILE LOGO -->
+
+                    <div
+                        class="text-center md:hidden mb-10"
+                    >
+
+                        <a
+                            href="index.html"
+                            class="serif text-4xl font-bold"
+                        >
+                            LUMIÉ
+                        </a>
+
+                        <p
+                            class="text-xs uppercase tracking-[4px] text-gray-400 mt-2"
+                        >
+                            STYLE • BEAUTY • LIFESTYLE
+                        </p>
+
+                    </div>
+
+
+                    <!-- HEADING -->
+
+                    <div class="text-center md:text-left">
+
+                        <p
+                            class="uppercase tracking-[4px] text-xs text-gray-400"
+                        >
+                            JOIN THE COMMUNITY
+                        </p>
+
+                        <h1
+                            class="serif text-4xl sm:text-5xl mt-3"
+                        >
+                            Create account
+                        </h1>
+
+                        <p
+                            class="text-gray-500 mt-3"
+                        >
+                            Create your LUMIÉ account and
+                            start discovering your style.
+                        </p>
+
+                    </div>
+
+
+                    <!-- =================================
+                         SIGNUP FORM
+                    ================================== -->
+
+                    <form
+                        id="signupForm"
+                        class="space-y-5 mt-8"
+                    >
+
+
+                        <!-- FULL NAME -->
+
+                        <div>
+
+                            <label
+                                for="signupName"
+                                class="text-sm font-medium"
+                            >
+                                Full name
+                            </label>
+
+                            <input
+                                id="signupName"
+                                type="text"
+                                placeholder="Your full name"
+                                autocomplete="name"
+                                required
+                                class="input-box w-full mt-2 px-5 py-4 rounded-2xl border border-black/10 bg-white/70 outline-none"
+                            >
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div>
+
+                            <label
+                                for="signupEmail"
+                                class="text-sm font-medium"
+                            >
+                                Email address
+                            </label>
+
+                            <input
+                                id="signupEmail"
+                                type="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required
+                                class="input-box w-full mt-2 px-5 py-4 rounded-2xl border border-black/10 bg-white/70 outline-none"
+                            >
+
+                        </div>
+
+
+                        <!-- PASSWORD -->
+
+                        <div>
+
+                            <label
+                                for="signupPassword"
+                                class="text-sm font-medium"
+                            >
+                                Password
+                            </label>
+
+                            <div class="relative mt-2">
+
+                                <input
+                                    id="signupPassword"
+                                    type="password"
+                                    placeholder="Create a password"
+                                    autocomplete="new-password"
+                                    minlength="6"
+                                    required
+                                    class="input-box w-full px-5 py-4 pr-14 rounded-2xl border border-black/10 bg-white/70 outline-none"
+                                >
+
+                                <button
+                                    type="button"
+                                    onclick="toggleSignupPassword('signupPassword', 'passwordEye')"
+                                    id="passwordEye"
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-black transition"
+                                >
+                                    👁
+                                </button>
+
+                            </div>
+
+                            <p
+                                class="text-xs text-gray-400 mt-2"
+                            >
+                                Minimum 6 characters
+                            </p>
+
+                        </div>
+
+
+                        <!-- CONFIRM PASSWORD -->
+
+                        <div>
+
+                            <label
+                                for="confirmPassword"
+                                class="text-sm font-medium"
+                            >
+                                Confirm password
+                            </label>
+
+                            <div class="relative mt-2">
+
+                                <input
+                                    id="confirmPassword"
+                                    type="password"
+                                    placeholder="Repeat your password"
+                                    autocomplete="new-password"
+                                    minlength="6"
+                                    required
+                                    class="input-box w-full px-5 py-4 pr-14 rounded-2xl border border-black/10 bg-white/70 outline-none"
+                                >
+
+                                <button
+                                    type="button"
+                                    onclick="toggleSignupPassword('confirmPassword', 'confirmEye')"
+                                    id="confirmEye"
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-black transition"
+                                >
+                                    👁
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- TERMS -->
+
+                        <label
+                            class="flex items-start gap-3 text-sm text-gray-500 cursor-pointer"
+                        >
+
+                            <input
+                                id="terms"
+                                type="checkbox"
+                                required
+                                class="custom-check w-4 h-4 mt-0.5"
+                            >
+
+                            <span>
+
+                                I agree to the
+                                <button
+                                    type="button"
+                                    onclick="showTerms()"
+                                    class="text-black font-medium hover:underline"
+                                >
+                                    Terms & Conditions
+                                </button>
+
+                                and
+                                <button
+                                    type="button"
+                                    onclick="showPrivacy()"
+                                    class="text-black font-medium hover:underline"
+                                >
+                                    Privacy Policy
+                                </button>.
+
+                            </span>
+
+                        </label>
+
+
+                        <!-- CREATE ACCOUNT -->
+
+                        <button
+                            type="submit"
+                            class="signup-btn w-full bg-black text-white py-4 rounded-full font-medium"
+                        >
+
+                            Create Account
+                            <span class="ml-1">✨</span>
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- DIVIDER -->
+
+                    <div
+                        class="flex items-center gap-4 my-7"
+                    >
+
+                        <div
+                            class="h-px bg-black/10 flex-1"
+                        ></div>
+
+                        <span
+                            class="text-xs text-gray-400"
+                        >
+                            OR
+                        </span>
+
+                        <div
+                            class="h-px bg-black/10 flex-1"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- SOCIAL SIGNUP -->
+
+                    <div
+                        class="grid grid-cols-2 gap-3"
+                    >
+
+                        <button
+                            onclick="socialSignup('Google')"
+                            class="py-3.5 rounded-full border border-black/10 bg-white/50 hover:bg-white transition text-sm"
+                        >
+                            <span class="mr-1">G</span>
+                            Google
+                        </button>
+
+                        <button
+                            onclick="socialSignup('Instagram')"
+                            class="py-3.5 rounded-full border border-black/10 bg-white/50 hover:bg-white transition text-sm"
+                        >
+                            ◎ Instagram
+                        </button>
+
+                    </div>
+
+
+                    <!-- LOGIN LINK -->
+
+                    <p
+                        class="text-center text-sm text-gray-500 mt-8"
+                    >
+
+                        Already have an account?
+
+                        <a
+                            href="login.html"
+                            class="text-black font-semibold hover:underline"
+                        >
+                            Login
+                        </a>
+
+                    </p>
+
+
+                    <!-- HOME -->
+
+                    <div
+                        class="text-center mt-6"
+                    >
+
+                        <a
+                            href="index.html"
+                            class="text-xs text-gray-400 hover:text-black transition"
+                        >
+                            ← Back to LUMIÉ
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 RIGHT IMAGE
+            ========================================== -->
+
+            <div
+                class="image-container relative hidden md:block min-h-[700px] overflow-hidden order-1 md:order-2"
+            >
+
+                <img
+                    src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=95"
+                    alt="Elegant fashion woman"
+                    class="hero-image absolute inset-0 w-full h-full object-cover"
+                >
+
+
+                <!-- OVERLAY -->
+
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+                ></div>
+
+
+                <!-- LOGO -->
+
+                <a
+                    href="index.html"
+                    class="absolute top-8 right-8 text-white serif text-3xl font-bold"
+                >
+                    LUMIÉ
+                </a>
+
+
+                <!-- IMAGE TEXT -->
+
+                <div
+                    class="absolute bottom-10 left-10 right-10 text-white"
+                >
+
+                    <p
+                        class="uppercase tracking-[5px] text-xs text-white/70"
+                    >
+                        YOUR STYLE JOURNEY
+                    </p>
+
+                    <h2
+                        class="serif text-4xl lg:text-5xl mt-3 leading-tight"
+                    >
+                        Be inspired.
+                        <br>
+                        Be yourself.
+                    </h2>
+
+                    <p
+                        class="text-white/75 mt-4 max-w-md leading-relaxed"
+                    >
+                        Follow trends, discover beauty,
+                        save your favourite looks and
+                        express your unique style.
+                    </p>
+
+                </div>
+
+
+                <!-- FLOATING CARD -->
+
+                <div
+                    class="floating absolute top-28 left-7 glass bg-white/20 border-white/30 text-white rounded-2xl px-5 py-4"
+                >
+
+                    <p class="text-xs text-white/70">
+                        LUMIÉ COMMUNITY
+                    </p>
+
+                    <p class="serif text-lg mt-1">
+                        Discover your aesthetic ✨
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* ==========================================
+   SHOW / HIDE PASSWORD
+========================================== */
+
+function toggleSignupPassword(
+    inputId,
+    buttonId
+) {
+
+    const password =
+        document.getElementById(inputId);
+
+    const button =
+        document.getElementById(buttonId);
+
+
+    if (
+        password.type === "password"
+    ) {
+
+        password.type = "text";
+
+        button.innerText = "🙈";
+
+    } else {
+
+        password.type = "password";
+
+        button.innerText = "👁";
+
+    }
+
+}
+
+
+
+/* ==========================================
+   SOCIAL SIGNUP
+========================================== */
+
+function socialSignup(platform) {
+
+    alert(
+        platform +
+        " signup will be connected when the backend is added. ✨"
+    );
+
+}
+
+
+
+/* ==========================================
+   TERMS
+========================================== */
+
+function showTerms() {
+
+    alert(
+        "LUMIÉ Terms & Conditions\n\n" +
+        "This is a demo website. " +
+        "Terms and conditions can be connected to a real legal page later."
+    );
+
+}
+
+
+
+/* ==========================================
+   PRIVACY
+========================================== */
+
+function showPrivacy() {
+
+    alert(
+        "LUMIÉ Privacy Policy\n\n" +
+        "This is a demo website. " +
+        "A complete privacy policy page can be added later."
+    );
+
+}
+
+
+
+/* ==========================================
+   SIGNUP FORM
+========================================== */
+
+document
+    .getElementById("signupForm")
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document
+                    .getElementById("signupName")
+                    .value
+                    .trim();
+
+
+            const email =
+                document
+                    .getElementById("signupEmail")
+                    .value
+                    .trim()
+                    .toLowerCase();
+
+
+            const password =
+                document
+                    .getElementById("signupPassword")
+                    .value;
+
+
+            const confirmPassword =
+                document
+                    .getElementById("confirmPassword")
+                    .value;
+
+
+            const terms =
+                document
+                    .getElementById("terms")
+                    .checked;
+
+
+
+            /* VALIDATION */
+
+            if (
+                name.length < 2
+            ) {
+
+                alert(
+                    "Please enter your full name."
+                );
+
+                return;
+
+            }
+
+
+            if (
+                password.length < 6
+            ) {
+
+                alert(
+                    "Password must contain at least 6 characters."
+                );
+
+                return;
+
+            }
+
+
+            if (
+                password !== confirmPassword
+            ) {
+
+                alert(
+                    "Passwords do not match ❌"
+                );
+
+                return;
+
+            }
+
+
+            if (!terms) {
+
+                alert(
+                    "Please accept the Terms & Conditions."
+                );
+
+                return;
+
+            }
+
+
+
+            /* CREATE USER */
+
+            const user = {
+
+                name: name,
+
+                email: email,
+
+                password: password,
+
+                username:
+                    name
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]/g, "")
+                        .substring(0, 15),
+
+                bio:
+                    "Fashion lover • Beauty enthusiast • Dreamer ✨",
+
+                image:
+                    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=95"
+
+            };
+
+
+
+            /* SAVE ACCOUNT */
+
+            localStorage.setItem(
+                "lumieUser",
+                JSON.stringify(user)
+            );
+
+
+            localStorage.setItem(
+                "lumieLogin",
+                JSON.stringify({
+                    email: email,
+                    loggedIn: true
+                })
+            );
+
+
+
+            /* BUTTON */
+
+            const button =
+                document.querySelector(
+                    "#signupForm button[type='submit']"
+                );
+
+
+            const originalText =
+                button.innerHTML;
+
+
+            button.innerHTML =
+                "Creating account...";
+
+
+            button.disabled =
+                true;
+
+
+
+            /* SUCCESS */
+
+            setTimeout(
+                function() {
+
+                    button.innerHTML =
+                        originalText;
+
+                    button.disabled =
+                        false;
+
+
+                    alert(
+                        "Welcome to LUMIÉ, " +
+                        name +
+                        " ✨"
+                    );
+
+
+                    window.location.href =
+                        "index.html";
+
+                },
+                900
+            );
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

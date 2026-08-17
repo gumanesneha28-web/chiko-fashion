@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Terms & Conditions</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        /* =========================
+           GLASSMORPHISM
+        ========================= */
+
+        .glass {
+            background: rgba(255,255,255,0.58);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.07);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.62);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+        }
+
+        /* =========================
+           CONTENT
+        ========================= */
+
+        .terms-card {
+            transition: all 0.35s ease;
+        }
+
+        .terms-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.09);
+        }
+
+        .toc-link {
+            transition: all 0.25s ease;
+        }
+
+        .toc-link:hover {
+            padding-left: 7px;
+        }
+
+        /* =========================
+           MOBILE NAV
+        ========================= */
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,0.8);
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+
+            .mobile-nav {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            body {
+                padding-bottom: 90px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <!-- DESKTOP NAV -->
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a
+                    href="index.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Home
+                </a>
+
+                <a
+                    href="fashion.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Fashion
+                </a>
+
+                <a
+                    href="beauty.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Beauty
+                </a>
+
+                <a
+                    href="accessories.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Accessories
+                </a>
+
+                <a
+                    href="trending.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Trending
+                </a>
+
+                <a
+                    href="blog.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Blog
+                </a>
+
+                <a
+                    href="profile.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Profile
+                </a>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="wishlist.html"
+                    class="hidden sm:flex w-10 h-10 rounded-full hover:bg-black/5 items-center justify-center text-xl"
+                >
+                    ♡
+                </a>
+
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="fashion.html">
+                    Fashion
+                </a>
+
+                <a href="beauty.html">
+                    Beauty
+                </a>
+
+                <a href="accessories.html">
+                    Accessories
+                </a>
+
+                <a href="trending.html">
+                    Trending
+                </a>
+
+                <a href="blog.html">
+                    Blog
+                </a>
+
+                <a href="profile.html">
+                    Profile
+                </a>
+
+                <a href="wishlist.html">
+                    Wishlist ♡
+                </a>
+
+                <a href="search.html">
+                    Search
+                </a>
+
+                <a href="settings.html">
+                    Settings
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="pt-32 pb-24">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="px-6">
+
+    <div class="max-w-6xl mx-auto">
+
+        <div
+            class="glass rounded-[40px] p-8 md:p-14 relative overflow-hidden"
+        >
+
+            <div
+                class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-purple-200/30 blur-3xl"
+            ></div>
+
+
+            <div
+                class="absolute -left-24 -bottom-24 w-80 h-80 rounded-full bg-pink-200/30 blur-3xl"
+            ></div>
+
+
+            <div class="relative">
+
+                <p
+                    class="uppercase tracking-[5px] text-xs text-gray-400"
+                >
+                    LUMIÉ • TERMS OF USE
+                </p>
+
+
+                <h1
+                    class="serif text-5xl md:text-7xl mt-5"
+                >
+                    Terms &
+                    <i>Conditions</i>
+                </h1>
+
+
+                <p
+                    class="text-gray-500 max-w-2xl mt-6 leading-7"
+                >
+                    These terms explain the basic rules for
+                    using LUMIÉ and help keep our community
+                    welcoming, creative and respectful.
+                </p>
+
+
+                <div class="flex flex-wrap gap-3 mt-7">
+
+                    <span
+                        class="bg-white/70 px-5 py-2.5 rounded-full text-xs"
+                    >
+                        ✨ Simple
+                    </span>
+
+                    <span
+                        class="bg-white/70 px-5 py-2.5 rounded-full text-xs"
+                    >
+                        🤍 Respectful
+                    </span>
+
+                    <span
+                        class="bg-white/70 px-5 py-2.5 rounded-full text-xs"
+                    >
+                        📖 Transparent
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     TERMS CONTENT
+===================================================== -->
+
+<section class="px-6 mt-8">
+
+    <div
+        class="max-w-6xl mx-auto grid lg:grid-cols-[280px_1fr] gap-7"
+    >
+
+
+        <!-- =============================================
+             TABLE OF CONTENTS
+        ============================================== -->
+
+        <aside>
+
+            <div
+                class="glass rounded-[30px] p-6 lg:sticky lg:top-28"
+            >
+
+                <p
+                    class="uppercase tracking-[3px] text-xs text-gray-400"
+                >
+                    QUICK NAVIGATION
+                </p>
+
+
+                <div
+                    class="flex flex-col gap-4 mt-6 text-sm"
+                >
+
+                    <a
+                        href="#acceptance"
+                        class="toc-link"
+                    >
+                        01. Acceptance
+                    </a>
+
+                    <a
+                        href="#account"
+                        class="toc-link"
+                    >
+                        02. Account
+                    </a>
+
+                    <a
+                        href="#content"
+                        class="toc-link"
+                    >
+                        03. Content
+                    </a>
+
+                    <a
+                        href="#community"
+                        class="toc-link"
+                    >
+                        04. Community Rules
+                    </a>
+
+                    <a
+                        href="#intellectual"
+                        class="toc-link"
+                    >
+                        05. Intellectual Property
+                    </a>
+
+                    <a
+                        href="#thirdparty"
+                        class="toc-link"
+                    >
+                        06. Third-Party Links
+                    </a>
+
+                    <a
+                        href="#availability"
+                        class="toc-link"
+                    >
+                        07. Availability
+                    </a>
+
+                    <a
+                        href="#termination"
+                        class="toc-link"
+                    >
+                        08. Termination
+                    </a>
+
+                    <a
+                        href="#changes"
+                        class="toc-link"
+                    >
+                        09. Changes
+                    </a>
+
+                    <a
+                        href="#contact"
+                        class="toc-link"
+                    >
+                        10. Contact
+                    </a>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =============================================
+             CONTENT
+        ============================================== -->
+
+        <div class="space-y-6">
+
+
+            <!-- 01 -->
+
+            <article
+                id="acceptance"
+                class="terms-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    01
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Acceptance of Terms
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    By accessing or using LUMIÉ, you agree
+                    to follow these Terms & Conditions. If
+                    you do not agree with them, please do
+                    not use the website.
+                </p>
+
+            </article>
+
+
+
+            <!-- 02 -->
+
+            <article
+                id="account"
+                class="terms-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    02
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Your Account
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    Some LUMIÉ features may require an
+                    account. You are responsible for keeping
+                    your account information accurate and for
+                    protecting your login credentials.
+                </p>
+
+
+                <div
+                    class="mt-6 grid sm:grid-cols-2 gap-4"
+                >
+
+                    <div
+                        class="bg-white/50 rounded-2xl p-5"
+                    >
+
+                        <span class="text-2xl">
+                            👤
+                        </span>
+
+                        <p class="font-semibold mt-3">
+                            Accurate Information
+                        </p>
+
+                        <p class="text-sm text-gray-500 mt-1">
+                            Keep your account details up to date.
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="bg-white/50 rounded-2xl p-5"
+                    >
+
+                        <span class="text-2xl">
+                            🔐
+                        </span>
+
+                        <p class="font-semibold mt-3">
+                            Account Security
+                        </p>
+
+                        <p class="text-sm text-gray-500 mt-1">
+                            Keep your password private.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- 03 -->
+
+            <article
+                id="content"
+                class="terms-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    03
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Content on LUMIÉ
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    LUMIÉ contains fashion inspiration,
+                    beauty ideas, lifestyle articles,
+                    photography, recommendations and other
+                    creative content.
+                </p>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-4"
+                >
+                    Content is provided for general
+                    informational and inspirational purposes.
+                    Trends, prices, availability and other
+                    information may change.
+                </p>
+
+            </article>
+
+
+
+            <!-- 04 -->
+
+            <article
+                id="community"
+                class="terms-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    04
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Community Rules
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    We want LUMIÉ to remain a positive and
+                    inspiring space. When interacting with
+                    other users, please be respectful.
+                </p>
+
+
+                <ul
+                    class="mt-6 space-y-4 text-gray-500"
+                >
+
+                    <li class="flex gap-3">
+                        <span>✦</span>
+                        Do not harass or threaten other users.
+                    </li>
+
+                    <li class="flex gap-3">
+                        <span>✦</span>
+                        Do not post illegal or harmful content.
+                    </li>
+
+                    <li class="flex gap-3">
+                        <span>✦</span>
+                        Do not impersonate another person.
+                    </li>
+
+                    <li class="flex gap-3">
+                        <span>✦</span>
+                        Do not misuse the platform.
+                    </li>
+
+                </ul>
+
+            </article>
+
+
+
+            <!-- 05 -->
+
+            <article
+                id="intellectual"
+                class="terms-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    05
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Intellectual Property
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    LUMIÉ branding, design elements, original
+                    text, graphics and other materials may be
+                    protected by applicable intellectual
+                    property laws.
+                </p>
+
+
+                <div
+                    class="mt-6 bg-white/50 rounded-2xl p-5"
+                >
+
+                    <p class="font-semibold">
+                        Please respect creative work.
+                    </p>
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        Do not reproduce or redistribute
+                        protected LUMIÉ materials without
+                        appropriate permission.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- 06 -->
+
+            <article
+                id="thirdparty"
+                class="terms-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    06
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Third-Party Links
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    LUMIÉ may contain links to third-party
+                    websites, products or services. These
+                    external services have their own terms
+                    and privacy practices.
+                </p>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-4"
+                >
+                    We recommend reviewing the policies of
+                    third-party websites before using them.
+                </p>
+
+            </article>
+
+
+
+            <!-- 07 -->
+
+            <article
+                id="availability"
+                class="terms-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    07
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Website Availability
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    We aim to keep LUMIÉ available and
+                    functioning smoothly, but temporary
+                    interruptions may occur because of
+                    maintenance, technical problems or
+                    circumstances outside our control.
+                </p>
+
+            </article>
+
+
+
+            <!-- 08 -->
+
+            <article
+                id="termination"
+                class="terms-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    08
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Account Termination
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    You may stop using LUMIÉ at any time.
+                    Where account deletion is supported,
+                    you can manage your account through the
+                    available settings.
+                </p>
+
+
+                <a
+                    href="settings.html"
+                    class="inline-flex items-center gap-2 bg-black text-white px-6 py-3 rounded-full mt-6 text-sm hover:-translate-y-1 transition"
+                >
+                    Open Settings →
+                </a>
+
+            </article>
+
+
+
+            <!-- 09 -->
+
+            <article
+                id="changes"
+                class="terms-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    09
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Changes to These Terms
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    These Terms & Conditions may be updated
+                    as the LUMIÉ platform develops. When
+                    changes are made, the updated version
+                    should replace the previous version.
+                </p>
+
+
+                <div
+                    class="mt-6 bg-white/50 rounded-2xl p-5"
+                >
+
+                    <p class="text-sm text-gray-500">
+                        Current version
+                    </p>
+
+                    <p class="font-semibold mt-1">
+                        August 2026
+                    </p>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- 10 -->
+
+            <article
+                id="contact"
+                class="terms-card glass rounded-[30px] p-7 md:p-9"
+            >
+
+                <span
+                    class="text-xs tracking-[3px] text-gray-400"
+                >
+                    10
+                </span>
+
+
+                <h2
+                    class="serif text-3xl mt-3"
+                >
+                    Contact Us
+                </h2>
+
+
+                <p
+                    class="text-gray-500 leading-7 mt-5"
+                >
+                    If you have questions about these Terms
+                    & Conditions, please contact the LUMIÉ
+                    team.
+                </p>
+
+
+                <a
+                    href="contact.html"
+                    class="inline-flex items-center gap-2 bg-black text-white px-7 py-3.5 rounded-full mt-6 text-sm hover:-translate-y-1 transition"
+                >
+                    Contact LUMIÉ
+                    <span>→</span>
+                </a>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-12"
+>
+
+    <div
+        class="max-w-7xl mx-auto text-center"
+    >
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+
+        <p
+            class="text-sm text-gray-500 mt-3"
+        >
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="fashion.html">
+                Fashion
+            </a>
+
+            <a href="beauty.html">
+                Beauty
+            </a>
+
+            <a href="blog.html">
+                Blog
+            </a>
+
+            <a href="wishlist.html">
+                Wishlist
+            </a>
+
+            <a href="privacy.html">
+                Privacy
+            </a>
+
+            <a href="settings.html">
+                Settings
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+
+        <p
+            class="text-xs text-gray-400 mt-8"
+        >
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+
+        <a
+            href="search.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌕</span>
+            Search
+        </a>
+
+
+        <a
+            href="wishlist.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♥</span>
+            Saved
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">●</span>
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+</script>
+
+
+</body>
+
+</html>

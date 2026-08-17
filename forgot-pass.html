@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Forgot Password</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f6f1ee;
+        }
+
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+
+        /* GLASS */
+
+        .glass {
+            background: rgba(255, 255, 255, 0.48);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.12);
+        }
+
+
+        /* INPUT */
+
+        .input-box {
+            transition: all 0.3s ease;
+        }
+
+
+        .input-box:focus {
+            transform: translateY(-2px);
+            border-color: rgba(0, 0, 0, 0.35);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+        }
+
+
+        /* BUTTON */
+
+        .reset-btn {
+            transition: all 0.3s ease;
+        }
+
+
+        .reset-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+
+        .reset-btn:active {
+            transform: scale(0.97);
+        }
+
+
+        /* IMAGE */
+
+        .hero-image {
+            transition: transform 1s ease;
+        }
+
+
+        .image-container:hover .hero-image {
+            transform: scale(1.05);
+        }
+
+
+        /* FLOATING */
+
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+        }
+
+
+        /* SUCCESS */
+
+        .success-icon {
+            animation: pop 0.5s ease;
+        }
+
+
+        @keyframes pop {
+
+            0% {
+                transform: scale(0);
+            }
+
+            70% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="min-h-screen">
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main
+    class="min-h-screen flex items-center justify-center p-5 md:p-8"
+>
+
+
+    <!-- BACKGROUND -->
+
+    <div
+        class="fixed -top-32 -left-32 w-80 h-80 bg-pink-200/40 rounded-full blur-3xl pointer-events-none"
+    ></div>
+
+
+    <div
+        class="fixed -bottom-32 -right-32 w-96 h-96 bg-orange-200/40 rounded-full blur-3xl pointer-events-none"
+    ></div>
+
+
+
+    <!-- =================================================
+         CONTAINER
+    ================================================== -->
+
+    <div
+        class="w-full max-w-6xl glass rounded-[40px] overflow-hidden"
+    >
+
+        <div
+            class="grid md:grid-cols-2"
+        >
+
+
+            <!-- =========================================
+                 LEFT FORM
+            ========================================== -->
+
+            <div
+                class="flex items-center justify-center p-7 sm:p-10 md:p-14 lg:p-20 order-2 md:order-1"
+            >
+
+                <div class="w-full max-w-md">
+
+
+                    <!-- MOBILE LOGO -->
+
+                    <div
+                        class="text-center md:hidden mb-10"
+                    >
+
+                        <a
+                            href="index.html"
+                            class="serif text-4xl font-bold"
+                        >
+                            LUMIÉ
+                        </a>
+
+                        <p
+                            class="text-xs uppercase tracking-[4px] text-gray-400 mt-2"
+                        >
+                            STYLE • BEAUTY • LIFESTYLE
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- HEADING -->
+
+                    <div
+                        id="formHeading"
+                        class="text-center md:text-left"
+                    >
+
+                        <p
+                            class="uppercase tracking-[4px] text-xs text-gray-400"
+                        >
+                            ACCOUNT RECOVERY
+                        </p>
+
+
+                        <h1
+                            class="serif text-4xl sm:text-5xl mt-3"
+                        >
+                            Forgot password?
+                        </h1>
+
+
+                        <p
+                            class="text-gray-500 mt-3 leading-relaxed"
+                        >
+                            No worries. Enter your email and
+                            we'll help you get back into your
+                            LUMIÉ account.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         RESET FORM
+                    ================================== -->
+
+                    <form
+                        id="resetForm"
+                        class="space-y-5 mt-9"
+                    >
+
+                        <div>
+
+                            <label
+                                for="resetEmail"
+                                class="text-sm font-medium"
+                            >
+                                Email address
+                            </label>
+
+
+                            <input
+                                id="resetEmail"
+                                type="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required
+                                class="input-box w-full mt-2 px-5 py-4 rounded-2xl border border-black/10 bg-white/70 outline-none"
+                            >
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="reset-btn w-full bg-black text-white py-4 rounded-full font-medium"
+                        >
+                            Send Reset Link ✨
+                        </button>
+
+                    </form>
+
+
+
+                    <!-- BACK TO LOGIN -->
+
+                    <div
+                        class="text-center mt-8"
+                    >
+
+                        <a
+                            href="login.html"
+                            class="text-sm text-gray-500 hover:text-black transition"
+                        >
+                            ← Back to Login
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- SIGN UP -->
+
+                    <p
+                        class="text-center text-sm text-gray-500 mt-6"
+                    >
+
+                        Don't have an account?
+
+                        <a
+                            href="signup.html"
+                            class="text-black font-semibold hover:underline"
+                        >
+                            Create one
+                        </a>
+
+                    </p>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================================
+                 RIGHT IMAGE
+            ========================================== -->
+
+            <div
+                class="image-container relative hidden md:block min-h-[650px] overflow-hidden order-1 md:order-2"
+            >
+
+                <img
+                    src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=95"
+                    alt="Fashion lifestyle"
+                    class="hero-image absolute inset-0 w-full h-full object-cover"
+                >
+
+
+                <!-- OVERLAY -->
+
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+                ></div>
+
+
+                <!-- LOGO -->
+
+                <a
+                    href="index.html"
+                    class="absolute top-8 right-8 text-white serif text-3xl font-bold"
+                >
+                    LUMIÉ
+                </a>
+
+
+                <!-- TEXT -->
+
+                <div
+                    class="absolute bottom-10 left-10 right-10 text-white"
+                >
+
+                    <p
+                        class="uppercase tracking-[5px] text-xs text-white/70"
+                    >
+                        WELCOME BACK
+                    </p>
+
+
+                    <h2
+                        class="serif text-4xl lg:text-5xl mt-3 leading-tight"
+                    >
+                        Your style
+                        <br>
+                        is waiting.
+                    </h2>
+
+
+                    <p
+                        class="text-white/75 mt-4 max-w-md leading-relaxed"
+                    >
+                        Your saved looks, favourite trends
+                        and beauty inspiration are just one
+                        step away.
+                    </p>
+
+                </div>
+
+
+                <!-- FLOATING CARD -->
+
+                <div
+                    class="floating absolute top-28 left-7 glass bg-white/20 border-white/30 text-white rounded-2xl px-5 py-4"
+                >
+
+                    <p class="text-xs text-white/70">
+                        LUMIÉ TIP
+                    </p>
+
+
+                    <p class="serif text-lg mt-1">
+                        Stay inspired ✨
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* ==========================================
+   RESET PASSWORD FORM
+========================================== */
+
+document
+    .getElementById("resetForm")
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            const email =
+                document
+                    .getElementById("resetEmail")
+                    .value
+                    .trim()
+                    .toLowerCase();
+
+
+            if (!email) {
+
+                alert(
+                    "Please enter your email address."
+                );
+
+                return;
+
+            }
+
+
+
+            /* BUTTON */
+
+            const button =
+                document.querySelector(
+                    "#resetForm button[type='submit']"
+                );
+
+
+            button.innerText =
+                "Sending...";
+
+
+            button.disabled =
+                true;
+
+
+
+            /* DEMO DELAY */
+
+            setTimeout(
+                function() {
+
+                    showSuccess(email);
+
+                },
+                1000
+            );
+
+        }
+    );
+
+
+
+/* ==========================================
+   SUCCESS MESSAGE
+========================================== */
+
+function showSuccess(email) {
+
+    const container =
+        document.querySelector(
+            "#resetForm"
+        );
+
+
+    container.innerHTML = `
+
+        <div class="text-center py-5">
+
+            <div
+                class="success-icon mx-auto w-20 h-20 rounded-full bg-black text-white flex items-center justify-center text-3xl"
+            >
+                ✓
+            </div>
+
+            <h2
+                class="serif text-3xl mt-6"
+            >
+                Check your inbox
+            </h2>
+
+            <p
+                class="text-gray-500 mt-3 leading-relaxed"
+            >
+                We've sent password reset instructions
+                to:
+            </p>
+
+            <p
+                class="font-semibold mt-2 break-all"
+            >
+                ${email}
+            </p>
+
+            <p
+                class="text-xs text-gray-400 mt-5"
+            >
+                Didn't receive it? Check your spam folder.
+            </p>
+
+            <a
+                href="login.html"
+                class="block w-full bg-black text-white py-4 rounded-full mt-7 hover:-translate-y-1 transition"
+            >
+                Back to Login
+            </a>
+
+        </div>
+
+    `;
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Contact</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        .glass {
+            background: rgba(255,255,255,0.52);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.55);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+        }
+
+        .input-box {
+            transition: all 0.3s ease;
+        }
+
+        .input-box:focus {
+            transform: translateY(-2px);
+            border-color: rgba(0,0,0,0.35);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        .hover-card {
+            transition: all 0.35s ease;
+        }
+
+        .hover-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 55px rgba(0,0,0,0.12);
+        }
+
+        .send-btn {
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .send-btn:active {
+            transform: scale(0.97);
+        }
+
+        .hero-image {
+            transition: transform 0.8s ease;
+        }
+
+        .image-card:hover .hero-image {
+            transform: scale(1.05);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+
+            .mobile-nav {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            body {
+                padding-bottom: 90px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a href="index.html"
+                   class="hover:opacity-50 transition">
+                    Home
+                </a>
+
+                <a href="fashion.html"
+                   class="hover:opacity-50 transition">
+                    Fashion
+                </a>
+
+                <a href="beauty.html"
+                   class="hover:opacity-50 transition">
+                    Beauty
+                </a>
+
+                <a href="accessories.html"
+                   class="hover:opacity-50 transition">
+                    Accessories
+                </a>
+
+                <a href="trending.html"
+                   class="hover:opacity-50 transition">
+                    Trending
+                </a>
+
+                <a href="blog.html"
+                   class="hover:opacity-50 transition">
+                    Blog
+                </a>
+
+                <a href="profile.html"
+                   class="hover:opacity-50 transition">
+                    Profile
+                </a>
+
+            </div>
+
+
+            <button
+                onclick="toggleMenu()"
+                class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+            >
+                ☰
+            </button>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">Home</a>
+
+                <a href="fashion.html">Fashion</a>
+
+                <a href="beauty.html">Beauty</a>
+
+                <a href="accessories.html">Accessories</a>
+
+                <a href="trending.html">Trending</a>
+
+                <a href="blog.html">Blog</a>
+
+                <a href="profile.html">Profile</a>
+
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="pt-32">
+
+
+<!-- HERO -->
+
+<section class="px-6 pb-14">
+
+    <div
+        class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 items-center"
+    >
+
+        <div>
+
+            <p
+                class="uppercase tracking-[5px] text-xs text-gray-400"
+            >
+                LET'S CONNECT
+            </p>
+
+
+            <h1
+                class="serif text-5xl md:text-7xl mt-4 leading-tight"
+            >
+                Let's talk
+                <br>
+                <i>style.</i>
+            </h1>
+
+
+            <p
+                class="text-gray-500 max-w-lg mt-6 leading-relaxed"
+            >
+                Have a question, collaboration idea or simply
+                want to say hello? We'd love to hear from you.
+            </p>
+
+        </div>
+
+
+        <div
+            class="image-card h-[350px] md:h-[450px] rounded-[35px] overflow-hidden"
+        >
+
+            <img
+                src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=95"
+                alt="Fashion editorial"
+                class="hero-image w-full h-full object-cover"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- CONTACT CONTENT -->
+
+<section class="px-6 pb-24">
+
+    <div
+        class="max-w-7xl mx-auto grid lg:grid-cols-5 gap-7"
+    >
+
+
+        <!-- CONTACT INFO -->
+
+        <div
+            class="lg:col-span-2 space-y-5"
+        >
+
+            <div
+                class="glass hover-card rounded-[30px] p-7"
+            >
+
+                <div
+                    class="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center"
+                >
+                    ✉
+                </div>
+
+
+                <p class="text-xs text-gray-400 mt-6">
+                    EMAIL
+                </p>
+
+
+                <h3 class="serif text-2xl mt-1">
+                    hello@lumie.com
+                </h3>
+
+
+                <p class="text-sm text-gray-500 mt-2">
+                    For general questions and collaborations.
+                </p>
+
+            </div>
+
+
+            <div
+                class="glass hover-card rounded-[30px] p-7"
+            >
+
+                <div
+                    class="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center"
+                >
+                    ◎
+                </div>
+
+
+                <p class="text-xs text-gray-400 mt-6">
+                    INSTAGRAM
+                </p>
+
+
+                <h3 class="serif text-2xl mt-1">
+                    @lumie.style
+                </h3>
+
+
+                <p class="text-sm text-gray-500 mt-2">
+                    Follow us for daily inspiration.
+                </p>
+
+            </div>
+
+
+            <div
+                class="glass hover-card rounded-[30px] p-7"
+            >
+
+                <div
+                    class="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center"
+                >
+                    ♡
+                </div>
+
+
+                <p class="text-xs text-gray-400 mt-6">
+                    COMMUNITY
+                </p>
+
+
+                <h3 class="serif text-2xl mt-1">
+                    We're listening.
+                </h3>
+
+
+                <p class="text-sm text-gray-500 mt-2">
+                    Your feedback helps us make LUMIÉ better.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CONTACT FORM -->
+
+        <div
+            class="lg:col-span-3 glass rounded-[35px] p-7 md:p-10"
+        >
+
+            <p
+                class="uppercase tracking-[4px] text-xs text-gray-400"
+            >
+                SEND A MESSAGE
+            </p>
+
+
+            <h2
+                class="serif text-4xl mt-3"
+            >
+                We'd love to hear from you.
+            </h2>
+
+
+            <form
+                id="contactForm"
+                class="space-y-5 mt-8"
+            >
+
+
+                <!-- NAME -->
+
+                <div>
+
+                    <label
+                        for="contactName"
+                        class="text-sm font-medium"
+                    >
+                        Your name
+                    </label>
+
+
+                    <input
+                        id="contactName"
+                        type="text"
+                        placeholder="Enter your name"
+                        required
+                        class="input-box w-full mt-2 px-5 py-4 rounded-2xl border border-black/10 bg-white/70 outline-none"
+                    >
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div>
+
+                    <label
+                        for="contactEmail"
+                        class="text-sm font-medium"
+                    >
+                        Email address
+                    </label>
+
+
+                    <input
+                        id="contactEmail"
+                        type="email"
+                        placeholder="you@example.com"
+                        required
+                        class="input-box w-full mt-2 px-5 py-4 rounded-2xl border border-black/10 bg-white/70 outline-none"
+                    >
+
+                </div>
+
+
+
+                <!-- SUBJECT -->
+
+                <div>
+
+                    <label
+                        for="contactSubject"
+                        class="text-sm font-medium"
+                    >
+                        Subject
+                    </label>
+
+
+                    <select
+                        id="contactSubject"
+                        class="input-box w-full mt-2 px-5 py-4 rounded-2xl border border-black/10 bg-white/70 outline-none"
+                    >
+
+                        <option>
+                            General enquiry
+                        </option>
+
+                        <option>
+                            Collaboration
+                        </option>
+
+                        <option>
+                            Feedback
+                        </option>
+
+                        <option>
+                            Business enquiry
+                        </option>
+
+                        <option>
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- MESSAGE -->
+
+                <div>
+
+                    <label
+                        for="contactMessage"
+                        class="text-sm font-medium"
+                    >
+                        Message
+                    </label>
+
+
+                    <textarea
+                        id="contactMessage"
+                        rows="6"
+                        placeholder="Tell us what's on your mind..."
+                        required
+                        class="input-box w-full mt-2 px-5 py-4 rounded-2xl border border-black/10 bg-white/70 outline-none resize-none"
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="send-btn w-full bg-black text-white py-4 rounded-full font-medium"
+                >
+                    Send Message ✨
+                </button>
+
+            </form>
+
+
+            <!-- SUCCESS -->
+
+            <div
+                id="successMessage"
+                class="hidden text-center py-10"
+            >
+
+                <div
+                    class="mx-auto w-20 h-20 rounded-full bg-black text-white flex items-center justify-center text-3xl"
+                >
+                    ✓
+                </div>
+
+
+                <h3
+                    class="serif text-3xl mt-6"
+                >
+                    Message sent!
+                </h3>
+
+
+                <p
+                    class="text-gray-500 mt-3"
+                >
+                    Thank you for reaching out.
+                    We'll get back to you soon. ✨
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-12"
+>
+
+    <div
+        class="max-w-7xl mx-auto text-center"
+    >
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+
+        <p class="text-sm text-gray-500 mt-3">
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6"
+        >
+
+            <a
+                href="index.html"
+                class="hover:opacity-50"
+            >
+                Home
+            </a>
+
+            <a
+                href="blog.html"
+                class="hover:opacity-50"
+            >
+                Blog
+            </a>
+
+            <a
+                href="profile.html"
+                class="hover:opacity-50"
+            >
+                Profile
+            </a>
+
+        </div>
+
+
+        <p
+            class="text-xs text-gray-400 mt-8"
+        >
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+
+        <a
+            href="fashion.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">✦</span>
+            Fashion
+        </a>
+
+
+        <a
+            href="trending.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♡</span>
+            Trending
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">●</span>
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+
+/* CONTACT FORM */
+
+document
+    .getElementById("contactForm")
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            const button =
+                this.querySelector(
+                    "button[type='submit']"
+                );
+
+
+            button.innerText =
+                "Sending...";
+
+
+            button.disabled =
+                true;
+
+
+            setTimeout(
+                function() {
+
+                    document
+                        .getElementById("contactForm")
+                        .classList.add("hidden");
+
+
+                    document
+                        .getElementById("successMessage")
+                        .classList.remove("hidden");
+
+
+                },
+                900
+            );
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

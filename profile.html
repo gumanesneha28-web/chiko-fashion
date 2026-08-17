@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Profile</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        .glass {
+            background: rgba(255,255,255,0.52);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: 0 18px 50px rgba(0,0,0,0.07);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+        }
+
+        .hover-card {
+            transition: all 0.4s ease;
+        }
+
+        .hover-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 25px 55px rgba(0,0,0,0.13);
+        }
+
+        .profile-photo {
+            transition: all 0.4s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.04);
+        }
+
+        .luxury-btn {
+            transition: all 0.3s ease;
+        }
+
+        .luxury-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .tab {
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: #000;
+            color: #fff;
+        }
+
+        .saved-image {
+            transition: all 0.5s ease;
+        }
+
+        .saved-card:hover .saved-image {
+            transform: scale(1.06);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+
+            .mobile-nav {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 767px) {
+
+            body {
+                padding-bottom: 90px;
+            }
+
+        }
+
+        .dark body {
+            background: #11100f;
+            color: #f5f2ef;
+        }
+
+        .dark .navbar {
+            background: rgba(30,28,26,0.88);
+            border-color: rgba(255,255,255,0.08);
+        }
+
+        .dark .glass {
+            background: rgba(35,32,30,0.8);
+            border-color: rgba(255,255,255,0.08);
+        }
+
+        .dark .mobile-nav {
+            background: rgba(30,28,26,0.95);
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a
+                    href="index.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Home
+                </a>
+
+                <a
+                    href="fashion.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Fashion
+                </a>
+
+                <a
+                    href="beauty.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Beauty
+                </a>
+
+                <a
+                    href="accessories.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Accessories
+                </a>
+
+                <a
+                    href="trending.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Trending
+                </a>
+
+                <a
+                    href="blog.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Blog
+                </a>
+
+            </div>
+
+
+            <div class="flex items-center gap-2">
+
+                <button
+                    onclick="toggleTheme()"
+                    id="themeButton"
+                    class="w-10 h-10 rounded-full hover:bg-black/5 transition"
+                >
+                    🌙
+                </button>
+
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full text-xl"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">Home</a>
+
+                <a href="fashion.html">Fashion</a>
+
+                <a href="beauty.html">Beauty</a>
+
+                <a href="accessories.html">Accessories</a>
+
+                <a href="trending.html">Trending</a>
+
+                <a href="blog.html">Blog</a>
+
+                <a href="profile.html">Profile</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     PROFILE HERO
+===================================================== -->
+
+<main class="pt-32">
+
+
+<section
+    class="px-6 pb-10"
+>
+
+    <div
+        class="max-w-7xl mx-auto"
+    >
+
+        <div
+            class="glass rounded-[35px] p-7 md:p-12"
+        >
+
+            <div
+                class="flex flex-col md:flex-row items-center md:items-start gap-8"
+            >
+
+
+                <!-- PROFILE IMAGE -->
+
+                <div class="relative">
+
+                    <img
+                        id="profileImage"
+                        src="chiko.png"
+                        alt="Profile"
+                        class="profile-photo w-32 h-32 md:w-44 md:h-44 rounded-full object-cover border-8 border-white shadow-xl"
+                    >
+
+
+                    <button
+                        onclick="openEditProfile()"
+                        class="absolute bottom-2 right-2 w-11 h-11 rounded-full bg-black text-white flex items-center justify-center shadow-lg hover:scale-110 transition"
+                    >
+                        ✎
+                    </button>
+
+                </div>
+
+
+
+                <!-- PROFILE DETAILS -->
+
+                <div class="flex-1 text-center md:text-left">
+
+                    <div
+                        class="flex flex-col md:flex-row md:items-center gap-3"
+                    >
+
+                        <h1
+                            id="profileName"
+                            class="serif text-4xl md:text-5xl"
+                        >
+                            Chiko
+                        </h1>
+
+
+                        <span
+                            class="mx-auto md:mx-0 px-4 py-1.5 rounded-full bg-black text-white text-xs"
+                        >
+                            LUMIÉ Girl ✨
+                        </span>
+
+                    </div>
+
+
+                    <p
+                        id="profileUsername"
+                        class="text-gray-500 mt-2"
+                    >
+                        @chiko
+                    </p>
+
+
+                    <p
+                        id="profileBio"
+                        class="text-gray-500 max-w-xl mt-5 leading-relaxed"
+                    >
+
+                        Fashion lover • Beauty enthusiast •
+                        Dreamer ✨
+
+                    </p>
+
+
+                    <!-- STATS -->
+
+                    <div
+                        class="flex justify-center md:justify-start gap-8 mt-7"
+                    >
+
+                        <div>
+
+                            <p
+                                id="postCount"
+                                class="font-bold text-xl"
+                            >
+                                24
+                            </p>
+
+                            <p class="text-xs text-gray-500">
+                                Posts
+                            </p>
+
+                        </div>
+
+
+                        <div>
+
+                            <p
+                                class="font-bold text-xl"
+                            >
+                                1.8K
+                            </p>
+
+                            <p class="text-xs text-gray-500">
+                                Followers
+                            </p>
+
+                        </div>
+
+
+                        <div>
+
+                            <p
+                                class="font-bold text-xl"
+                            >
+                                326
+                            </p>
+
+                            <p class="text-xs text-gray-500">
+                                Following
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="flex flex-wrap justify-center md:justify-start gap-3 mt-7"
+                    >
+
+                        <button
+                            onclick="openEditProfile()"
+                            class="luxury-btn bg-black text-white px-6 py-3 rounded-full text-sm"
+                        >
+                            Edit Profile
+                        </button>
+
+
+                        <button
+                            onclick="shareProfile()"
+                            class="luxury-btn border border-black/10 px-6 py-3 rounded-full text-sm"
+                        >
+                            Share Profile ↗
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROFILE TABS
+===================================================== -->
+
+<section
+    class="px-6 py-6"
+>
+
+    <div
+        class="max-w-7xl mx-auto"
+    >
+
+        <div
+            class="flex gap-2 overflow-x-auto"
+        >
+
+            <button
+                onclick="showTab('saved', this)"
+                class="tab active px-6 py-3 rounded-full whitespace-nowrap text-sm"
+            >
+                ♡ Saved
+            </button>
+
+
+            <button
+                onclick="showTab('liked', this)"
+                class="tab px-6 py-3 rounded-full whitespace-nowrap text-sm"
+            >
+                ♥ Liked
+            </button>
+
+
+            <button
+                onclick="showTab('settings', this)"
+                class="tab px-6 py-3 rounded-full whitespace-nowrap text-sm"
+            >
+                ⚙ Preferences
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SAVED POSTS
+===================================================== -->
+
+<section
+    id="savedSection"
+    class="px-6 pb-24"
+>
+
+    <div
+        class="max-w-7xl mx-auto"
+    >
+
+        <div
+            class="flex items-end justify-between mb-8"
+        >
+
+            <div>
+
+                <p
+                    class="uppercase tracking-[4px] text-xs text-gray-400"
+                >
+                    YOUR COLLECTION
+                </p>
+
+
+                <h2
+                    class="serif text-4xl mt-2"
+                >
+                    Saved for later
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"
+        >
+
+
+            <!-- SAVED 1 -->
+
+            <article
+                class="saved-card hover-card bg-white rounded-[25px] overflow-hidden"
+            >
+
+                <div class="h-64 md:h-80 overflow-hidden">
+
+                    <img
+                        class="saved-image w-full h-full object-cover"
+                        src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=90"
+                        alt="Fashion"
+                    >
+
+                </div>
+
+
+                <div class="p-4">
+
+                    <p class="text-xs text-gray-400">
+                        FASHION
+                    </p>
+
+                    <h3 class="serif text-lg mt-1">
+                        Effortless Style
+                    </h3>
+
+                    <button
+                        onclick="removeSaved(this)"
+                        class="text-xs text-gray-400 mt-3 hover:text-black"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- SAVED 2 -->
+
+            <article
+                class="saved-card hover-card bg-white rounded-[25px] overflow-hidden"
+            >
+
+                <div class="h-64 md:h-80 overflow-hidden">
+
+                    <img
+                        class="saved-image w-full h-full object-cover"
+                        src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=90"
+                        alt="Beauty"
+                    >
+
+                </div>
+
+
+                <div class="p-4">
+
+                    <p class="text-xs text-gray-400">
+                        BEAUTY
+                    </p>
+
+                    <h3 class="serif text-lg mt-1">
+                        Skincare Ritual
+                    </h3>
+
+                    <button
+                        onclick="removeSaved(this)"
+                        class="text-xs text-gray-400 mt-3 hover:text-black"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- SAVED 3 -->
+
+            <article
+                class="saved-card hover-card bg-white rounded-[25px] overflow-hidden"
+            >
+
+                <div class="h-64 md:h-80 overflow-hidden">
+
+                    <img
+                        class="saved-image w-full h-full object-cover"
+                        src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=900&q=90"
+                        alt="Lifestyle"
+                    >
+
+                </div>
+
+
+                <div class="p-4">
+
+                    <p class="text-xs text-gray-400">
+                        LIFESTYLE
+                    </p>
+
+                    <h3 class="serif text-lg mt-1">
+                        Romanticise Life
+                    </h3>
+
+                    <button
+                        onclick="removeSaved(this)"
+                        class="text-xs text-gray-400 mt-3 hover:text-black"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- SAVED 4 -->
+
+            <article
+                class="saved-card hover-card bg-white rounded-[25px] overflow-hidden"
+            >
+
+                <div class="h-64 md:h-80 overflow-hidden">
+
+                    <img
+                        class="saved-image w-full h-full object-cover"
+                        src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=90"
+                        alt="Fashion"
+                    >
+
+                </div>
+
+
+                <div class="p-4">
+
+                    <p class="text-xs text-gray-400">
+                        STYLE
+                    </p>
+
+                    <h3 class="serif text-lg mt-1">
+                        Wardrobe Ideas
+                    </h3>
+
+                    <button
+                        onclick="removeSaved(this)"
+                        class="text-xs text-gray-400 mt-3 hover:text-black"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LIKED SECTION
+===================================================== -->
+
+<section
+    id="likedSection"
+    class="hidden px-6 pb-24"
+>
+
+    <div
+        class="max-w-7xl mx-auto"
+    >
+
+        <p
+            class="uppercase tracking-[4px] text-xs text-gray-400"
+        >
+            YOUR FAVOURITES
+        </p>
+
+
+        <h2
+            class="serif text-4xl mt-2 mb-8"
+        >
+            Things you love
+        </h2>
+
+
+        <div
+            class="grid md:grid-cols-2 gap-5"
+        >
+
+            <div
+                class="hover-card glass rounded-[28px] p-6 flex gap-5 items-center"
+            >
+
+                <img
+                    src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=90"
+                    class="w-24 h-24 rounded-2xl object-cover"
+                >
+
+
+                <div>
+
+                    <p class="text-xs text-gray-400">
+                        BEAUTY
+                    </p>
+
+                    <h3 class="serif text-2xl">
+                        Soft Makeup
+                    </h3>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Your liked beauty inspiration.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="hover-card glass rounded-[28px] p-6 flex gap-5 items-center"
+            >
+
+                <img
+                    src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=500&q=90"
+                    class="w-24 h-24 rounded-2xl object-cover"
+                >
+
+
+                <div>
+
+                    <p class="text-xs text-gray-400">
+                        FASHION
+                    </p>
+
+                    <h3 class="serif text-2xl">
+                        Street Style
+                    </h3>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Your liked fashion inspiration.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SETTINGS
+===================================================== -->
+
+<section
+    id="settingsSection"
+    class="hidden px-6 pb-24"
+>
+
+    <div
+        class="max-w-4xl mx-auto"
+    >
+
+        <p
+            class="uppercase tracking-[4px] text-xs text-gray-400"
+        >
+            PERSONALISE YOUR EXPERIENCE
+        </p>
+
+
+        <h2
+            class="serif text-4xl mt-2 mb-8"
+        >
+            Preferences
+        </h2>
+
+
+        <div class="glass rounded-[30px] overflow-hidden">
+
+
+            <div
+                class="p-6 border-b border-black/5 flex items-center justify-between gap-5"
+            >
+
+                <div>
+
+                    <h3 class="font-semibold">
+                        Dark Mode
+                    </h3>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Switch between light and dark appearance.
+                    </p>
+
+                </div>
+
+
+                <button
+                    onclick="toggleTheme()"
+                    class="w-14 h-8 rounded-full bg-black text-white text-xs"
+                >
+                    ON/OFF
+                </button>
+
+            </div>
+
+
+
+            <div
+                class="p-6 border-b border-black/5 flex items-center justify-between gap-5"
+            >
+
+                <div>
+
+                    <h3 class="font-semibold">
+                        Fashion Updates
+                    </h3>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Get notified about new trends.
+                    </p>
+
+                </div>
+
+
+                <input
+                    type="checkbox"
+                    checked
+                    class="w-5 h-5"
+                >
+
+            </div>
+
+
+
+            <div
+                class="p-6 border-b border-black/5 flex items-center justify-between gap-5"
+            >
+
+                <div>
+
+                    <h3 class="font-semibold">
+                        Beauty Inspiration
+                    </h3>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Receive beauty recommendations.
+                    </p>
+
+                </div>
+
+
+                <input
+                    type="checkbox"
+                    checked
+                    class="w-5 h-5"
+                >
+
+            </div>
+
+
+
+            <div
+                class="p-6 flex items-center justify-between gap-5"
+            >
+
+                <div>
+
+                    <h3 class="font-semibold">
+                        Email Newsletter
+                    </h3>
+
+                    <p class="text-sm text-gray-500 mt-1">
+                        Weekly LUMIÉ stories in your inbox.
+                    </p>
+
+                </div>
+
+
+                <input
+                    type="checkbox"
+                    checked
+                    class="w-5 h-5"
+                >
+
+            </div>
+
+        </div>
+
+
+        <button
+            onclick="logout()"
+            class="w-full mt-6 border border-red-200 text-red-500 py-4 rounded-full hover:bg-red-500 hover:text-white transition"
+        >
+            Log Out
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+
+
+<!-- =====================================================
+     EDIT PROFILE MODAL
+===================================================== -->
+
+<div
+    id="editModal"
+    class="hidden fixed inset-0 z-[200] bg-black/60 backdrop-blur-md items-center justify-center p-5"
+>
+
+    <div
+        class="bg-white w-full max-w-lg rounded-[32px] p-7 md:p-9"
+    >
+
+        <div class="flex justify-between items-center">
+
+            <h2 class="serif text-3xl">
+                Edit Profile
+            </h2>
+
+
+            <button
+                onclick="closeEditProfile()"
+                class="w-10 h-10 rounded-full bg-black/5"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form
+            onsubmit="saveProfile(event)"
+            class="space-y-5 mt-7"
+        >
+
+            <div>
+
+                <label class="text-sm">
+                    Name
+                </label>
+
+                <input
+                    id="editName"
+                    type="text"
+                    required
+                    class="w-full mt-2 px-5 py-4 rounded-2xl border outline-none"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label class="text-sm">
+                    Username
+                </label>
+
+                <input
+                    id="editUsername"
+                    type="text"
+                    required
+                    class="w-full mt-2 px-5 py-4 rounded-2xl border outline-none"
+                >
+
+            </div>
+
+
+            <div>
+
+                <label class="text-sm">
+                    Bio
+                </label>
+
+                <textarea
+                    id="editBio"
+                    rows="4"
+                    class="w-full mt-2 px-5 py-4 rounded-2xl border outline-none resize-none"
+                ></textarea>
+
+            </div>
+
+
+            <div>
+
+                <label class="text-sm">
+                    Profile Image URL
+                </label>
+
+                <input
+                    id="editImage"
+                    type="url"
+                    placeholder="https://..."
+                    class="w-full mt-2 px-5 py-4 rounded-2xl border outline-none"
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="luxury-btn w-full bg-black text-white py-4 rounded-full"
+            >
+                Save Changes ✨
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MOBILE NAVIGATION
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+
+        <a
+            href="fashion.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">✦</span>
+            Fashion
+        </a>
+
+
+        <a
+            href="trending.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♡</span>
+            Trending
+        </a>
+
+
+        <a
+            href="profile.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">●</span>
+            Profile
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+
+/* THEME */
+
+function applyTheme(theme) {
+
+    if (theme === "dark") {
+
+        document.documentElement.classList.add("dark");
+
+        document.body.classList.add("dark");
+
+    } else {
+
+        document.documentElement.classList.remove("dark");
+
+        document.body.classList.remove("dark");
+
+    }
+
+
+    localStorage.setItem(
+        "lumieTheme",
+        theme
+    );
+
+
+    document
+        .getElementById("themeButton")
+        .innerText =
+            theme === "dark"
+                ? "☀️"
+                : "🌙";
+
+}
+
+
+function toggleTheme() {
+
+    const current =
+        localStorage.getItem("lumieTheme") || "light";
+
+
+    applyTheme(
+        current === "light"
+            ? "dark"
+            : "light"
+    );
+
+}
+
+
+
+/* PROFILE EDIT */
+
+function openEditProfile() {
+
+    document
+        .getElementById("editName")
+        .value =
+            document
+                .getElementById("profileName")
+                .innerText;
+
+
+    document
+        .getElementById("editUsername")
+        .value =
+            document
+                .getElementById("profileUsername")
+                .innerText
+                .replace("@", "");
+
+
+    document
+        .getElementById("editBio")
+        .value =
+            document
+                .getElementById("profileBio")
+                .innerText
+                .trim();
+
+
+    document
+        .getElementById("editModal")
+        .classList.remove("hidden");
+
+
+    document
+        .getElementById("editModal")
+        .classList.add("flex");
+
+}
+
+
+function closeEditProfile() {
+
+    document
+        .getElementById("editModal")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("editModal")
+        .classList.remove("flex");
+
+}
+
+
+
+/* SAVE PROFILE */
+
+function saveProfile(event) {
+
+    event.preventDefault();
+
+
+    const name =
+        document
+            .getElementById("editName")
+            .value;
+
+
+    const username =
+        document
+            .getElementById("editUsername")
+            .value;
+
+
+    const bio =
+        document
+            .getElementById("editBio")
+            .value;
+
+
+    const image =
+        document
+            .getElementById("editImage")
+            .value;
+
+
+    document
+        .getElementById("profileName")
+        .innerText = name;
+
+
+    document
+        .getElementById("profileUsername")
+        .innerText = "@" + username;
+
+
+    document
+        .getElementById("profileBio")
+        .innerText = bio;
+
+
+    if (image.trim() !== "") {
+
+        document
+            .getElementById("profileImage")
+            .src = image;
+
+    }
+
+
+    localStorage.setItem(
+        "lumieProfile",
+        JSON.stringify({
+            name,
+            username,
+            bio,
+            image
+        })
+    );
+
+
+    closeEditProfile();
+
+
+    alert("Profile updated successfully ✨");
+
+}
+
+
+
+/* LOAD PROFILE */
+
+function loadProfile() {
+
+    const saved =
+        JSON.parse(
+            localStorage.getItem("lumieProfile")
+        );
+
+
+    if (!saved) return;
+
+
+    document
+        .getElementById("profileName")
+        .innerText =
+            saved.name;
+
+
+    document
+        .getElementById("profileUsername")
+        .innerText =
+            "@" + saved.username;
+
+
+    document
+        .getElementById("profileBio")
+        .innerText =
+            saved.bio;
+
+
+    if (saved.image) {
+
+        document
+            .getElementById("profileImage")
+            .src =
+                saved.image;
+
+    }
+
+}
+
+
+
+/* TABS */
+
+function showTab(tab, button) {
+
+    document
+        .querySelectorAll(".tab")
+        .forEach(item => {
+
+            item.classList.remove("active");
+
+        });
+
+
+    button.classList.add("active");
+
+
+    document
+        .getElementById("savedSection")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("likedSection")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("settingsSection")
+        .classList.add("hidden");
+
+
+    if (tab === "saved") {
+
+        document
+            .getElementById("savedSection")
+            .classList.remove("hidden");
+
+    }
+
+
+    if (tab === "liked") {
+
+        document
+            .getElementById("likedSection")
+            .classList.remove("hidden");
+
+    }
+
+
+    if (tab === "settings") {
+
+        document
+            .getElementById("settingsSection")
+            .classList.remove("hidden");
+
+    }
+
+}
+
+
+
+/* REMOVE SAVED */
+
+function removeSaved(button) {
+
+    const card =
+        button.closest(".saved-card");
+
+
+    card.style.transform =
+        "scale(0.8)";
+
+    card.style.opacity =
+        "0";
+
+
+    setTimeout(() => {
+
+        card.remove();
+
+    }, 350);
+
+}
+
+
+
+/* SHARE PROFILE */
+
+function shareProfile() {
+
+    const profileUrl =
+        window.location.href;
+
+
+    if (
+        navigator.share
+    ) {
+
+        navigator.share({
+
+            title: "LUMIÉ Profile",
+
+            text: "Check out this LUMIÉ profile ✨",
+
+            url: profileUrl
+
+        });
+
+    } else {
+
+        navigator.clipboard.writeText(
+            profileUrl
+        );
+
+
+        alert(
+            "Profile link copied ✨"
+        );
+
+    }
+
+}
+
+
+
+/* LOGOUT */
+
+function logout() {
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to log out?"
+        );
+
+
+    if (!confirmed) return;
+
+
+    localStorage.removeItem(
+        "lumieLoggedIn"
+    );
+
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+
+/* INITIALIZE */
+
+window.addEventListener(
+    "load",
+    () => {
+
+        const theme =
+            localStorage.getItem("lumieTheme")
+            || "light";
+
+
+        applyTheme(theme);
+
+        loadProfile();
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>

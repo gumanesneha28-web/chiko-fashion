@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Shopping Bag</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(100px);
+            opacity: .28;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb-one {
+            width: 350px;
+            height: 350px;
+            background: #e4d8ff;
+            top: 5%;
+            left: -140px;
+        }
+
+        .orb-two {
+            width: 380px;
+            height: 380px;
+            background: #ffd6e6;
+            right: -150px;
+            bottom: 5%;
+        }
+
+        .glass {
+            background: rgba(255,255,255,.65);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.85);
+            box-shadow: 0 25px 70px rgba(0,0,0,.07);
+        }
+
+        .navbar {
+            background: rgba(255,255,255,.72);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.85);
+        }
+
+        .cart-item {
+            transition: .3s ease;
+        }
+
+        .cart-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.08);
+        }
+
+        .quantity-btn {
+            transition: .2s ease;
+        }
+
+        .quantity-btn:hover {
+            background: #191817;
+            color: white;
+        }
+
+        .remove-btn {
+            transition: .2s ease;
+        }
+
+        .remove-btn:hover {
+            background: #191817;
+            color: white;
+        }
+
+        .main-btn {
+            transition: all .3s ease;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,.15);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255,255,255,.8);
+            box-shadow: 0 15px 40px rgba(0,0,0,.15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 767px) {
+            body {
+                padding-bottom: 90px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a href="index.html"
+                   class="hover:opacity-50 transition">
+                    Home
+                </a>
+
+                <a href="fashion.html"
+                   class="hover:opacity-50 transition">
+                    Fashion
+                </a>
+
+                <a href="beauty.html"
+                   class="hover:opacity-50 transition">
+                    Beauty
+                </a>
+
+                <a href="accessories.html"
+                   class="hover:opacity-50 transition">
+                    Accessories
+                </a>
+
+                <a href="trending.html"
+                   class="hover:opacity-50 transition">
+                    Trending
+                </a>
+
+                <a href="shop.html"
+                   class="hover:opacity-50 transition">
+                    Shop
+                </a>
+
+                <a href="blog.html"
+                   class="hover:opacity-50 transition">
+                    Blog
+                </a>
+
+                <a href="profile.html"
+                   class="hover:opacity-50 transition">
+                    Profile
+                </a>
+
+            </div>
+
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="search.html"
+                    class="hidden md:flex w-10 h-10 rounded-full bg-white items-center justify-center hover:bg-black hover:text-white transition"
+                >
+                    🔎
+                </a>
+
+                <a
+                    href="wishlist.html"
+                    class="hidden md:flex w-10 h-10 rounded-full bg-white items-center justify-center hover:bg-black hover:text-white transition"
+                >
+                    ♡
+                </a>
+
+                <a
+                    href="cart.html"
+                    class="hidden md:flex w-10 h-10 rounded-full bg-black text-white items-center justify-center"
+                >
+                    🛍️
+                </a>
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div class="flex flex-col gap-4 text-center text-sm">
+
+                <a href="index.html">Home</a>
+                <a href="fashion.html">Fashion</a>
+                <a href="beauty.html">Beauty</a>
+                <a href="accessories.html">Accessories</a>
+                <a href="trending.html">Trending</a>
+                <a href="shop.html">Shop</a>
+                <a href="search.html">Search</a>
+                <a href="wishlist.html">Wishlist ♡</a>
+                <a href="cart.html">Bag 🛍️</a>
+                <a href="profile.html">Profile</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="pt-32 pb-24 px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+
+        <!-- PAGE HEADER -->
+
+        <section class="mb-10">
+
+            <p
+                class="uppercase tracking-[5px] text-xs text-gray-400"
+            >
+                YOUR LUMIÉ BAG
+            </p>
+
+            <div
+                class="flex flex-col md:flex-row md:items-end md:justify-between gap-4"
+            >
+
+                <div>
+
+                    <h1
+                        class="serif text-5xl md:text-6xl mt-3"
+                    >
+                        Shopping Bag
+                    </h1>
+
+                    <p
+                        id="itemCount"
+                        class="text-gray-500 mt-3"
+                    >
+                        0 items
+                    </p>
+
+                </div>
+
+                <a
+                    href="shop.html"
+                    class="text-sm underline"
+                >
+                    ← Continue shopping
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             CART CONTENT
+        ===================================================== -->
+
+        <section
+            class="grid lg:grid-cols-[1fr_380px] gap-8"
+        >
+
+
+            <!-- CART ITEMS -->
+
+            <div>
+
+                <div
+                    id="cartItems"
+                    class="space-y-5"
+                ></div>
+
+
+                <!-- EMPTY CART -->
+
+                <div
+                    id="emptyCart"
+                    class="hidden glass rounded-[35px] p-10 md:p-16 text-center"
+                >
+
+                    <div class="text-6xl">
+                        🛍️
+                    </div>
+
+                    <h2
+                        class="serif text-4xl mt-5"
+                    >
+                        Your bag is empty
+                    </h2>
+
+                    <p
+                        class="text-gray-500 max-w-md mx-auto mt-3"
+                    >
+                        Looks like you haven't added anything
+                        to your bag yet. Let's find something
+                        beautiful for you.
+                    </p>
+
+                    <a
+                        href="shop.html"
+                        class="main-btn inline-block bg-black text-white px-7 py-4 rounded-full mt-7"
+                    >
+                        Explore Shop →
+                    </a>
+
+                </div>
+
+
+                <!-- CLEAR CART -->
+
+                <button
+                    id="clearCartButton"
+                    onclick="clearCart()"
+                    class="hidden text-sm text-gray-500 underline mt-6"
+                >
+                    Clear shopping bag
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ORDER SUMMARY
+            ================================================= -->
+
+            <aside
+                id="summary"
+                class="glass rounded-[35px] p-7 md:p-8 h-fit lg:sticky lg:top-28"
+            >
+
+                <h2
+                    class="serif text-3xl"
+                >
+                    Order Summary
+                </h2>
+
+
+                <!-- COUPON -->
+
+                <div class="mt-7">
+
+                    <p class="text-sm font-semibold mb-3">
+                        Have a coupon?
+                    </p>
+
+                    <div
+                        class="flex bg-white rounded-full p-1"
+                    >
+
+                        <input
+                            id="couponInput"
+                            type="text"
+                            placeholder="Enter code"
+                            class="min-w-0 flex-1 bg-transparent outline-none px-4 text-sm uppercase"
+                        >
+
+                        <button
+                            onclick="applyCoupon()"
+                            class="bg-black text-white px-5 py-3 rounded-full text-sm"
+                        >
+                            Apply
+                        </button>
+
+                    </div>
+
+                    <p
+                        id="couponMessage"
+                        class="text-xs mt-2 text-gray-500"
+                    ></p>
+
+                </div>
+
+
+                <!-- SUMMARY -->
+
+                <div
+                    class="border-t border-black/10 mt-7 pt-6 space-y-4"
+                >
+
+                    <div class="flex justify-between text-sm">
+
+                        <span class="text-gray-500">
+                            Subtotal
+                        </span>
+
+                        <span id="subtotal">
+                            ₹0
+                        </span>
+
+                    </div>
+
+
+                    <div class="flex justify-between text-sm">
+
+                        <span class="text-gray-500">
+                            Delivery
+                        </span>
+
+                        <span id="delivery">
+                            ₹0
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="discountRow"
+                        class="hidden flex justify-between text-sm"
+                    >
+
+                        <span class="text-gray-500">
+                            Discount
+                        </span>
+
+                        <span
+                            id="discount"
+                            class="text-green-600"
+                        >
+                            -₹0
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOTAL -->
+
+                <div
+                    class="border-t border-black/10 mt-6 pt-6 flex justify-between items-center"
+                >
+
+                    <span
+                        class="font-semibold"
+                    >
+                        Total
+                    </span>
+
+                    <span
+                        id="total"
+                        class="text-2xl font-bold"
+                    >
+                        ₹0
+                    </span>
+
+                </div>
+
+
+                <!-- CHECKOUT -->
+
+                <button
+                    onclick="proceedCheckout()"
+                    id="checkoutButton"
+                    class="main-btn w-full bg-black text-white py-4 rounded-full mt-7 font-semibold"
+                >
+                    Proceed to Checkout →
+                </button>
+
+
+                <!-- SECURITY -->
+
+                <div
+                    class="text-center text-xs text-gray-400 mt-5"
+                >
+                    🔒 Secure checkout • Easy returns
+                </div>
+
+            </aside>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             FEATURES
+        ===================================================== -->
+
+        <section
+            class="grid sm:grid-cols-3 gap-5 mt-12"
+        >
+
+            <div
+                class="glass rounded-[28px] p-6"
+            >
+
+                <div class="text-2xl">
+                    🚚
+                </div>
+
+                <h3 class="font-semibold mt-3">
+                    Free Delivery
+                </h3>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Free shipping on orders above ₹999.
+                </p>
+
+            </div>
+
+
+            <div
+                class="glass rounded-[28px] p-6"
+            >
+
+                <div class="text-2xl">
+                    ↩️
+                </div>
+
+                <h3 class="font-semibold mt-3">
+                    Easy Returns
+                </h3>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Simple 7-day return policy.
+                </p>
+
+            </div>
+
+
+            <div
+                class="glass rounded-[28px] p-6"
+            >
+
+                <div class="text-2xl">
+                    🔒
+                </div>
+
+                <h3 class="font-semibold mt-3">
+                    Secure Payment
+                </h3>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Your payment details stay protected.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-12"
+>
+
+    <div class="max-w-7xl mx-auto text-center">
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+        <p class="text-sm text-gray-500 mt-3">
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="faq.html">FAQ</a>
+
+            <a href="privacy.html">Privacy</a>
+
+            <a href="terms.html">Terms</a>
+
+        </div>
+
+        <p class="text-xs text-gray-400 mt-8">
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+        <a
+            href="shop.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">✦</span>
+            Shop
+        </a>
+
+        <a
+            href="wishlist.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♥</span>
+            Saved
+        </a>
+
+        <a
+            href="cart.html"
+            class="mobile-nav-item bg-black text-white"
+        >
+            <span class="text-lg">🛍️</span>
+            Bag
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+let cart = [];
+
+let couponApplied = false;
+
+
+/* =====================================================
+   MENU
+===================================================== */
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+/* =====================================================
+   LOAD CART
+===================================================== */
+
+function loadCart() {
+
+    cart =
+        JSON.parse(
+            localStorage.getItem("lumie-cart")
+        ) || [];
+
+
+    renderCart();
+
+}
+
+
+/* =====================================================
+   PRICE CONVERTER
+===================================================== */
+
+function getPrice(priceString) {
+
+    return Number(
+        String(priceString)
+            .replace(/[₹,]/g, "")
+    ) || 0;
+
+}
+
+
+/* =====================================================
+   RENDER CART
+===================================================== */
+
+function renderCart() {
+
+    const container =
+        document.getElementById("cartItems");
+
+    const empty =
+        document.getElementById("emptyCart");
+
+    const summary =
+        document.getElementById("summary");
+
+    const clearButton =
+        document.getElementById("clearCartButton");
+
+
+    container.innerHTML = "";
+
+
+    if (cart.length === 0) {
+
+        empty.classList.remove("hidden");
+
+        summary.classList.add("hidden");
+
+        clearButton.classList.add("hidden");
+
+        document
+            .getElementById("itemCount")
+            .textContent = "0 items";
+
+        return;
+
+    }
+
+
+    empty.classList.add("hidden");
+
+    summary.classList.remove("hidden");
+
+    clearButton.classList.remove("hidden");
+
+
+    let totalItems = 0;
+
+
+    cart.forEach((item, index) => {
+
+        totalItems += Number(item.quantity) || 1;
+
+
+        const price =
+            getPrice(item.price);
+
+
+        const itemQuantity =
+            Number(item.quantity) || 1;
+
+
+        const itemTotal =
+            price * itemQuantity;
+
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "cart-item glass rounded-[30px] p-4 md:p-5";
+
+
+        card.innerHTML = `
+
+            <div class="flex gap-4 md:gap-6">
+
+                <a
+                    href="product-details.html"
+                    class="w-28 h-36 md:w-36 md:h-44 rounded-2xl overflow-hidden shrink-0"
+                >
+
+                    <img
+                        src="${item.image}"
+                        alt="${item.name}"
+                        class="w-full h-full object-cover"
+                    >
+
+                </a>
+
+
+                <div class="flex-1 min-w-0">
+
+                    <div
+                        class="flex items-start justify-between gap-3"
+                    >
+
+                        <div>
+
+                            <p
+                                class="uppercase tracking-[3px] text-[10px] text-gray-400"
+                            >
+                                LUMIÉ EDIT
+                            </p>
+
+                            <h2
+                                class="serif text-xl md:text-2xl mt-1"
+                            >
+                                ${item.name}
+                            </h2>
+
+                        </div>
+
+
+                        <button
+                            onclick="removeItem(${index})"
+                            class="remove-btn w-9 h-9 rounded-full bg-white shrink-0"
+                            aria-label="Remove item"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+
+                    <p class="text-sm text-gray-500 mt-3">
+                        Size: <strong>${item.size || "M"}</strong>
+                    </p>
+
+
+                    <p
+                        class="font-semibold mt-2"
+                    >
+                        ${item.price}
+                    </p>
+
+
+                    <div
+                        class="flex items-center justify-between mt-5"
+                    >
+
+                        <div
+                            class="inline-flex items-center bg-white rounded-full p-1"
+                        >
+
+                            <button
+                                onclick="changeItemQuantity(${index}, -1)"
+                                class="quantity-btn w-8 h-8 rounded-full"
+                            >
+                                −
+                            </button>
+
+                            <span
+                                class="w-9 text-center text-sm font-semibold"
+                            >
+                                ${itemQuantity}
+                            </span>
+
+                            <button
+                                onclick="changeItemQuantity(${index}, 1)"
+                                class="quantity-btn w-8 h-8 rounded-full"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            class="font-semibold"
+                        >
+                            ₹${itemTotal.toLocaleString("en-IN")}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        container.appendChild(card);
+
+    });
+
+
+    document
+        .getElementById("itemCount")
+        .textContent =
+            totalItems +
+            (totalItems === 1 ? " item" : " items");
+
+
+    updateSummary();
+
+}
+
+
+/* =====================================================
+   UPDATE QUANTITY
+===================================================== */
+
+function changeItemQuantity(index, amount) {
+
+    if (!cart[index]) {
+        return;
+    }
+
+
+    cart[index].quantity =
+        (Number(cart[index].quantity) || 1)
+        + amount;
+
+
+    if (cart[index].quantity < 1) {
+
+        cart[index].quantity = 1;
+
+    }
+
+
+    if (cart[index].quantity > 10) {
+
+        cart[index].quantity = 10;
+
+    }
+
+
+    saveCart();
+
+    renderCart();
+
+}
+
+
+/* =====================================================
+   REMOVE ITEM
+===================================================== */
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    saveCart();
+
+    renderCart();
+
+    showNotification(
+        "Item removed from your bag"
+    );
+
+}
+
+
+/* =====================================================
+   CLEAR CART
+===================================================== */
+
+function clearCart() {
+
+    if (cart.length === 0) {
+        return;
+    }
+
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to clear your shopping bag?"
+        );
+
+
+    if (!confirmed) {
+        return;
+    }
+
+
+    cart = [];
+
+    saveCart();
+
+    couponApplied = false;
+
+    renderCart();
+
+}
+
+
+/* =====================================================
+   SAVE CART
+===================================================== */
+
+function saveCart() {
+
+    localStorage.setItem(
+        "lumie-cart",
+        JSON.stringify(cart)
+    );
+
+}
+
+
+/* =====================================================
+   CALCULATE SUBTOTAL
+===================================================== */
+
+function calculateSubtotal() {
+
+    return cart.reduce(
+        (total, item) => {
+
+            const price =
+                getPrice(item.price);
+
+            const quantity =
+                Number(item.quantity) || 1;
+
+            return total + price * quantity;
+
+        },
+        0
+    );
+
+}
+
+
+/* =====================================================
+   UPDATE SUMMARY
+===================================================== */
+
+function updateSummary() {
+
+    const subtotal =
+        calculateSubtotal();
+
+
+    let delivery = 0;
+
+
+    if (subtotal > 0 && subtotal < 999) {
+
+        delivery = 99;
+
+    }
+
+
+    let discount = 0;
+
+
+    if (couponApplied) {
+
+        discount =
+            Math.round(subtotal * 0.10);
+
+    }
+
+
+    const total =
+        subtotal +
+        delivery -
+        discount;
+
+
+    document
+        .getElementById("subtotal")
+        .textContent =
+            "₹" +
+            subtotal.toLocaleString("en-IN");
+
+
+    document
+        .getElementById("delivery")
+        .textContent =
+            delivery === 0
+                ? "FREE"
+                : "₹" +
+                  delivery.toLocaleString("en-IN");
+
+
+    document
+        .getElementById("discount")
+        .textContent =
+            "-₹" +
+            discount.toLocaleString("en-IN");
+
+
+    document
+        .getElementById("total")
+        .textContent =
+            "₹" +
+            Math.max(total, 0)
+                .toLocaleString("en-IN");
+
+
+    const discountRow =
+        document.getElementById(
+            "discountRow"
+        );
+
+
+    if (couponApplied) {
+
+        discountRow.classList.remove(
+            "hidden"
+        );
+
+        discountRow.classList.add(
+            "flex"
+        );
+
+    } else {
+
+        discountRow.classList.add(
+            "hidden"
+        );
+
+        discountRow.classList.remove(
+            "flex"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   COUPON
+===================================================== */
+
+function applyCoupon() {
+
+    const input =
+        document
+        .getElementById("couponInput");
+
+
+    const message =
+        document
+        .getElementById("couponMessage");
+
+
+    const code =
+        input.value
+            .trim()
+            .toUpperCase();
+
+
+    if (code === "LUMIE10") {
+
+        couponApplied = true;
+
+        message.textContent =
+            "✓ LUMIE10 applied — 10% off";
+
+
+        message.classList.remove(
+            "text-red-500"
+        );
+
+        message.classList.add(
+            "text-green-600"
+        );
+
+        updateSummary();
+
+        return;
+
+    }
+
+
+    couponApplied = false;
+
+
+    if (code === "") {
+
+        message.textContent =
+            "Enter a coupon code.";
+
+    } else {
+
+        message.textContent =
+            "Invalid coupon. Try LUMIE10.";
+
+    }
+
+
+    message.classList.remove(
+        "text-green-600"
+    );
+
+    message.classList.add(
+        "text-red-500"
+    );
+
+
+    updateSummary();
+
+}
+
+
+/* =====================================================
+   CHECKOUT
+===================================================== */
+
+function proceedCheckout() {
+
+    if (cart.length === 0) {
+
+        showNotification(
+            "Your bag is empty"
+        );
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+        "lumie-checkout-discount",
+        couponApplied
+            ? "10"
+            : "0"
+    );
+
+
+    window.location.href =
+        "checkout.html";
+
+}
+
+
+/* =====================================================
+   NOTIFICATION
+===================================================== */
+
+function showNotification(message) {
+
+    const notification =
+        document.createElement("div");
+
+
+    notification.className =
+        "fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-[300] bg-black text-white px-6 py-4 rounded-full shadow-2xl text-sm";
+
+
+    notification.textContent =
+        message;
+
+
+    document.body.appendChild(
+        notification
+    );
+
+
+    setTimeout(() => {
+
+        notification.remove();
+
+    }, 2500);
+
+}
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+loadCart();
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>LUMIÉ | Checkout</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f7f3f1;
+            color: #191817;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: "Playfair Display", serif;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(100px);
+            opacity: .28;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb-one {
+            width: 350px;
+            height: 350px;
+            background: #e4d8ff;
+            top: 5%;
+            left: -140px;
+        }
+
+        .orb-two {
+            width: 380px;
+            height: 380px;
+            background: #ffd6e6;
+            right: -150px;
+            bottom: 5%;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, .68);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, .85);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, .07);
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, .72);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, .85);
+        }
+
+        .input {
+            width: 100%;
+            padding: 15px 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .85);
+            border: 1px solid rgba(0, 0, 0, .08);
+            outline: none;
+            transition: .25s ease;
+        }
+
+        .input:focus {
+            border-color: rgba(0, 0, 0, .35);
+            box-shadow: 0 0 0 4px rgba(0, 0, 0, .04);
+        }
+
+        .payment-card {
+            cursor: pointer;
+            transition: .25s ease;
+            border: 1px solid rgba(0, 0, 0, .08);
+        }
+
+        .payment-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 0, 0, .25);
+        }
+
+        .payment-card.active {
+            border: 2px solid #191817;
+            background: #fff;
+        }
+
+        .main-btn {
+            transition: all .3s ease;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, .15);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            z-index: 100;
+
+            background: rgba(255, 255, 255, .94);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255, 255, 255, .8);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .15);
+
+            border-radius: 30px;
+            padding: 7px;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 7px;
+            border-radius: 22px;
+            font-size: 11px;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 767px) {
+            body {
+                padding-bottom: 90px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header
+    class="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-7xl z-50"
+>
+
+    <nav class="navbar rounded-full px-5 md:px-7 py-3">
+
+        <div class="flex items-center justify-between">
+
+            <a
+                href="index.html"
+                class="serif text-2xl md:text-3xl font-bold"
+            >
+                LUMIÉ
+            </a>
+
+
+            <div class="hidden lg:flex items-center gap-7 text-sm">
+
+                <a
+                    href="index.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Home
+                </a>
+
+                <a
+                    href="fashion.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Fashion
+                </a>
+
+                <a
+                    href="beauty.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Beauty
+                </a>
+
+                <a
+                    href="accessories.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Accessories
+                </a>
+
+                <a
+                    href="trending.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Trending
+                </a>
+
+                <a
+                    href="shop.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Shop
+                </a>
+
+                <a
+                    href="blog.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Blog
+                </a>
+
+                <a
+                    href="profile.html"
+                    class="hover:opacity-50 transition"
+                >
+                    Profile
+                </a>
+
+            </div>
+
+
+            <div class="flex items-center gap-2">
+
+                <a
+                    href="cart.html"
+                    class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center"
+                >
+                    🛍️
+                </a>
+
+                <button
+                    onclick="toggleMenu()"
+                    class="lg:hidden w-10 h-10 rounded-full hover:bg-black/5"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOBILE MENU -->
+
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pt-5 pb-2"
+        >
+
+            <div
+                class="flex flex-col gap-4 text-center text-sm"
+            >
+
+                <a href="index.html">Home</a>
+                <a href="fashion.html">Fashion</a>
+                <a href="beauty.html">Beauty</a>
+                <a href="accessories.html">Accessories</a>
+                <a href="trending.html">Trending</a>
+                <a href="shop.html">Shop</a>
+                <a href="search.html">Search</a>
+                <a href="wishlist.html">Wishlist ♡</a>
+                <a href="cart.html">Bag 🛍️</a>
+                <a href="profile.html">Profile</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="pt-32 pb-24 px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+
+        <!-- HEADER -->
+
+        <section class="mb-10">
+
+            <p
+                class="uppercase tracking-[5px] text-xs text-gray-400"
+            >
+                LUMIÉ CHECKOUT
+            </p>
+
+            <h1
+                class="serif text-5xl md:text-6xl mt-3"
+            >
+                Complete Your Order
+            </h1>
+
+            <p class="text-gray-500 mt-3">
+                Almost there. Enter your details and choose
+                your preferred payment method.
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CHECKOUT GRID
+        ================================================= -->
+
+        <form
+            id="checkoutForm"
+            onsubmit="placeOrder(event)"
+            class="grid lg:grid-cols-[1fr_400px] gap-8"
+        >
+
+
+            <!-- =================================================
+                 LEFT SIDE
+            ================================================= -->
+
+            <div class="space-y-6">
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <section class="glass rounded-[35px] p-6 md:p-8">
+
+                    <div class="flex items-center gap-4 mb-7">
+
+                        <div
+                            class="w-11 h-11 rounded-full bg-black text-white flex items-center justify-center font-semibold"
+                        >
+                            01
+                        </div>
+
+                        <div>
+
+                            <h2 class="serif text-3xl">
+                                Contact Information
+                            </h2>
+
+                            <p class="text-sm text-gray-500">
+                                Where can we reach you?
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="grid md:grid-cols-2 gap-4">
+
+                        <div class="md:col-span-2">
+
+                            <label
+                                for="fullName"
+                                class="block text-sm font-semibold mb-2"
+                            >
+                                Full Name
+                            </label>
+
+                            <input
+                                id="fullName"
+                                name="fullName"
+                                type="text"
+                                class="input"
+                                placeholder="Enter your full name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label
+                                for="email"
+                                class="block text-sm font-semibold mb-2"
+                            >
+                                Email Address
+                            </label>
+
+                            <input
+                                id="email"
+                                name="email"
+                                type="email"
+                                class="input"
+                                placeholder="you@example.com"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label
+                                for="phone"
+                                class="block text-sm font-semibold mb-2"
+                            >
+                                Phone Number
+                            </label>
+
+                            <input
+                                id="phone"
+                                name="phone"
+                                type="tel"
+                                class="input"
+                                placeholder="10-digit mobile number"
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     SHIPPING ADDRESS
+                ================================================= -->
+
+                <section class="glass rounded-[35px] p-6 md:p-8">
+
+                    <div class="flex items-center gap-4 mb-7">
+
+                        <div
+                            class="w-11 h-11 rounded-full bg-black text-white flex items-center justify-center font-semibold"
+                        >
+                            02
+                        </div>
+
+                        <div>
+
+                            <h2 class="serif text-3xl">
+                                Delivery Address
+                            </h2>
+
+                            <p class="text-sm text-gray-500">
+                                Where should we deliver your order?
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="space-y-4">
+
+                        <div>
+
+                            <label
+                                for="address"
+                                class="block text-sm font-semibold mb-2"
+                            >
+                                Address
+                            </label>
+
+                            <textarea
+                                id="address"
+                                name="address"
+                                rows="3"
+                                class="input resize-none"
+                                placeholder="House / Flat No., Street, Area"
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="grid md:grid-cols-2 gap-4">
+
+                            <div>
+
+                                <label
+                                    for="city"
+                                    class="block text-sm font-semibold mb-2"
+                                >
+                                    City
+                                </label>
+
+                                <input
+                                    id="city"
+                                    name="city"
+                                    type="text"
+                                    class="input"
+                                    placeholder="City"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label
+                                    for="state"
+                                    class="block text-sm font-semibold mb-2"
+                                >
+                                    State
+                                </label>
+
+                                <input
+                                    id="state"
+                                    name="state"
+                                    type="text"
+                                    class="input"
+                                    placeholder="State"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label
+                                    for="pincode"
+                                    class="block text-sm font-semibold mb-2"
+                                >
+                                    PIN Code
+                                </label>
+
+                                <input
+                                    id="pincode"
+                                    name="pincode"
+                                    type="text"
+                                    class="input"
+                                    placeholder="6-digit PIN"
+                                    pattern="[0-9]{6}"
+                                    maxlength="6"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div>
+
+                                <label
+                                    for="landmark"
+                                    class="block text-sm font-semibold mb-2"
+                                >
+                                    Landmark
+                                </label>
+
+                                <input
+                                    id="landmark"
+                                    name="landmark"
+                                    type="text"
+                                    class="input"
+                                    placeholder="Optional"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                     PAYMENT
+                ================================================= -->
+
+                <section class="glass rounded-[35px] p-6 md:p-8">
+
+                    <div class="flex items-center gap-4 mb-7">
+
+                        <div
+                            class="w-11 h-11 rounded-full bg-black text-white flex items-center justify-center font-semibold"
+                        >
+                            03
+                        </div>
+
+                        <div>
+
+                            <h2 class="serif text-3xl">
+                                Payment Method
+                            </h2>
+
+                            <p class="text-sm text-gray-500">
+                                Choose how you want to pay.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="space-y-3">
+
+
+                        <!-- UPI -->
+
+                        <label
+                            id="upiCard"
+                            class="payment-card active rounded-2xl p-5 block"
+                        >
+
+                            <div class="flex items-center gap-4">
+
+                                <input
+                                    type="radio"
+                                    name="payment"
+                                    value="UPI"
+                                    checked
+                                    onchange="selectPayment('upi')"
+                                    class="accent-black"
+                                >
+
+                                <div class="text-2xl">
+                                    📱
+                                </div>
+
+                                <div class="flex-1">
+
+                                    <p class="font-semibold">
+                                        UPI
+                                    </p>
+
+                                    <p class="text-xs text-gray-500 mt-1">
+                                        Google Pay, PhonePe, Paytm & more
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                id="upiDetails"
+                                class="mt-4 pl-9"
+                            >
+
+                                <input
+                                    id="upiId"
+                                    type="text"
+                                    class="input"
+                                    placeholder="Enter UPI ID e.g. name@upi"
+                                >
+
+                            </div>
+
+                        </label>
+
+
+
+                        <!-- CARD -->
+
+                        <label
+                            id="cardPayment"
+                            class="payment-card rounded-2xl p-5 block"
+                        >
+
+                            <div class="flex items-center gap-4">
+
+                                <input
+                                    type="radio"
+                                    name="payment"
+                                    value="Card"
+                                    onchange="selectPayment('card')"
+                                    class="accent-black"
+                                >
+
+                                <div class="text-2xl">
+                                    💳
+                                </div>
+
+                                <div class="flex-1">
+
+                                    <p class="font-semibold">
+                                        Credit / Debit Card
+                                    </p>
+
+                                    <p class="text-xs text-gray-500 mt-1">
+                                        Visa, Mastercard & RuPay
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                id="cardDetails"
+                                class="hidden mt-4 pl-9 space-y-3"
+                            >
+
+                                <input
+                                    id="cardNumber"
+                                    type="text"
+                                    class="input"
+                                    placeholder="Card number"
+                                    maxlength="19"
+                                >
+
+                                <div class="grid grid-cols-2 gap-3">
+
+                                    <input
+                                        id="cardExpiry"
+                                        type="text"
+                                        class="input"
+                                        placeholder="MM / YY"
+                                        maxlength="5"
+                                    >
+
+                                    <input
+                                        id="cardCvv"
+                                        type="password"
+                                        class="input"
+                                        placeholder="CVV"
+                                        maxlength="3"
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+
+
+                        <!-- COD -->
+
+                        <label
+                            id="codCard"
+                            class="payment-card rounded-2xl p-5 block"
+                        >
+
+                            <div class="flex items-center gap-4">
+
+                                <input
+                                    type="radio"
+                                    name="payment"
+                                    value="Cash on Delivery"
+                                    onchange="selectPayment('cod')"
+                                    class="accent-black"
+                                >
+
+                                <div class="text-2xl">
+                                    💵
+                                </div>
+
+                                <div class="flex-1">
+
+                                    <p class="font-semibold">
+                                        Cash on Delivery
+                                    </p>
+
+                                    <p class="text-xs text-gray-500 mt-1">
+                                        Pay when your order arrives
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- BACK -->
+
+                <a
+                    href="cart.html"
+                    class="inline-flex items-center gap-2 text-sm underline"
+                >
+                    ← Back to Shopping Bag
+                </a>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RIGHT SIDE — ORDER SUMMARY
+            ================================================= -->
+
+            <aside
+                class="glass rounded-[35px] p-6 md:p-8 h-fit lg:sticky lg:top-28"
+            >
+
+                <h2 class="serif text-3xl">
+                    Your Order
+                </h2>
+
+
+                <!-- CART ITEMS -->
+
+                <div
+                    id="checkoutItems"
+                    class="space-y-4 mt-7"
+                ></div>
+
+
+                <div
+                    id="emptyMessage"
+                    class="hidden text-center py-8"
+                >
+
+                    <div class="text-4xl">
+                        🛍️
+                    </div>
+
+                    <p class="text-gray-500 mt-3">
+                        Your bag is empty.
+                    </p>
+
+                    <a
+                        href="shop.html"
+                        class="underline text-sm inline-block mt-2"
+                    >
+                        Continue shopping
+                    </a>
+
+                </div>
+
+
+                <!-- TOTALS -->
+
+                <div
+                    class="border-t border-black/10 mt-6 pt-6 space-y-4"
+                >
+
+                    <div class="flex justify-between text-sm">
+
+                        <span class="text-gray-500">
+                            Subtotal
+                        </span>
+
+                        <span id="subtotal">
+                            ₹0
+                        </span>
+
+                    </div>
+
+
+                    <div class="flex justify-between text-sm">
+
+                        <span class="text-gray-500">
+                            Delivery
+                        </span>
+
+                        <span id="delivery">
+                            ₹0
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        id="discountRow"
+                        class="hidden justify-between text-sm"
+                    >
+
+                        <span class="text-gray-500">
+                            Discount
+                        </span>
+
+                        <span
+                            id="discount"
+                            class="text-green-600"
+                        >
+                            -₹0
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TOTAL -->
+
+                <div
+                    class="border-t border-black/10 mt-6 pt-6 flex justify-between items-center"
+                >
+
+                    <span class="font-semibold">
+                        Total
+                    </span>
+
+                    <span
+                        id="total"
+                        class="text-2xl font-bold"
+                    >
+                        ₹0
+                    </span>
+
+                </div>
+
+
+                <!-- PLACE ORDER -->
+
+                <button
+                    id="placeOrderButton"
+                    type="submit"
+                    class="main-btn w-full bg-black text-white py-4 rounded-full mt-7 font-semibold"
+                >
+                    Place Order →
+                </button>
+
+
+                <div
+                    class="text-center text-xs text-gray-400 mt-5"
+                >
+                    🔒 Secure checkout • Your information is protected
+                </div>
+
+            </aside>
+
+        </form>
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+    class="border-t border-black/5 px-6 py-12"
+>
+
+    <div class="max-w-7xl mx-auto text-center">
+
+        <a
+            href="index.html"
+            class="serif text-3xl font-bold"
+        >
+            LUMIÉ
+        </a>
+
+        <p class="text-sm text-gray-500 mt-3">
+            Style • Beauty • Lifestyle • Inspiration
+        </p>
+
+        <div
+            class="flex justify-center gap-6 text-sm mt-6 flex-wrap"
+        >
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+            <a href="faq.html">
+                FAQ
+            </a>
+
+            <a href="privacy.html">
+                Privacy
+            </a>
+
+            <a href="terms.html">
+                Terms
+            </a>
+
+        </div>
+
+        <p class="text-xs text-gray-400 mt-8">
+            © 2026 LUMIÉ. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     MOBILE NAV
+===================================================== -->
+
+<nav class="mobile-nav">
+
+    <div class="flex items-center">
+
+        <a
+            href="index.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">⌂</span>
+            Home
+        </a>
+
+        <a
+            href="shop.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">✦</span>
+            Shop
+        </a>
+
+        <a
+            href="wishlist.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">♥</span>
+            Saved
+        </a>
+
+        <a
+            href="cart.html"
+            class="mobile-nav-item"
+        >
+            <span class="text-lg">🛍️</span>
+            Bag
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+/* =====================================================
+   GLOBAL DATA
+===================================================== */
+
+let cart = [];
+
+let couponApplied = false;
+
+let selectedPayment = "UPI";
+
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+function toggleMenu() {
+
+    document
+        .getElementById("mobileMenu")
+        .classList.toggle("hidden");
+
+}
+
+
+/* =====================================================
+   LOAD CART
+===================================================== */
+
+function loadCart() {
+
+    cart =
+        JSON.parse(
+            localStorage.getItem("lumie-cart")
+        ) || [];
+
+
+    couponApplied =
+        localStorage.getItem(
+            "lumie-checkout-discount"
+        ) === "10";
+
+
+    renderCheckout();
+
+}
+
+
+/* =====================================================
+   PRICE CONVERTER
+===================================================== */
+
+function getPrice(priceString) {
+
+    return Number(
+        String(priceString)
+            .replace(/[₹,]/g, "")
+    ) || 0;
+
+}
+
+
+/* =====================================================
+   RENDER CHECKOUT ITEMS
+===================================================== */
+
+function renderCheckout() {
+
+    const container =
+        document.getElementById(
+            "checkoutItems"
+        );
+
+
+    const emptyMessage =
+        document.getElementById(
+            "emptyMessage"
+        );
+
+
+    container.innerHTML = "";
+
+
+    if (cart.length === 0) {
+
+        emptyMessage.classList.remove(
+            "hidden"
+        );
+
+        document
+            .getElementById(
+                "placeOrderButton"
+            )
+            .disabled = true;
+
+        document
+            .getElementById(
+                "placeOrderButton"
+            )
+            .classList.add(
+                "opacity-50",
+                "cursor-not-allowed"
+            );
+
+        updateSummary();
+
+        return;
+
+    }
+
+
+    emptyMessage.classList.add(
+        "hidden"
+    );
+
+
+    document
+        .getElementById(
+            "placeOrderButton"
+        )
+        .disabled = false;
+
+
+    document
+        .getElementById(
+            "placeOrderButton"
+        )
+        .classList.remove(
+            "opacity-50",
+            "cursor-not-allowed"
+        );
+
+
+    cart.forEach(item => {
+
+        const price =
+            getPrice(item.price);
+
+
+        const quantity =
+            Number(item.quantity) || 1;
+
+
+        const itemTotal =
+            price * quantity;
+
+
+        const div =
+            document.createElement("div");
+
+
+        div.className =
+            "flex gap-3";
+
+
+        div.innerHTML = `
+
+            <div
+                class="w-20 h-24 rounded-2xl overflow-hidden shrink-0 bg-white"
+            >
+
+                <img
+                    src="${item.image}"
+                    alt="${item.name}"
+                    class="w-full h-full object-cover"
+                >
+
+            </div>
+
+
+            <div class="flex-1 min-w-0">
+
+                <p
+                    class="font-semibold text-sm truncate"
+                >
+                    ${item.name}
+                </p>
+
+                <p
+                    class="text-xs text-gray-500 mt-1"
+                >
+                    Qty: ${quantity}
+                </p>
+
+                <p
+                    class="text-sm font-semibold mt-2"
+                >
+                    ₹${itemTotal.toLocaleString("en-IN")}
+                </p>
+
+            </div>
+
+        `;
+
+
+        container.appendChild(div);
+
+    });
+
+
+    updateSummary();
+
+}
+
+
+/* =====================================================
+   CALCULATE SUBTOTAL
+===================================================== */
+
+function calculateSubtotal() {
+
+    return cart.reduce(
+        (total, item) => {
+
+            const price =
+                getPrice(item.price);
+
+
+            const quantity =
+                Number(item.quantity) || 1;
+
+
+            return total +
+                price * quantity;
+
+        },
+        0
+    );
+
+}
+
+
+/* =====================================================
+   UPDATE SUMMARY
+===================================================== */
+
+function updateSummary() {
+
+    const subtotal =
+        calculateSubtotal();
+
+
+    let delivery = 0;
+
+
+    if (
+        subtotal > 0 &&
+        subtotal < 999
+    ) {
+
+        delivery = 99;
+
+    }
+
+
+    let discount = 0;
+
+
+    if (couponApplied) {
+
+        discount =
+            Math.round(
+                subtotal * 0.10
+            );
+
+    }
+
+
+    const total =
+        Math.max(
+            subtotal +
+            delivery -
+            discount,
+            0
+        );
+
+
+    document
+        .getElementById("subtotal")
+        .textContent =
+            "₹" +
+            subtotal.toLocaleString("en-IN");
+
+
+    document
+        .getElementById("delivery")
+        .textContent =
+            delivery === 0
+                ? "FREE"
+                : "₹" +
+                  delivery.toLocaleString("en-IN");
+
+
+    document
+        .getElementById("discount")
+        .textContent =
+            "-₹" +
+            discount.toLocaleString("en-IN");
+
+
+    document
+        .getElementById("total")
+        .textContent =
+            "₹" +
+            total.toLocaleString("en-IN");
+
+
+    const discountRow =
+        document.getElementById(
+            "discountRow"
+        );
+
+
+    if (couponApplied) {
+
+        discountRow.classList.remove(
+            "hidden"
+        );
+
+        discountRow.classList.add(
+            "flex"
+        );
+
+    } else {
+
+        discountRow.classList.add(
+            "hidden"
+        );
+
+        discountRow.classList.remove(
+            "flex"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   PAYMENT SELECTION
+===================================================== */
+
+function selectPayment(method) {
+
+    selectedPayment = method;
+
+
+    const upiCard =
+        document.getElementById(
+            "upiCard"
+        );
+
+    const cardPayment =
+        document.getElementById(
+            "cardPayment"
+        );
+
+    const codCard =
+        document.getElementById(
+            "codCard"
+        );
+
+
+    const upiDetails =
+        document.getElementById(
+            "upiDetails"
+        );
+
+    const cardDetails =
+        document.getElementById(
+            "cardDetails"
+        );
+
+
+    upiCard.classList.remove(
+        "active"
+    );
+
+    cardPayment.classList.remove(
+        "active"
+    );
+
+    codCard.classList.remove(
+        "active"
+    );
+
+
+    upiDetails.classList.add(
+        "hidden"
+    );
+
+    cardDetails.classList.add(
+        "hidden"
+    );
+
+
+    if (method === "upi") {
+
+        upiCard.classList.add(
+            "active"
+        );
+
+        upiDetails.classList.remove(
+            "hidden"
+        );
+
+    }
+
+
+    if (method === "card") {
+
+        cardPayment.classList.add(
+            "active"
+        );
+
+        cardDetails.classList.remove(
+            "hidden"
+        );
+
+    }
+
+
+    if (method === "cod") {
+
+        codCard.classList.add(
+            "active"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   VALIDATE PAYMENT
+===================================================== */
+
+function validatePayment() {
+
+    if (selectedPayment === "upi") {
+
+        const upi =
+            document
+            .getElementById("upiId")
+            .value
+            .trim();
+
+
+        if (
+            !upi ||
+            !upi.includes("@")
+        ) {
+
+            alert(
+                "Please enter a valid UPI ID."
+            );
+
+            document
+                .getElementById("upiId")
+                .focus();
+
+            return false;
+
+        }
+
+    }
+
+
+    if (selectedPayment === "card") {
+
+        const cardNumber =
+            document
+            .getElementById("cardNumber")
+            .value
+            .replace(/\s/g, "");
+
+
+        const expiry =
+            document
+            .getElementById("cardExpiry")
+            .value
+            .trim();
+
+
+        const cvv =
+            document
+            .getElementById("cardCvv")
+            .value
+            .trim();
+
+
+        if (
+            cardNumber.length < 12 ||
+            !/^\d+$/.test(cardNumber)
+        ) {
+
+            alert(
+                "Please enter a valid card number."
+            );
+
+            return false;
+
+        }
+
+
+        if (
+            !/^\d{2}\/\d{2}$/.test(expiry)
+        ) {
+
+            alert(
+                "Please enter card expiry as MM/YY."
+            );
+
+            return false;
+
+        }
+
+
+        if (
+            !/^\d{3}$/.test(cvv)
+        ) {
+
+            alert(
+                "Please enter a valid CVV."
+            );
+
+            return false;
+
+        }
+
+    }
+
+
+    return true;
+
+}
+
+
+/* =====================================================
+   PLACE ORDER
+===================================================== */
+
+function placeOrder(event) {
+
+    event.preventDefault();
+
+
+    if (cart.length === 0) {
+
+        alert(
+            "Your shopping bag is empty."
+        );
+
+        return;
+
+    }
+
+
+    if (!validatePayment()) {
+
+        return;
+
+    }
+
+
+    const form =
+        document.getElementById(
+            "checkoutForm"
+        );
+
+
+    if (!form.checkValidity()) {
+
+        form.reportValidity();
+
+        return;
+
+    }
+
+
+    const subtotal =
+        calculateSubtotal();
+
+
+    const delivery =
+        subtotal >= 999
+            ? 0
+            : 99;
+
+
+    const discount =
+        couponApplied
+            ? Math.round(
+                subtotal * 0.10
+              )
+            : 0;
+
+
+    const total =
+        Math.max(
+            subtotal +
+            delivery -
+            discount,
+            0
+        );
+
+
+    const paymentLabels = {
+
+        upi: "UPI",
+
+        card: "Credit / Debit Card",
+
+        cod: "Cash on Delivery"
+
+    };
+
+
+    /* SAVE ORDER DATA */
+
+    localStorage.setItem(
+        "lumie-order-total",
+        String(total)
+    );
+
+
+    localStorage.setItem(
+        "lumie-payment-method",
+        paymentLabels[
+            selectedPayment
+        ]
+    );
+
+
+    localStorage.setItem(
+        "lumie-order-items",
+        JSON.stringify(cart)
+    );
+
+
+    localStorage.setItem(
+        "lumie-customer-name",
+        document
+            .getElementById("fullName")
+            .value
+    );
+
+
+    localStorage.setItem(
+        "lumie-customer-email",
+        document
+            .getElementById("email")
+            .value
+    );
+
+
+    localStorage.setItem(
+        "lumie-customer-phone",
+        document
+            .getElementById("phone")
+            .value
+    );
+
+
+    localStorage.setItem(
+        "lumie-shipping-address",
+        JSON.stringify({
+
+            address:
+                document
+                .getElementById("address")
+                .value,
+
+            city:
+                document
+                .getElementById("city")
+                .value,
+
+            state:
+                document
+                .getElementById("state")
+                .value,
+
+            pincode:
+                document
+                .getElementById("pincode")
+                .value,
+
+            landmark:
+                document
+                .getElementById("landmark")
+                .value
+
+        })
+    );
+
+
+    /* SAVE ORDER IN ORDER HISTORY */
+
+    const existingOrders =
+        JSON.parse(
+            localStorage.getItem(
+                "lumie-orders"
+            )
+        ) || [];
+
+
+    const orderNumber =
+        "LUMIE-" +
+        Math.floor(
+            100000 +
+            Math.random() * 900000
+        );
+
+
+    const order = {
+
+        orderNumber:
+
+            orderNumber,
+
+        date:
+
+            new Date()
+            .toISOString(),
+
+        customerName:
+
+            document
+            .getElementById("fullName")
+            .value,
+
+        items:
+
+            cart,
+
+        subtotal:
+
+            subtotal,
+
+        delivery:
+
+            delivery,
+
+        discount:
+
+            discount,
+
+        total:
+
+            total,
+
+        payment:
+
+            paymentLabels[
+                selectedPayment
+            ],
+
+        status:
+
+            "Confirmed"
+
+    };
+
+
+    existingOrders.unshift(
+        order
+    );
+
+
+    localStorage.setItem(
+        "lumie-orders",
+        JSON.stringify(
+            existingOrders
+        )
+    );
+
+
+    localStorage.setItem(
+        "lumie-order-number",
+        orderNumber
+    );
+
+
+    /* CLEAR CART */
+
+    localStorage.removeItem(
+        "lumie-cart"
+    );
+
+
+    localStorage.removeItem(
+        "lumie-checkout-discount"
+    );
+
+
+    /* GO TO SUCCESS PAGE */
+
+    window.location.href =
+        "order-success.html";
+
+}
+
+
+/* =====================================================
+   CARD NUMBER FORMATTING
+===================================================== */
+
+document
+    .getElementById("cardNumber")
+    .addEventListener(
+        "input",
+        function () {
+
+            let value =
+                this.value
+                .replace(/\D/g, "")
+                .substring(0, 16);
+
+
+            value =
+                value.match(/.{1,4}/g)
+                ?.join(" ")
+                || "";
+
+
+            this.value = value;
+
+        }
+    );
+
+
+/* =====================================================
+   EXPIRY FORMATTING
+===================================================== */
+
+document
+    .getElementById("cardExpiry")
+    .addEventListener(
+        "input",
+        function () {
+
+            let value =
+                this.value
+                .replace(/\D/g, "")
+                .substring(0, 4);
+
+
+            if (value.length > 2) {
+
+                value =
+                    value.substring(0, 2)
+                    + "/"
+                    + value.substring(2);
+
+            }
+
+
+            this.value = value;
+
+        }
+    );
+
+
+/* =====================================================
+   LOAD SAVED USER DATA
+===================================================== */
+
+function loadSavedUserData() {
+
+    const savedName =
+        localStorage.getItem(
+            "lumie-customer-name"
+        );
+
+
+    const savedEmail =
+        localStorage.getItem(
+            "lumie-customer-email"
+        );
+
+
+    const savedPhone =
+        localStorage.getItem(
+            "lumie-customer-phone"
+        );
+
+
+    if (savedName) {
+
+        document
+            .getElementById("fullName")
+            .value = savedName;
+
+    }
+
+
+    if (savedEmail) {
+
+        document
+            .getElementById("email")
+            .value = savedEmail;
+
+    }
+
+
+    if (savedPhone) {
+
+        document
+            .getElementById("phone")
+            .value = savedPhone;
+
+    }
+
+}
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+loadCart();
+
+loadSavedUserData();
+
+</script>
+
+</body>
+
+</html>
